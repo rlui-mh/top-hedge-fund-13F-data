@@ -57,7 +57,14 @@ export interface IStorage {
 
 class DatabaseStorage implements IStorage {
   async listFunds() {
-    return db.select().from(funds).orderBy(funds.name).all();
+    const rows = db.select().from(funds).all();
+    const order = new Map(FUNDS_SEED.map((f, i) => [f.id, i]));
+    return rows.sort((a, b) => {
+      const ai = order.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+      const bi = order.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+      if (ai !== bi) return ai - bi;
+      return a.name.localeCompare(b.name);
+    });
   }
   async getFund(id: string) {
     return db.select().from(funds).where(eq(funds.id, id)).get();

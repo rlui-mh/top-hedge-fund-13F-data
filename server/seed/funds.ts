@@ -10,12 +10,13 @@ import type { Fund, Filing } from "@shared/schema";
 
 export const FUNDS_SEED: Fund[] = [
   { id: "tci",           name: "TCI Fund Management",     manager: "Christopher Hohn",                cik: "0001647251", aum: "$45B",  style: "Concentrated Quality" },
+  { id: "pershing",      name: "Pershing Square Capital",manager: "Bill Ackman",                    cik: "0001336528", aum: "$18B",  style: "Concentrated Activist" },
+  { id: "berkshire",     name: "Berkshire Hathaway",      manager: "Warren Buffett",                 cik: "0001067983", aum: "$1.05T",style: "Value / Long-term Compounder" },
   { id: "bridgewater",   name: "Bridgewater Associates", manager: "Ray Dalio (CIO Office)",        cik: "0001350694", aum: "$152B", style: "Global Macro" },
   { id: "citadel",       name: "Citadel Advisors",       manager: "Ken Griffin",                    cik: "0001423053", aum: "$397B", style: "Multistrat" },
   { id: "tiger-global",  name: "Tiger Global Mgmt",      manager: "Chase Coleman",                  cik: "0001167483", aum: "$36B",  style: "Crossover Growth" },
   { id: "coatue",        name: "Coatue Mgmt",            manager: "Philippe Laffont",               cik: "0001135730", aum: "$54B",  style: "Crossover TMT" },
   { id: "viking",        name: "Viking Global",          manager: "O. Andreas Halvorsen",           cik: "0001103804", aum: "$48B",  style: "L/S Equity" },
-  { id: "pershing",      name: "Pershing Square Capital",manager: "Bill Ackman",                    cik: "0001336528", aum: "$18B",  style: "Concentrated Activist" },
   { id: "duquesne",      name: "Duquesne Family Office", manager: "Stanley Druckenmiller",          cik: "0001536411", aum: "$5B",   style: "Macro/Equity" },
   { id: "soros",         name: "Soros Fund Mgmt",        manager: "Dawn Fitzpatrick (CIO)",         cik: "0001029160", aum: "$28B",  style: "Macro/Multistrat" },
   { id: "third-point",   name: "Third Point",            manager: "Dan Loeb",                       cik: "0001040273", aum: "$11B",  style: "Event-driven L/S" },
@@ -121,6 +122,21 @@ export const FILINGS_SEED: Omit<Filing, "id">[] = [
     { ticker: "GOOGL",name: "Alphabet Cl A",        value:  548, shares: 3.26, weight:  4.1, change: -2.4,  action: "decreased" },
     { ticker: "UNH",  name: "UnitedHealth",         value:  482, shares: 0.92, weight:  3.6, change: +1.4,  action: "increased" },
   ]),
+  // ---------- Berkshire Hathaway ----------
+  filing("berkshire", "2026-Q1", "2026-05-15", [
+    { ticker: "AAPL", cusip: "037833100", name: "APPLE INC",                value: 75200, shares: 300000000, weight: 28.4, change: 0,     action: "unchanged" },
+    { ticker: "AXP",  cusip: "025816109", name: "AMERICAN EXPRESS CO",      value: 42100, shares: 151610700, weight: 15.9, change: 0,     action: "unchanged" },
+    { ticker: "BAC",  cusip: "060505104", name: "BANK OF AMERICA CORP",     value: 28400, shares: 631573531, weight: 10.7, change: -22.0, action: "decreased" },
+    { ticker: "KO",   cusip: "191216100", name: "COCA-COLA CO",             value: 26800, shares: 400000000, weight: 10.1, change: 0,     action: "unchanged" },
+    { ticker: "CVX",  cusip: "166764100", name: "CHEVRON CORP",             value: 18200, shares: 118610534, weight:  6.9, change: -3.5,  action: "decreased" },
+    { ticker: "OXY",  cusip: "674599105", name: "OCCIDENTAL PETROLEUM CORP",value: 13500, shares: 264178414, weight:  5.1, change: +2.1,  action: "increased" },
+    { ticker: "KHC",  cusip: "500754106", name: "KRAFT HEINZ CO",           value: 10800, shares: 325634818, weight:  4.1, change: 0,     action: "unchanged" },
+    { ticker: "MCO",  cusip: "615369105", name: "MOODYS CORP",              value:  9600, shares:  24669778, weight:  3.6, change: 0,     action: "unchanged" },
+    { ticker: "CB",   cusip: "H1467J104", name: "CHUBB LTD",                value:  7200, shares:  27033750, weight:  2.7, change: 0,     action: "unchanged" },
+    { ticker: "DVA",  cusip: "23918K108", name: "DAVITA INC",               value:  5400, shares:  36095570, weight:  2.0, change: 0,     action: "unchanged" },
+    { ticker: "VRSN", cusip: "92343E102", name: "VERISIGN INC",             value:  3200, shares:  13289880, weight:  1.2, change: 0,     action: "unchanged" },
+  ]),
+
   // ---------- Pershing Square ----------
   filing("pershing", "2026-Q1", "2026-05-15", [
     { ticker: "GOOGL", cusip: "02079K305", name: "ALPHABET INC",                 value: 9,    shares: 32376,    weight: 0.1,  change: -95.2, action: "decreased" },
@@ -210,6 +226,20 @@ export const FILINGS_PRIOR: Omit<Filing, "id">[] = [
     { ticker: "MCO",   cusip: "615369105", name: "MOODYS CORP",                   value: 6799, shares: 13308479, weight: 12.7, change: 0, action: "unchanged" },
     { ticker: "SPGI",  cusip: "78409V104", name: "S&P GLOBAL INC",                value: 6161, shares: 11790310, weight: 11.5, change: 0, action: "unchanged" },
     { ticker: "V",     cusip: "92826C839", name: "VISA INC",                      value: 9723, shares: 27724233, weight: 18.1, change: 0, action: "unchanged" },
+  ]),
+
+  filing("berkshire", "2025-Q4", "2026-02-14", [
+    { ticker: "AAPL", cusip: "037833100", name: "APPLE INC",                value: 74100, shares: 300000000, weight: 28.1, change: 0, action: "unchanged" },
+    { ticker: "AXP",  cusip: "025816109", name: "AMERICAN EXPRESS CO",      value: 41200, shares: 151610700, weight: 15.6, change: 0, action: "unchanged" },
+    { ticker: "BAC",  cusip: "060505104", name: "BANK OF AMERICA CORP",     value: 36400, shares: 810000000, weight: 13.8, change: 0, action: "unchanged" },
+    { ticker: "KO",   cusip: "191216100", name: "COCA-COLA CO",             value: 26500, shares: 400000000, weight: 10.0, change: 0, action: "unchanged" },
+    { ticker: "CVX",  cusip: "166764100", name: "CHEVRON CORP",             value: 18900, shares: 122892088, weight:  7.2, change: 0, action: "unchanged" },
+    { ticker: "OXY",  cusip: "674599105", name: "OCCIDENTAL PETROLEUM CORP",value: 13200, shares: 258739050, weight:  5.0, change: 0, action: "unchanged" },
+    { ticker: "KHC",  cusip: "500754106", name: "KRAFT HEINZ CO",           value: 10700, shares: 325634818, weight:  4.1, change: 0, action: "unchanged" },
+    { ticker: "MCO",  cusip: "615369105", name: "MOODYS CORP",              value:  9500, shares:  24669778, weight:  3.6, change: 0, action: "unchanged" },
+    { ticker: "CB",   cusip: "H1467J104", name: "CHUBB LTD",                value:  7100, shares:  27033750, weight:  2.7, change: 0, action: "unchanged" },
+    { ticker: "DVA",  cusip: "23918K108", name: "DAVITA INC",               value:  5300, shares:  36095570, weight:  2.0, change: 0, action: "unchanged" },
+    { ticker: "VRSN", cusip: "92343E102", name: "VERISIGN INC",             value:  3100, shares:  13289880, weight:  1.2, change: 0, action: "unchanged" },
   ]),
 
   filing("pershing", "2025-Q4", "2025-11-14", [
