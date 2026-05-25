@@ -239,10 +239,13 @@ function FundDetailView({ fundId }: { fundId: string }) {
     return JSON.parse(data.prior.positions);
   }, [data]);
 
-  const latestTotalValue = data?.latest?.totalValue ?? 0;
+  const latestPositionsTotal = useMemo(
+    () => positions.reduce((s, p) => s + p.value, 0),
+    [positions],
+  );
   const qoqRows = useMemo(
-    () => buildQuarterChangeRows(positions, priorPositions, latestTotalValue),
-    [positions, priorPositions, latestTotalValue],
+    () => buildQuarterChangeRows(positions, priorPositions, latestPositionsTotal),
+    [positions, priorPositions, latestPositionsTotal],
   );
 
   const sectorBreakdown = useMemo(() => {
@@ -441,7 +444,7 @@ function positionKey(p: Position): string {
 function buildQuarterChangeRows(
   latest: Position[],
   prior: Position[],
-  latestTotalValue: number,
+  latestPositionsTotal: number,
 ): QuarterChangeRow[] {
   const latestMap = new Map(latest.map((p) => [positionKey(p), p]));
   const priorMap = new Map(prior.map((p) => [positionKey(p), p]));
@@ -458,8 +461,8 @@ function buildQuarterChangeRows(
         : !l && p
           ? -100
           : null;
-    const portfolioWeight = l && latestTotalValue > 0
-      ? (l.value / latestTotalValue) * 100
+    const portfolioWeight = l && latestPositionsTotal > 0
+      ? (l.value / latestPositionsTotal) * 100
       : !l && p
         ? 0
         : null;
