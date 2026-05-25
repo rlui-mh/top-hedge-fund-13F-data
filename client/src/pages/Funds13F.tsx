@@ -1,0 +1,612 @@
+import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Panel } from "@/components/Panel";
+import type { Fund, Filing } from "@shared/schema";
+import { fmtMoney, fmtPercent, fmtDate } from "@/lib/format";
+import { cn } from "@/lib/utils";
+import { Info, Layers, ChevronRight, AlertCircle } from "lucide-react";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Tooltip as RTooltip,
+} from "recharts";
+
+/* ----------------------------------------------------------------------
+ * Tab 3 — 13F Institutional Tracker
+ *
+ * Layout:
+ *   Left rail: fund directory + overview
+ *   Right:     per-fund detail (positions table, QoQ diff, sector pie,
+ *              automation flow panel, conviction moves)
+ *
+ * Cross-fund overlap analysis is intentionally surfaced as a Phase 2
+ * placeholder (per spec).
+ * ---------------------------------------------------------------------- */
+
+interface FundOverview {
+  fund: Fund;
+  period?: string;
+  filedAt?: string;
+  totalValue?: number;
+  numPositions?: number;
+  topPositions?: string[];
+  movers?: number;
+}
+
+interface Position {
+  ticker: string;
+  cusip?: string;
+  name: string;
+  value: number;       // $M
+  shares: number;
+  weight: number;
+  change: number;
+  action: "new" | "increased" | "decreased" | "exited" | "unchanged";
+}
+
+interface QuarterChangeRow {
+  key: string;
+  ticker: string;
+  cusip: string;
+  name: string;
+  latest?: Position;
+  prior?: Position;
+  latestShares: number | null;
+  priorShares: number | null;
+  shareChange: number | null;
+  shareChangePct: number | null;
+  weightChange: number | null;
+  valueChange: number | null;
+  action: Position["action"];
+}
+
+interface FundDetail {
+  fund: Fund;
+  filings: Filing[];
+  latest?: Filing;
+  prior?: Filing;
+}
+
+export default function Funds13F() {
+  const { data: overview = [], isLoading } = useQuery<FundOverview[]>({
+    queryKey: ["/api/13f/overview"],
+  });
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const sel = selectedId ?? overview[0]?.fund.id ?? null;
+
+  return (
+    <div className="p-3 grid gap-3" data-testid="page-13f">
+      <ExplainerRow />
+
+      <div className="grid gap-3" style={{ gridTemplateColumns: "minmax(280px, 320px) minmax(0, 1fr)" }}>
+        <FundRail
+          funds={overview}
+          loading={isLoading}
+          selected={sel}
+          onSelect={setSelectedId}
+        />
+        {sel ? (
+          <FundDetailView fundId={sel} />
+        ) : (
+          <Panel title="Select a fund">
+            <div className="px-3 py-3 text-[12px] text-muted-foreground">No fund selected.</div>
+          </Panel>
+        )}
+      </div>
+
+      <AutomationFlowPanel />
+      <CrossFundOverlap />
+    </div>
+  );
+}
+
+function ExplainerRow() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="rounded-md border border-card-border bg-card/50 p-3 text-[12px]"
+      data-testid="explainer-13f"
+    >
+      <button
+        type="button"
+        className="flex items-center gap-2 text-foreground"
+        onClick={() => setOpen((o) => !o)}
+        data-testid="button-explainer-13f"
+      >
+        <Info size={13} className="text-primary" />
+        <span className="font-medium">What is a 13F?</span>
+        <ChevronRight
+          size={12}
+          className="text-muted-foreground"
+          style={{ transform: open ? "rotate(90deg)" : "none", transition: "transform 150ms" }}
+        />
+      </button>
+      {open && (
+        <p className="mt-2 text-muted-foreground leading-snug">
+          Form 13F is a quarterly disclosure filed with the SEC by institutional managers
+          with at least $100M in qualifying assets, listing US equity holdings as of the
+          quarter-end. Filings are due 45 days after quarter-end. Because of the lag and
+          long-only nature of the form, 13Fs are a useful but imperfect picture: shorts,
+          derivatives, and non-US securities are excluded.
+        </p>
+      )}
+    </div>
+  );
+}
+
+function FundRail({
+  funds,
+  loading,
+  selected,
+  onSelect,
+}: {
+  funds: FundOverview[];
+  loading: boolean;
+  selected: string | null;
+  onSelect: (id: string) => void;
+}) {
+  return (
+    <Panel
+      title="Fund library"
+      subtitle={`${funds.length} prepopulated`}
+      testId="panel-fund-rail"
+    >
+      <ul className="divide-row max-h-[640px] overflow-y-auto overscroll-contain">
+        {loading && (
+          <li className="px-3 py-3 text-[12px] text-muted-foreground">Loading…</li>
+        )}
+        {funds.map((o) => {
+          const isSel = o.fund.id === selected;
+          return (
+            <li key={o.fund.id}>
+              <button
+                type="button"
+                className={cn(
+                  "w-full text-left px-3 py-2 row-hover",
+                  isSel && "bg-sidebar-accent/40",
+                )}
+                onClick={() => onSelect(o.fund.id)}
+                data-testid={`fund-${o.fund.id}`}
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-medium text-[12.5px] truncate">{o.fund.name}</span>
+                  <span className="text-[10px] text-muted-foreground/80">{o.fund.aum}</span>
+                </div>
+                <div className="text-[11px] text-muted-foreground truncate">
+                  {o.fund.manager} · {o.fund.style}
+                </div>
+                <div className="flex items-center gap-2 mt-1 text-[10.5px] text-muted-foreground/80">
+                  <span className="num">{o.period ?? "—"}</span>
+                  <span>·</span>
+                  <span className="num">{o.totalValue ? fmtMoney(o.totalValue) : "—"} AUM (13F)</span>
+                  {o.movers && o.movers > 0 ? (
+                    <span className="ml-auto pill bg-primary/15 text-primary">{o.movers} movers</span>
+                  ) : null}
+                </div>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Panel>
+  );
+}
+
+const SECTOR_HINTS: Record<string, string> = {
+  AAPL: "Information Technology", MSFT: "Information Technology", GOOGL: "Communication Services",
+  META: "Communication Services", NVDA: "Information Technology", AMZN: "Consumer Discretionary",
+  TSLA: "Consumer Discretionary", AVGO: "Information Technology", TSM: "Information Technology",
+  IVV: "Index ETF", SPY: "Index ETF", GLD: "Commodities ETF", EEM: "Index ETF",
+  PG: "Consumer Staples", JNJ: "Health Care", KO: "Consumer Staples",
+  CMG: "Consumer Discretionary", HLT: "Consumer Discretionary", QSR: "Consumer Discretionary",
+  BN: "Financials", HHH: "Real Estate", ALL: "Financials",
+  PANW: "Information Technology", FTNT: "Information Technology", MA: "Financials",
+  NU: "Financials", SE: "Communication Services", MELI: "Consumer Discretionary",
+  CRWD: "Information Technology", DASH: "Consumer Discretionary",
+  ELV: "Health Care", UNH: "Health Care", PCG: "Utilities", CSX: "Industrials",
+  DHR: "Health Care", GRBK: "Consumer Discretionary", CC: "Materials",
+  AAP: "Consumer Discretionary", PENN: "Consumer Discretionary", VTRS: "Health Care",
+  BKNG: "Consumer Discretionary", UBER: "Industrials", BABA: "Consumer Discretionary",
+  ORCL: "Information Technology", MU: "Information Technology", JD: "Consumer Discretionary",
+  SMCI: "Information Technology", GFI: "Materials",
+};
+
+function sectorFor(ticker: string): string {
+  return SECTOR_HINTS[ticker] ?? "Other";
+}
+
+const PIE_COLORS = [
+  "hsl(var(--chart-1))",
+  "hsl(var(--chart-2))",
+  "hsl(var(--chart-3))",
+  "hsl(var(--chart-4))",
+  "hsl(var(--chart-5))",
+  "hsl(var(--primary))",
+  "hsl(var(--muted-foreground))",
+];
+
+function FundDetailView({ fundId }: { fundId: string }) {
+  const { data, isLoading } = useQuery<FundDetail>({ queryKey: ["/api/funds", fundId] });
+
+  const positions: Position[] = useMemo(() => {
+    if (!data?.latest) return [];
+    return JSON.parse(data.latest.positions);
+  }, [data]);
+
+  const priorPositions: Position[] = useMemo(() => {
+    if (!data?.prior) return [];
+    return JSON.parse(data.prior.positions);
+  }, [data]);
+
+  const qoqRows = useMemo(
+    () => buildQuarterChangeRows(positions, priorPositions),
+    [positions, priorPositions],
+  );
+
+  const sectorBreakdown = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of positions) {
+      const s = sectorFor(p.ticker);
+      m.set(s, (m.get(s) ?? 0) + p.value);
+    }
+    return Array.from(m, ([name, value]) => ({ name, value }))
+      .sort((a, b) => b.value - a.value);
+  }, [positions]);
+
+  if (isLoading || !data) {
+    return (
+      <Panel title="Loading…">
+        <div className="px-3 py-3 text-[12px] text-muted-foreground">Fetching filing…</div>
+      </Panel>
+    );
+  }
+
+  const { fund, latest } = data;
+  const movers = qoqRows.filter((p) => p.action === "new" || p.action === "exited");
+  const conviction = qoqRows.filter(
+    (p) => p.shareChangePct !== null && Math.abs(p.shareChangePct) >= 15 && p.action !== "unchanged",
+  );
+
+  return (
+    <div className="grid gap-3">
+      <Panel
+        title={fund.name}
+        subtitle={`${fund.style} · CIK ${fund.cik}`}
+        testId="panel-fund-header"
+        actions={
+          latest && (
+            <span className="text-[10px] text-muted-foreground">
+              <span className="num">{latest.period}</span> · filed {fmtDate(latest.filedAt)}
+            </span>
+          )
+        }
+      >
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2 p-3 text-[11px]">
+          <Stat label="Manager" value={fund.manager} />
+          <Stat label="AUM (overall)" value={fund.aum} />
+          <Stat label="13F value" value={latest ? fmtMoney(latest.totalValue) : "—"} />
+          <Stat label="Positions" value={latest ? String(latest.numPositions) : "—"} />
+        </div>
+      </Panel>
+
+      <div className="grid gap-3" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
+        <Panel
+          title="Quarter-to-quarter change"
+          subtitle={`${data.prior?.period ?? "Prior"} → ${latest?.period ?? "Latest"} · union of both filings`}
+          testId="panel-positions"
+        >
+          <div className="overflow-x-auto">
+            <table className="w-full text-[11px]">
+              <thead className="text-[10px] uppercase tracking-wider text-muted-foreground/80">
+                <tr className="border-b border-card-border">
+                  <th className="text-left px-3 py-2">CUSIP</th>
+                  <th className="text-left px-3 py-2">Ticker</th>
+                  <th className="text-left px-3 py-2">Name</th>
+                  <th className="text-right num px-3 py-2">Prior shares</th>
+                  <th className="text-right num px-3 py-2">Latest shares</th>
+                  <th className="text-right num px-3 py-2"># Δ</th>
+                  <th className="text-right num px-3 py-2">% Δ</th>
+                  <th className="text-right num px-3 py-2">Weight Δ</th>
+                  <th className="text-right num px-3 py-2">Value Δ</th>
+                  <th className="text-left px-3 py-2">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {qoqRows.map((p) => (
+                  <tr key={p.key} className="border-b border-card-border row-hover" data-testid={`position-${p.ticker}`}>
+                    <td className="px-3 py-2 num text-muted-foreground">{p.cusip}</td>
+                    <td className="px-3 py-2 font-medium text-foreground">{p.ticker}</td>
+                    <td className="px-3 py-2 text-muted-foreground whitespace-nowrap">{p.name}</td>
+                    <td className="text-right num px-3 py-2">{formatShares(p.priorShares)}</td>
+                    <td className="text-right num px-3 py-2">{formatShares(p.latestShares)}</td>
+                    <td className={changeCellClass(p.shareChange)}>
+                      {p.shareChange === null ? "N/A" : formatSignedInteger(p.shareChange)}
+                    </td>
+                    <td className={changeCellClass(p.shareChangePct)}>
+                      {p.shareChangePct === null ? "N/A" : fmtPercent(p.shareChangePct, 0)}
+                    </td>
+                    <td className={changeCellClass(p.weightChange)}>
+                      {p.weightChange === null ? "N/A" : `${p.weightChange > 0 ? "+" : ""}${p.weightChange.toFixed(1)}pp`}
+                    </td>
+                    <td className={changeCellClass(p.valueChange)}>
+                      {p.valueChange === null ? "N/A" : `${p.valueChange > 0 ? "+" : ""}$${p.valueChange.toFixed(0)}M`}
+                    </td>
+                    <td className="px-3 py-2">
+                      <ActionPill action={p.action} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Panel>
+
+        <div className="grid gap-3">
+          <Panel title="Sector composition" subtitle="By disclosed value" testId="panel-sectors">
+            <div className="p-2" style={{ height: 220 }}>
+              <ResponsiveContainer>
+                <PieChart>
+                  <Pie
+                    data={sectorBreakdown}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius={42}
+                    outerRadius={70}
+                    paddingAngle={1.5}
+                    stroke="hsl(var(--card))"
+                    strokeWidth={1}
+                  >
+                    {sectorBreakdown.map((_, i) => (
+                      <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                    ))}
+                  </Pie>
+                  <RTooltip
+                    contentStyle={{
+                      background: "hsl(var(--popover))",
+                      border: "1px solid hsl(var(--card-border))",
+                      borderRadius: 4,
+                      color: "hsl(var(--foreground))",
+                      fontSize: 11,
+                    }}
+                    formatter={(v: number) => [`$${v.toFixed(0)}M`, ""]}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <ul className="px-3 pb-2 grid grid-cols-1 gap-0.5 text-[11px]">
+              {sectorBreakdown.slice(0, 6).map((s, i) => (
+                <li key={s.name} className="flex items-center gap-2">
+                  <span
+                    className="inline-block w-2 h-2 rounded-sm"
+                    style={{ background: PIE_COLORS[i % PIE_COLORS.length] }}
+                  />
+                  <span className="text-muted-foreground truncate flex-1">{s.name}</span>
+                  <span className="num text-foreground">${s.value.toFixed(0)}M</span>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+
+          <Panel title="Conviction moves" subtitle="QoQ Δ ≥ 15%" testId="panel-conviction">
+            <ul className="divide-row">
+              {conviction.length === 0 && (
+                <li className="px-3 py-2 text-[11.5px] text-muted-foreground italic">No qualifying moves</li>
+              )}
+              {conviction.map((p) => (
+                <li key={p.ticker} className="px-3 py-1.5 flex items-baseline justify-between text-[12px]" data-testid={`conviction-${p.ticker}`}>
+                  <span className="font-medium">{p.ticker}</span>
+                  <span className={cn(
+                    "num",
+                    (p.shareChangePct ?? 0) > 0 ? "delta-pos" : "delta-neg",
+                  )}>{fmtPercent(p.shareChangePct ?? 0, 1)}</span>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        </div>
+      </div>
+
+      <Panel title="New & exited positions" subtitle="Movers this quarter" testId="panel-movers">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
+          <MoverList title="New" items={movers.filter((p) => p.action === "new")} tone="pos" />
+          <MoverList title="Exited" items={movers.filter((p) => p.action === "exited")} tone="neg" />
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-sm border border-card-border bg-card/50 px-2 py-1.5">
+      <div className="text-[9px] uppercase tracking-wider text-muted-foreground/80">{label}</div>
+      <div className="num text-[12px] font-medium text-foreground truncate">{value}</div>
+    </div>
+  );
+}
+
+function ActionPill({ action }: { action: Position["action"] }) {
+  const style: Record<Position["action"], string> = {
+    new:       "bg-[hsl(var(--pos)/0.18)] text-[hsl(var(--pos))]",
+    increased: "bg-primary/15 text-primary",
+    decreased: "bg-[hsl(var(--warn)/0.16)] text-[hsl(var(--warn))]",
+    exited:    "bg-[hsl(var(--neg)/0.18)] text-[hsl(var(--neg))]",
+    unchanged: "bg-muted text-muted-foreground",
+  };
+  return <span className={cn("pill", style[action])}>{action}</span>;
+}
+
+function positionKey(p: Position): string {
+  return p.cusip || p.ticker;
+}
+
+function buildQuarterChangeRows(latest: Position[], prior: Position[]): QuarterChangeRow[] {
+  const latestMap = new Map(latest.map((p) => [positionKey(p), p]));
+  const priorMap = new Map(prior.map((p) => [positionKey(p), p]));
+  const keys = Array.from(new Set([...latestMap.keys(), ...priorMap.keys()]));
+
+  return keys.map((key) => {
+    const l = latestMap.get(key);
+    const p = priorMap.get(key);
+    const shareChange = l && p ? l.shares - p.shares : l ? l.shares : p ? -p.shares : null;
+    const shareChangePct = l && p && p.shares !== 0
+      ? (shareChange! / p.shares) * 100
+      : l && !p
+        ? null
+        : !l && p
+          ? -100
+          : null;
+    const weightChange = l && p ? l.weight - p.weight : l ? l.weight : p ? -p.weight : null;
+    const valueChange = l && p ? l.value - p.value : l ? l.value : p ? -p.value : null;
+    const action: Position["action"] = !p
+      ? "new"
+      : !l
+        ? "exited"
+        : Math.abs(shareChange ?? 0) < 1
+          ? "unchanged"
+          : (shareChange ?? 0) > 0
+            ? "increased"
+            : "decreased";
+
+    return {
+      key,
+      ticker: l?.ticker ?? p?.ticker ?? "—",
+      cusip: l?.cusip ?? p?.cusip ?? "—",
+      name: l?.name ?? p?.name ?? "—",
+      latest: l,
+      prior: p,
+      latestShares: l?.shares ?? null,
+      priorShares: p?.shares ?? null,
+      shareChange,
+      shareChangePct,
+      weightChange,
+      valueChange,
+      action,
+    };
+  }).sort((a, b) => {
+    const av = Math.max(a.latest?.value ?? 0, a.prior?.value ?? 0);
+    const bv = Math.max(b.latest?.value ?? 0, b.prior?.value ?? 0);
+    return bv - av;
+  });
+}
+
+function formatShares(value: number | null): string {
+  return value === null ? "N/A" : Math.round(value).toLocaleString();
+}
+
+function formatSignedInteger(value: number): string {
+  const rounded = Math.round(value);
+  return `${rounded > 0 ? "+" : ""}${rounded.toLocaleString()}`;
+}
+
+function changeCellClass(value: number | null): string {
+  return cn(
+    "text-right num px-3 py-2",
+    value === null || Math.abs(value) < 0.5
+      ? "delta-flat"
+      : value > 0
+        ? "delta-pos bg-[hsl(var(--pos)/0.10)]"
+        : "delta-neg bg-[hsl(var(--neg)/0.12)]",
+  );
+}
+
+function MoverList({
+  title,
+  items,
+  tone,
+}: {
+  title: string;
+  items: QuarterChangeRow[];
+  tone: "pos" | "neg";
+}) {
+  return (
+    <div className="border-card-border md:[&:not(:last-child)]:border-r">
+      <div className="px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80 border-b border-card-border">
+        {title} · <span className="num">{items.length}</span>
+      </div>
+      <ul className="divide-row">
+        {items.length === 0 && (
+          <li className="px-3 py-2 text-[11.5px] text-muted-foreground italic">None</li>
+        )}
+        {items.map((p) => (
+          <li key={p.ticker} className="px-3 py-1.5 flex items-baseline justify-between text-[12px]">
+            <div>
+              <span className="font-medium">{p.ticker}</span>
+              <span className="ml-2 text-muted-foreground">{p.name}</span>
+            </div>
+            <span className={cn("num text-[11px]", tone === "pos" ? "delta-pos" : "delta-neg")}>
+              {p.action === "new"
+                ? `$${(p.latest?.value ?? 0).toFixed(0)}M`
+                : `$${(p.prior?.value ?? 0).toFixed(0)}M`}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function AutomationFlowPanel() {
+  const steps = [
+    { id: 1, title: "Fund list setup",        desc: "Curate ~13 funds, store CIKs in SQLite" },
+    { id: 2, title: "Nightly poll",            desc: "data.sec.gov/submissions/CIK#######.json (rate-limited)" },
+    { id: 3, title: "Filing fetch",            desc: "Pull infotable.xml for 13F-HR accession numbers" },
+    { id: 4, title: "Parse & store",            desc: "Normalize, diff vs prior quarter, write to filings table" },
+    { id: 5, title: "Alert (Phase 2)",          desc: "Email / push when a tracked fund files; Phase 2 affordance" },
+  ];
+  return (
+    <Panel
+      title="13F Automation Flow"
+      subtitle="Polling pipeline · SEC EDGAR"
+      testId="panel-automation"
+      actions={<Layers size={12} className="text-muted-foreground" />}
+    >
+      <div className="p-3 grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+        {steps.map((s) => (
+          <div
+            key={s.id}
+            className={cn(
+              "rounded-md border border-card-border bg-card/40 p-2.5",
+              s.id === 5 && "opacity-70",
+            )}
+            data-testid={`flow-step-${s.id}`}
+          >
+            <div className="flex items-baseline justify-between">
+              <span className="display text-[12px] font-semibold">Step {s.id}</span>
+              {s.id === 5 && (
+                <span className="pill bg-muted text-muted-foreground">Phase 2</span>
+              )}
+            </div>
+            <div className="text-[12px] text-foreground font-medium mt-0.5">{s.title}</div>
+            <div className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{s.desc}</div>
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+function CrossFundOverlap() {
+  return (
+    <Panel
+      title="Cross-fund Overlap Analysis"
+      subtitle="Which names show up across multiple funds"
+      testId="panel-overlap-comingsoon"
+      actions={<span className="pill bg-muted text-muted-foreground">Coming in Phase 2</span>}
+    >
+      <div className="p-4 flex items-start gap-3 text-[12px] text-muted-foreground">
+        <AlertCircle size={16} className="text-muted-foreground/80 mt-0.5" />
+        <div>
+          <div className="text-foreground font-medium mb-1">Phase 2 — coming soon</div>
+          <p className="leading-snug max-w-prose">
+            We'll compute symbol-level overlap matrices across the tracked fund universe,
+            surface "smart money consensus" tickers, and let you filter by fund subset
+            and sector. This affordance is intentionally disabled in the MVP.
+          </p>
+        </div>
+      </div>
+    </Panel>
+  );
+}
