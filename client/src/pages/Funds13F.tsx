@@ -57,8 +57,7 @@ interface QuarterChangeRow {
   priorShares: number | null;
   shareChange: number | null;
   shareChangePct: number | null;
-  weightChange: number | null;
-  valueChange: number | null;
+  portfolioWeight: number | null;
   action: Position["action"];
 }
 
@@ -240,9 +239,10 @@ function FundDetailView({ fundId }: { fundId: string }) {
     return JSON.parse(data.prior.positions);
   }, [data]);
 
+  const latestTotalValue = data?.latest?.totalValue ?? 0;
   const qoqRows = useMemo(
-    () => buildQuarterChangeRows(positions, priorPositions),
-    [positions, priorPositions],
+    () => buildQuarterChangeRows(positions, priorPositions, latestTotalValue),
+    [positions, priorPositions, latestTotalValue],
   );
 
   const sectorBreakdown = useMemo(() => {
@@ -294,7 +294,7 @@ function FundDetailView({ fundId }: { fundId: string }) {
       <div className="grid gap-3" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
         <Panel
           title="Quarter-to-quarter change"
-          subtitle={`${data.prior?.period ?? "Prior"} → ${latest?.period ?? "Latest"} · union of both filings`}
+          subtitle={`${data.prior?.period ?? "Prior"} → ${latest?.period ?? "Latest"} · share deltas + current portfolio weight (latest filing)`}
           testId="panel-positions"
         >
           <div className="overflow-x-auto">
@@ -308,8 +308,7 @@ function FundDetailView({ fundId }: { fundId: string }) {
                   <th className="text-right num px-3 py-2">Latest shares</th>
                   <th className="text-right num px-3 py-2"># Δ</th>
                   <th className="text-right num px-3 py-2">% Δ</th>
-                  <th className="text-right num px-3 py-2">Weight Δ</th>
-                  <th className="text-right num px-3 py-2">Value Δ</th>
+                  <th className="text-right num px-3 py-2">Portfolio Weight</th>
                   <th className="text-left px-3 py-2">Action</th>
                 </tr>
               </thead>
@@ -327,11 +326,8 @@ function FundDetailView({ fundId }: { fundId: string }) {
                     <td className={changeCellClass(p.shareChangePct)}>
                       {p.shareChangePct === null ? "N/A" : fmtPercent(p.shareChangePct, 0)}
                     </td>
-                    <td className={changeCellClass(p.weightChange)}>
-                      {p.weightChange === null ? "N/A" : `${p.weightChange > 0 ? "+" : ""}${p.weightChange.toFixed(1)}pp`}
-                    </td>
-                    <td className={changeCellClass(p.valueChange)}>
-                      {p.valueChange === null ? "N/A" : `${p.valueChange > 0 ? "+" : ""}$${p.valueChange.toFixed(0)}M`}
+                    <td className="text-right num px-3 py-2">
+                      {p.portfolioWeight === null ? "N/A" : `${p.portfolioWeight.toFixed(1)}%`}
                     </td>
                     <td className="px-3 py-2">
                       <ActionPill action={p.action} />
@@ -442,7 +438,11 @@ function positionKey(p: Position): string {
   return p.cusip || p.ticker;
 }
 
-function buildQuarterChangeRows(latest: Position[], prior: Position[]): QuarterChangeRow[] {
+function buildQuarterChangeRows(
+  latest: Position[],
+  prior: Position[],
+  latestTotalValue: number,
+): QuarterChangeRow[] {
   const latestMap = new Map(latest.map((p) => [positionKey(p), p]));
   const priorMap = new Map(prior.map((p) => [positionKey(p), p]));
   const keys = Array.from(new Set([...latestMap.keys(), ...priorMap.keys()]));
@@ -458,8 +458,11 @@ function buildQuarterChangeRows(latest: Position[], prior: Position[]): QuarterC
         : !l && p
           ? -100
           : null;
-    const weightChange = l && p ? l.weight - p.weight : l ? l.weight : p ? -p.weight : null;
-    const valueChange = l && p ? l.value - p.value : l ? l.value : p ? -p.value : null;
+    const portfolioWeight = l && latestTotalValue > 0
+      ? (l.value / latestTotalValue) * 100
+      : !l && p
+        ? 0
+        : null;
     const action: Position["action"] = !p
       ? "new"
       : !l
@@ -481,8 +484,7 @@ function buildQuarterChangeRows(latest: Position[], prior: Position[]): QuarterC
       priorShares: p?.shares ?? null,
       shareChange,
       shareChangePct,
-      weightChange,
-      valueChange,
+      portfolioWeight,
       action,
     };
   }).sort((a, b) => {
