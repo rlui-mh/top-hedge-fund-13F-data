@@ -62,6 +62,22 @@ export type InsertFund = z.infer<typeof insertFundSchema>;
 export type InsertFiling = z.infer<typeof insertFilingSchema>;
 export type InsertCompany = z.infer<typeof insertCompanySchema>;
 
+/* ------- Quote driver cache (persisted, 2-hour TTL) ------- */
+
+export interface QuoteDriverSource {
+  title: string;
+  source: string;
+  url: string;
+}
+
+export interface QuoteDriver {
+  symbol: string;
+  tag: string;           // ≤ 6 words shown inline on the tile
+  sentence: string;      // 1-2 sentence shown in the hover tooltip
+  sources: QuoteDriverSource[];
+  generatedAt: string;   // ISO — cached for 2 hours
+}
+
 /* ------- Wire-format types for non-persisted API responses ------- */
 
 export interface Quote {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Panel, PanelRow } from "@/components/Panel";
-import { QuoteTile, useQuotes } from "@/components/Quote";
+import { QuoteTile, useQuotes, useQuoteDrivers } from "@/components/Quote";
 import type {
   MacroBrief,
   PolicyItem,
@@ -9,6 +9,7 @@ import type {
   GeoRisk,
   IpoEvent,
   Quote,
+  QuoteDriver,
 } from "@shared/schema";
 import {
   fmtPercent,
@@ -36,6 +37,9 @@ import { cn } from "@/lib/utils";
 
 export default function MacroPulse() {
   const { data: quotes = [], isLoading } = useQuotes();
+  const { data: drivers = [] } = useQuoteDrivers();
+
+  const driverMap = new Map(drivers.map((d) => [d.symbol, d]));
 
   const groups = {
     equity:    quotes.filter((q) => q.group === "equity"),
@@ -43,11 +47,6 @@ export default function MacroPulse() {
     fx:        quotes.filter((q) => q.group === "fx"),
     rates:     quotes.filter((q) => q.group === "rates"),
   };
-
-  // 10Y/2Y spread, computed from rates feed
-  const ten = quotes.find((q) => q.symbol === "US10Y");
-  const two = quotes.find((q) => q.symbol === "US2Y");
-  const spreadBps = ten && two ? (ten.price - two.price) * 100 : null;
 
   return (
     <div className="p-3 grid gap-3" style={{ gridTemplateColumns: "1fr" }} data-testid="page-macro">
@@ -62,6 +61,7 @@ export default function MacroPulse() {
           title="Equity Indices"
           subtitle="US"
           quotes={groups.equity}
+          driverMap={driverMap}
           loading={isLoading}
           testId="panel-equity"
         />
@@ -69,6 +69,7 @@ export default function MacroPulse() {
           title="Commodities"
           subtitle="Energy · Metals"
           quotes={groups.commodity}
+          driverMap={driverMap}
           loading={isLoading}
           testId="panel-commodities"
         />
@@ -76,6 +77,7 @@ export default function MacroPulse() {
           title="FX"
           subtitle="USD crosses"
           quotes={groups.fx}
+          driverMap={driverMap}
           loading={isLoading}
           testId="panel-fx"
         />
@@ -83,18 +85,9 @@ export default function MacroPulse() {
           title="Rates"
           subtitle="US Treasury"
           quotes={groups.rates}
+          driverMap={driverMap}
           loading={isLoading}
           testId="panel-rates"
-          footer={
-            spreadBps !== null && (
-              <PanelRow
-                label="10Y – 2Y spread"
-                value={`${(spreadBps).toFixed(0)} bps`}
-                hint={spreadBps < 0 ? "Inverted" : "Positive"}
-                testId="row-yield-curve"
-              />
-            )
-          }
         />
       </div>
 
@@ -137,15 +130,15 @@ function SnapshotPanel({
   title,
   subtitle,
   quotes,
+  driverMap,
   loading,
-  footer,
   testId,
 }: {
   title: string;
   subtitle: string;
   quotes: Quote[];
+  driverMap: Map<string, QuoteDriver>;
   loading: boolean;
-  footer?: React.ReactNode;
   testId?: string;
 }) {
   return (
@@ -155,9 +148,8 @@ function SnapshotPanel({
       ) : (
         <div className="divide-row">
           {quotes.map((q) => (
-            <QuoteTile key={q.symbol} q={q} />
+            <QuoteTile key={q.symbol} q={q} driver={driverMap.get(q.symbol)} />
           ))}
-          {footer}
         </div>
       )}
     </Panel>

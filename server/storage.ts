@@ -3,6 +3,7 @@ import type {
   Fund, InsertFund,
   Filing, InsertFiling,
   Company, InsertCompany,
+  QuoteDriver,
 } from "@shared/schema";
 import { drizzle } from "drizzle-orm/better-sqlite3";
 import Database from "better-sqlite3";
@@ -17,6 +18,13 @@ export const db = drizzle(sqlite);
 
 // Ensure tables exist (single-file SQLite, no migrations).
 sqlite.exec(`
+  CREATE TABLE IF NOT EXISTS quote_drivers (
+    symbol      TEXT PRIMARY KEY,
+    tag         TEXT NOT NULL,
+    sentence    TEXT NOT NULL,
+    sources     TEXT NOT NULL,
+    generated_at TEXT NOT NULL
+  );
   CREATE TABLE IF NOT EXISTS funds (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -45,6 +53,8 @@ sqlite.exec(`
 `);
 
 export interface IStorage {
+  getDriver(symbol: string): Promise<QuoteDriver | undefined>;
+  setDriver(driver: QuoteDriver): Promise<void>;
   listFunds(): Promise<Fund[]>;
   getFund(id: string): Promise<Fund | undefined>;
   listFilings(fundId: string): Promise<Filing[]>;
@@ -56,6 +66,26 @@ export interface IStorage {
 }
 
 class DatabaseStorage implements IStorage {
+  async getDriver(symbol: string): Promise<QuoteDriver | undefined> {
+    const row = sqlite.prepare(
+      "SELECT symbol, tag, sentence, sources, generated_at FROM quote_drivers WHERE symbol = ?",
+    ).get(symbol) as { symbol: string; tag: string; sentence: string; sources: string; generated_at: string } | undefined;
+    if (!row) return undefined;
+    return {
+      symbol: row.symbol,
+      tag: row.tag,
+      sentence: row.sentence,
+      sources: JSON.parse(row.sources),
+      generatedAt: row.generated_at,
+    };
+  }
+
+  async setDriver(driver: QuoteDriver): Promise<void> {
+    sqlite.prepare(
+      "INSERT OR REPLACE INTO quote_drivers (symbol, tag, sentence, sources, generated_at) VALUES (?, ?, ?, ?, ?)",
+    ).run(driver.symbol, driver.tag, driver.sentence, JSON.stringify(driver.sources), driver.generatedAt);
+  }
+
   async listFunds() {
     const rows = db.select().from(funds).all();
     const order = new Map(FUNDS_SEED.map((f, i) => [f.id, i]));

@@ -1,6 +1,7 @@
 import type { Express, Request, Response } from "express";
 import type { Server } from "node:http";
 import { storage } from "./storage";
+import { getQuoteDrivers } from "./services/drivers";
 import {
   QUOTES_SEED,
   quoteJitter,
@@ -43,9 +44,21 @@ export async function registerRoutes(
    *  TAB 1 — MACRO PULSE
    * ============================ */
 
-  // Live-style market snapshot (with light bounded jitter so it feels live)
+  // Live-style market snapshot — trimmed to the 7 key symbols
+  const KEY_SYMBOLS = new Set(["SPX", "NDX", "VIX", "CL", "GC", "DXY", "US10Y"]);
   app.get("/api/quotes", (_req, res) => {
-    res.json(QUOTES_SEED.map(quoteJitter));
+    res.json(QUOTES_SEED.filter((q) => KEY_SYMBOLS.has(q.symbol)).map(quoteJitter));
+  });
+
+  // Quote drivers — Exa + Claude synthesis, cached 2h in SQLite
+  app.get("/api/quotes/drivers", async (_req, res) => {
+    try {
+      const drivers = await getQuoteDrivers();
+      res.json(drivers);
+    } catch (err) {
+      console.error("[routes] /api/quotes/drivers error:", err);
+      res.status(500).json({ message: "Driver fetch failed" });
+    }
   });
 
   // Macro brief (AI-synthesized; here seeded)
