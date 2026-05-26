@@ -58,6 +58,8 @@ interface QuarterChangeRow {
   shareChange: number | null;
   shareChangePct: number | null;
   portfolioWeight: number | null;
+  priorPortfolioWeight: number | null;
+  portfolioWeightDelta: number | null;
   action: Position["action"];
 }
 
@@ -135,6 +137,8 @@ function ExplainerRow() {
   );
 }
 
+const FEATURED_FUNDS = new Set(["tci", "pershing", "berkshire"]);
+
 function FundRail({
   funds,
   loading,
@@ -158,13 +162,16 @@ function FundRail({
         )}
         {funds.map((o) => {
           const isSel = o.fund.id === selected;
+          const isFeatured = FEATURED_FUNDS.has(o.fund.id);
           return (
             <li key={o.fund.id}>
               <button
                 type="button"
                 className={cn(
                   "w-full text-left px-3 py-2 row-hover",
-                  isSel && "bg-sidebar-accent/40",
+                  isFeatured && !isSel && "bg-[#0f2044] border-l-2 border-blue-500/60",
+                  isFeatured && isSel && "bg-[#1a3460] border-l-2 border-blue-400",
+                  !isFeatured && isSel && "bg-sidebar-accent/40",
                 )}
                 onClick={() => onSelect(o.fund.id)}
                 data-testid={`fund-${o.fund.id}`}
@@ -243,9 +250,13 @@ function FundDetailView({ fundId }: { fundId: string }) {
     () => positions.reduce((s, p) => s + p.value, 0),
     [positions],
   );
+  const priorPositionsTotal = useMemo(
+    () => priorPositions.reduce((s, p) => s + p.value, 0),
+    [priorPositions],
+  );
   const qoqRows = useMemo(
-    () => buildQuarterChangeRows(positions, priorPositions, latestPositionsTotal),
-    [positions, priorPositions, latestPositionsTotal],
+    () => buildQuarterChangeRows(positions, priorPositions, latestPositionsTotal, priorPositionsTotal),
+    [positions, priorPositions, latestPositionsTotal, priorPositionsTotal],
   );
 
   const sectorBreakdown = useMemo(() => {
@@ -312,6 +323,7 @@ function FundDetailView({ fundId }: { fundId: string }) {
                   <th className="text-right num px-3 py-2"># Δ</th>
                   <th className="text-right num px-3 py-2">% Δ</th>
                   <th className="text-right num px-3 py-2">Portfolio Weight</th>
+                  <th className="text-right num px-3 py-2">Wt Δ</th>
                   <th className="text-left px-3 py-2">Action</th>
                 </tr>
               </thead>
@@ -331,6 +343,11 @@ function FundDetailView({ fundId }: { fundId: string }) {
                     </td>
                     <td className="text-right num px-3 py-2">
                       {p.portfolioWeight === null ? "N/A" : `${p.portfolioWeight.toFixed(1)}%`}
+                    </td>
+                    <td className={changeCellClass(p.portfolioWeightDelta)}>
+                      {p.portfolioWeightDelta === null
+                        ? "—"
+                        : `${p.portfolioWeightDelta > 0 ? "+" : ""}${p.portfolioWeightDelta.toFixed(1)}pp`}
                     </td>
                     <td className="px-3 py-2">
                       <ActionPill action={p.action} />
@@ -445,6 +462,7 @@ function buildQuarterChangeRows(
   latest: Position[],
   prior: Position[],
   latestPositionsTotal: number,
+  priorPositionsTotal: number,
 ): QuarterChangeRow[] {
   const latestMap = new Map(latest.map((p) => [positionKey(p), p]));
   const priorMap = new Map(prior.map((p) => [positionKey(p), p]));
@@ -466,6 +484,17 @@ function buildQuarterChangeRows(
       : !l && p
         ? 0
         : null;
+    const priorPortfolioWeight = p && priorPositionsTotal > 0
+      ? (p.value / priorPositionsTotal) * 100
+      : null;
+    const portfolioWeightDelta =
+      portfolioWeight !== null && priorPortfolioWeight !== null
+        ? portfolioWeight - priorPortfolioWeight
+        : portfolioWeight !== null && !p
+          ? null   // new position — no prior weight to diff against
+          : !l && priorPortfolioWeight !== null
+            ? -priorPortfolioWeight  // exited — weight went to 0
+            : null;
     const action: Position["action"] = !p
       ? "new"
       : !l
@@ -488,6 +517,8 @@ function buildQuarterChangeRows(
       shareChange,
       shareChangePct,
       portfolioWeight,
+      priorPortfolioWeight,
+      portfolioWeightDelta,
       action,
     };
   }).sort((a, b) => {
