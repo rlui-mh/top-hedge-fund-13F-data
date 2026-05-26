@@ -1,5 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
-import Exa from "exa-js";
+import { Exa } from "exa-js";
 import { storage } from "../storage";
 import type { QuoteDriver, QuoteDriverSource } from "@shared/schema";
 
@@ -48,18 +48,18 @@ function isFresh(generatedAt: string): boolean {
 }
 
 async function fetchDriverForSymbol(
-  exa: Exa,
+  exa: InstanceType<typeof Exa>,
   anthropic: Anthropic,
   cfg: SymbolConfig,
 ): Promise<QuoteDriver> {
   // 1. Exa search
   const startDate = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
-  const exaResult = await (exa as any).searchAndContents(cfg.query, {
+  const exaResult = await exa.searchAndContents(cfg.query, {
     numResults: 3,
     includeDomains: INCLUDE_DOMAINS,
     startPublishedDate: startDate,
-    text: { maxCharacters: 600 },
-  });
+    text: true,
+  } as any);
 
   const results: Array<{ title: string; url: string; publishedDate?: string; text?: string }> =
     exaResult.results ?? [];
@@ -86,7 +86,7 @@ async function fetchDriverForSymbol(
 
   // 2. Claude synthesis
   const msg = await anthropic.messages.create({
-    model: "claude-opus-4-5",
+    model: "claude-3-5-haiku-20241022",
     max_tokens: 200,
     system: `You are a terse financial analyst. Given news snippets, produce:
 1. TAG: ≤ 6 words explaining the primary driver (e.g. "Fed hawkish, yields rising" or "Oil supply cut fears")
@@ -155,8 +155,8 @@ export async function getQuoteDrivers(): Promise<QuoteDriver[]> {
       const driver = await fetchDriverForSymbol(exa, anthropic, cfg);
       await storage.setDriver(driver);
       drivers.push(driver);
-    } catch (err) {
-      console.error(`[drivers] failed for ${cfg.symbol}:`, err);
+    } catch (err: any) {
+      console.error(`[drivers] failed for ${cfg.symbol}:`, err?.message ?? err);
       // Return stale cache if available, else placeholder
       const stale = await storage.getDriver(cfg.symbol);
       drivers.push(stale ?? {
