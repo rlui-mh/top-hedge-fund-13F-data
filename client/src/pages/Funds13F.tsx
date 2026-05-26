@@ -160,7 +160,13 @@ function FundRail({
         {loading && (
           <li className="px-3 py-3 text-[12px] text-muted-foreground">Loading…</li>
         )}
-        {funds.map((o) => {
+        {[...funds]
+          .sort((a, b) => {
+            const aFeat = FEATURED_FUNDS.has(a.fund.id) ? 0 : 1;
+            const bFeat = FEATURED_FUNDS.has(b.fund.id) ? 0 : 1;
+            return aFeat - bFeat;
+          })
+          .map((o) => {
           const isSel = o.fund.id === selected;
           const isFeatured = FEATURED_FUNDS.has(o.fund.id);
           return (
