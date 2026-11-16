@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import type { Server } from "node:http";
 import { storage } from "./storage";
+import { computeMovers } from "@shared/movers";
 
 /* ----------------------------------------------------------------------
  * Project Hyperion API routes.
@@ -47,24 +48,25 @@ export async function registerRoutes(
   // Snapshot used on the 13F overview row
   app.get("/api/13f/overview", async (_req, res) => {
     const funds = await storage.listFunds();
-    const filings = await storage.listAllLatestFilings();
-    const byFund = new Map(filings.map((f) => [f.fundId, f]));
     res.json(
-      funds.map((f) => {
-        const filing = byFund.get(f.id);
-        const positions = filing ? JSON.parse(filing.positions) : [];
-        const topPositions = positions.slice(0, 3).map((p: any) => p.ticker);
-        const movers = positions.filter((p: any) => p.action === "new" || p.action === "exited").length;
-        return {
-          fund: f,
-          period: filing?.period,
-          filedAt: filing?.filedAt,
-          totalValue: filing?.totalValue,
-          numPositions: filing?.numPositions,
-          topPositions,
-          movers,
-        };
-      }),
+      await Promise.all(
+        funds.map(async (f) => {
+          const [filing, prior] = await storage.listFilings(f.id);
+          const positions = filing ? JSON.parse(filing.positions) : [];
+          const priorPositions = prior ? JSON.parse(prior.positions) : [];
+          const topPositions = positions.slice(0, 3).map((p: any) => p.ticker);
+          const movers = computeMovers(positions, priorPositions).length;
+          return {
+            fund: f,
+            period: filing?.period,
+            filedAt: filing?.filedAt,
+            totalValue: filing?.totalValue,
+            numPositions: filing?.numPositions,
+            topPositions,
+            movers,
+          };
+        }),
+      ),
     );
   });
 

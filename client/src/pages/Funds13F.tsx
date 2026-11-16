@@ -4,6 +4,7 @@ import { Panel } from "@/components/Panel";
 import type { Fund, Filing } from "@shared/schema";
 import { fmtMoney, fmtPercent, fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { computeMovers, moverLabel, MOVER_THRESHOLD_PCT, type Mover } from "@shared/movers";
 import { Info, Layers, ChevronRight, AlertCircle } from "lucide-react";
 import {
   PieChart,
@@ -194,7 +195,7 @@ function FundRail({
                   <span>·</span>
                   <span className="num">{o.totalValue ? fmtMoney(o.totalValue) : "—"} AUM (13F)</span>
                   {o.movers && o.movers > 0 ? (
-                    <span className="ml-auto pill bg-primary/15 text-primary">{o.movers} movers</span>
+                    <span className="ml-auto pill bg-primary/15 text-primary">{moverLabel(o.movers)}</span>
                   ) : null}
                 </div>
               </button>
@@ -284,13 +285,27 @@ function FundDetailView({ fundId }: { fundId: string }) {
   }
 
   const { fund, latest } = data;
-  const movers = qoqRows.filter((p) => p.action === "new" || p.action === "exited");
+  const movers = computeMovers(positions, priorPositions);
+  const bySize = (a: Mover, b: Mover) => Math.abs(b.changePct ?? 0) - Math.abs(a.changePct ?? 0);
   const conviction = qoqRows.filter(
     (p) => p.shareChangePct !== null && Math.abs(p.shareChangePct) >= 15 && p.action !== "unchanged",
   );
 
   return (
     <div className="grid gap-3">
+      <Panel
+        title="New & exited positions"
+        subtitle={`Movers this quarter · ${moverLabel(movers.length)} · new, exited, or size Δ ≥ ${MOVER_THRESHOLD_PCT}%`}
+        testId="panel-movers"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-0">
+          <MoverList title="New" items={movers.filter((m) => m.kind === "new")} tone="pos" />
+          <MoverList title="Exited" items={movers.filter((m) => m.kind === "exited")} tone="neg" />
+          <MoverList title={`Increased ≥${MOVER_THRESHOLD_PCT}%`} items={movers.filter((m) => m.kind === "increased").sort(bySize)} tone="pos" />
+          <MoverList title={`Decreased ≥${MOVER_THRESHOLD_PCT}%`} items={movers.filter((m) => m.kind === "decreased").sort(bySize)} tone="neg" />
+        </div>
+      </Panel>
+
       <Panel
         title={fund.name}
         subtitle={`${fund.style} · CIK ${fund.cik}`}
@@ -430,12 +445,6 @@ function FundDetailView({ fundId }: { fundId: string }) {
         </div>
       </div>
 
-      <Panel title="New & exited positions" subtitle="Movers this quarter" testId="panel-movers">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-          <MoverList title="New" items={movers.filter((p) => p.action === "new")} tone="pos" />
-          <MoverList title="Exited" items={movers.filter((p) => p.action === "exited")} tone="neg" />
-        </div>
-      </Panel>
     </div>
   );
 }
@@ -560,11 +569,11 @@ function MoverList({
   tone,
 }: {
   title: string;
-  items: QuarterChangeRow[];
+  items: Mover[];
   tone: "pos" | "neg";
 }) {
   return (
-    <div className="border-card-border md:[&:not(:last-child)]:border-r">
+    <div className="border-b md:border-b-0 border-card-border md:[&:not(:last-child)]:border-r" data-testid={`movers-${title.split(" ")[0].toLowerCase()}`}>
       <div className="px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/80 border-b border-card-border">
         {title} · <span className="num">{items.length}</span>
       </div>
@@ -572,16 +581,18 @@ function MoverList({
         {items.length === 0 && (
           <li className="px-3 py-2 text-[11.5px] text-muted-foreground italic">None</li>
         )}
-        {items.map((p) => (
-          <li key={p.ticker} className="px-3 py-1.5 flex items-baseline justify-between text-[12px]">
-            <div>
-              <span className="font-medium">{p.ticker}</span>
-              <span className="ml-2 text-muted-foreground">{p.name}</span>
+        {items.map((m) => (
+          <li key={m.key} className="px-3 py-1.5 flex items-baseline justify-between gap-2 text-[12px]">
+            <div className="min-w-0 truncate">
+              <span className="font-medium">{m.ticker}</span>
+              <span className="ml-2 text-muted-foreground">{m.name}</span>
             </div>
-            <span className={cn("num text-[11px]", tone === "pos" ? "delta-pos" : "delta-neg")}>
-              {p.action === "new"
-                ? `$${(p.latest?.value ?? 0).toFixed(0)}M`
-                : `$${(p.prior?.value ?? 0).toFixed(0)}M`}
+            <span className={cn("num text-[11px] shrink-0", tone === "pos" ? "delta-pos" : "delta-neg")}>
+              {m.kind === "new"
+                ? `$${(m.latestValue ?? 0).toFixed(0)}M`
+                : m.kind === "exited"
+                  ? `$${(m.priorValue ?? 0).toFixed(0)}M`
+                  : fmtPercent(m.changePct ?? 0, 1)}
             </span>
           </li>
         ))}
