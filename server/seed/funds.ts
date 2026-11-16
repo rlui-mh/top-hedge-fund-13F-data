@@ -12,18 +12,6 @@ export const FUNDS_SEED: Fund[] = [
   { id: "tci",           name: "TCI Fund Management",     manager: "Christopher Hohn",                cik: "0001647251", aum: "$45B",  style: "Concentrated Quality" },
   { id: "pershing",      name: "Pershing Square Capital",manager: "Bill Ackman",                    cik: "0001336528", aum: "$18B",  style: "Concentrated Activist" },
   { id: "berkshire",     name: "Berkshire Hathaway",      manager: "Warren Buffett",                 cik: "0001067983", aum: "$1.05T",style: "Value / Long-term Compounder" },
-  { id: "bridgewater",   name: "Bridgewater Associates", manager: "Ray Dalio (CIO Office)",        cik: "0001350694", aum: "$152B", style: "Global Macro" },
-  { id: "citadel",       name: "Citadel Advisors",       manager: "Ken Griffin",                    cik: "0001423053", aum: "$397B", style: "Multistrat" },
-  { id: "tiger-global",  name: "Tiger Global Mgmt",      manager: "Chase Coleman",                  cik: "0001167483", aum: "$36B",  style: "Crossover Growth" },
-  { id: "coatue",        name: "Coatue Mgmt",            manager: "Philippe Laffont",               cik: "0001135730", aum: "$54B",  style: "Crossover TMT" },
-  { id: "viking",        name: "Viking Global",          manager: "O. Andreas Halvorsen",           cik: "0001103804", aum: "$48B",  style: "L/S Equity" },
-  { id: "duquesne",      name: "Duquesne Family Office", manager: "Stanley Druckenmiller",          cik: "0001536411", aum: "$5B",   style: "Macro/Equity" },
-  { id: "soros",         name: "Soros Fund Mgmt",        manager: "Dawn Fitzpatrick (CIO)",         cik: "0001029160", aum: "$28B",  style: "Macro/Multistrat" },
-  { id: "third-point",   name: "Third Point",            manager: "Dan Loeb",                       cik: "0001040273", aum: "$11B",  style: "Event-driven L/S" },
-  { id: "greenlight",    name: "Greenlight Capital",     manager: "David Einhorn",                  cik: "0001079114", aum: "$2.3B", style: "Value L/S" },
-  { id: "lone-pine",     name: "Lone Pine Capital",      manager: "Stephen Mandel",                 cik: "0001061165", aum: "$15B",  style: "L/S Equity" },
-  { id: "d1-capital",    name: "D1 Capital Partners",    manager: "Daniel Sundheim",                cik: "0001758386", aum: "$24B",  style: "L/S Multistrat" },
-  { id: "appaloosa",     name: "Appaloosa Mgmt",         manager: "David Tepper",                   cik: "0001006438", aum: "$6.7B", style: "Event/Distressed" },
 ];
 
 interface SeedPosition {
@@ -123,58 +111,6 @@ export const FILINGS_SEED: Omit<Filing, "id">[] = [
     { ticker: "FER",   cusip: "N3168P101", name: "FERROVIAL SE",                  value: 1328,  shares: 20740214, weight: 2.9,  change: 0,     action: "unchanged" },
   ]),
 
-  // ---------- Bridgewater ----------
-  filing("bridgewater", "2024-Q4", "2025-02-14", [
-    { ticker: "IVV",  name: "iShares Core S&P 500 ETF", value: 2840, shares: 4.95, weight: 18.4, change: +5.2,  action: "increased" },
-    { ticker: "SPY",  name: "SPDR S&P 500 ETF",         value: 1925, shares: 3.35, weight: 12.5, change: -1.4,  action: "decreased" },
-    { ticker: "GLD",  name: "SPDR Gold Shares",         value:  712, shares: 2.84, weight:  4.6, change: +14.1, action: "increased" },
-    { ticker: "EEM",  name: "iShares EM ETF",           value:  680, shares: 17.0, weight:  4.4, change: +6.8,  action: "increased" },
-    { ticker: "PG",   name: "Procter & Gamble",         value:  590, shares: 3.4,  weight:  3.8, change: +2.1,  action: "increased" },
-    { ticker: "JNJ",  name: "Johnson & Johnson",        value:  544, shares: 3.7,  weight:  3.5, change: -3.2,  action: "decreased" },
-    { ticker: "KO",   name: "Coca-Cola",                value:  520, shares: 8.4,  weight:  3.4, change: 0,     action: "unchanged" },
-    { ticker: "GOOGL",name: "Alphabet Cl A",            value:  385, shares: 2.3,  weight:  2.5, change: +44,   action: "new" },
-  ]),
-  // ---------- Citadel ----------
-  filing("citadel", "2024-Q4", "2025-02-14", [
-    { ticker: "AAPL", name: "Apple",                value: 2150, shares: 9.2,  weight: 4.1, change: +12.3, action: "increased" },
-    { ticker: "NVDA", name: "NVIDIA",               value: 1980, shares: 14.7, weight: 3.8, change: +22.1, action: "increased" },
-    { ticker: "MSFT", name: "Microsoft",            value: 1644, shares: 3.85, weight: 3.1, change: +8.4,  action: "increased" },
-    { ticker: "META", name: "Meta Platforms",       value: 1102, shares: 1.93, weight: 2.1, change: +5.2,  action: "increased" },
-    { ticker: "AMZN", name: "Amazon",               value:  920, shares: 4.40, weight: 1.8, change: -2.4,  action: "decreased" },
-    { ticker: "TSLA", name: "Tesla",                value:  712, shares: 1.85, weight: 1.4, change: -18.4, action: "decreased" },
-    { ticker: "GOOGL",name: "Alphabet Cl A",        value:  680, shares: 4.05, weight: 1.3, change: +14.2, action: "increased" },
-    { ticker: "AVGO", name: "Broadcom",             value:  548, shares: 2.44, weight: 1.0, change: +95,   action: "new" },
-  ]),
-  // ---------- Tiger Global ----------
-  filing("tiger-global", "2024-Q4", "2025-02-14", [
-    { ticker: "META", name: "Meta Platforms",       value: 1820, shares: 3.18, weight: 14.4, change: +18.2, action: "increased" },
-    { ticker: "MSFT", name: "Microsoft",            value: 1612, shares: 3.78, weight: 12.7, change: +6.2,  action: "increased" },
-    { ticker: "GOOGL",name: "Alphabet Cl A",        value: 1334, shares: 7.94, weight: 10.5, change: +4.1,  action: "increased" },
-    { ticker: "TSM",  name: "TSMC ADR",             value:  984, shares: 5.34, weight:  7.8, change: +28.4, action: "increased" },
-    { ticker: "AMZN", name: "Amazon",               value:  912, shares: 4.36, weight:  7.2, change: -3.4,  action: "decreased" },
-    { ticker: "NU",   name: "Nu Holdings",          value:  632, shares: 55.8, weight:  5.0, change: +12.4, action: "increased" },
-    { ticker: "SE",   name: "Sea Ltd",              value:  524, shares: 5.20, weight:  4.1, change: -8.2,  action: "decreased" },
-    { ticker: "MELI", name: "MercadoLibre",         value:  476, shares: 0.24, weight:  3.8, change: +9.4,  action: "increased" },
-  ]),
-  // ---------- Coatue ----------
-  filing("coatue", "2024-Q4", "2025-02-14", [
-    { ticker: "META", name: "Meta Platforms",       value: 1124, shares: 1.96, weight: 11.2, change: +22.4, action: "increased" },
-    { ticker: "NVDA", name: "NVIDIA",               value: 1010, shares: 7.49, weight: 10.1, change: +18.4, action: "increased" },
-    { ticker: "AMZN", name: "Amazon",               value:  922, shares: 4.41, weight:  9.2, change: +6.8,  action: "increased" },
-    { ticker: "GOOGL",name: "Alphabet Cl A",        value:  610, shares: 3.63, weight:  6.1, change: +4.2,  action: "increased" },
-    { ticker: "TSM",  name: "TSMC ADR",             value:  548, shares: 2.97, weight:  5.5, change: +44,   action: "new" },
-    { ticker: "CRWD", name: "CrowdStrike",          value:  412, shares: 1.20, weight:  4.1, change: +14.2, action: "increased" },
-    { ticker: "DASH", name: "DoorDash",             value:  338, shares: 2.55, weight:  3.4, change: -6.4,  action: "decreased" },
-  ]),
-  // ---------- Viking ----------
-  filing("viking", "2024-Q4", "2025-02-14", [
-    { ticker: "MSFT", name: "Microsoft",            value: 1284, shares: 3.01, weight:  9.5, change: +6.4,  action: "increased" },
-    { ticker: "META", name: "Meta Platforms",       value:  988, shares: 1.72, weight:  7.3, change: +12.3, action: "increased" },
-    { ticker: "ELV",  name: "Elevance Health",      value:  624, shares: 1.42, weight:  4.6, change: +2.4,  action: "increased" },
-    { ticker: "NVDA", name: "NVIDIA",               value:  582, shares: 4.32, weight:  4.3, change: +44,   action: "new" },
-    { ticker: "GOOGL",name: "Alphabet Cl A",        value:  548, shares: 3.26, weight:  4.1, change: -2.4,  action: "decreased" },
-    { ticker: "UNH",  name: "UnitedHealth",         value:  482, shares: 0.92, weight:  3.6, change: +1.4,  action: "increased" },
-  ]),
   // ---------- Berkshire Hathaway ----------
   filing("berkshire", "2026-Q1", "2026-05-15", [
     { ticker: "AAPL", cusip: "037833100", name: "APPLE INC",                value: 75200, shares: 300000000, weight: 28.4, change: 0,     action: "unchanged" },
@@ -203,67 +139,6 @@ export const FILINGS_SEED: Omit<Filing, "id">[] = [
     { ticker: "QSR",   cusip: "76131D103", name: "RESTAURANT BRANDS INTL INC",   value: 1674, shares: 22645483, weight: 10.7, change: -1.0,  action: "decreased" },
     { ticker: "SEAT",  cusip: "812215200", name: "SEAPORT ENTMT GROUP INC",      value: 108,  shares: 5023780,  weight: 0.7,  change: 0,     action: "unchanged" },
     { ticker: "UBER",  cusip: "90353T100", name: "UBER TECHNOLOGIES INC",         value: 2155, shares: 29958771, weight: 13.7, change: -0.8,  action: "decreased" },
-  ]),
-  // ---------- Duquesne ----------
-  filing("duquesne", "2024-Q4", "2025-02-14", [
-    { ticker: "PANW", name: "Palo Alto Networks",   value:  324, shares: 0.85, weight:  7.4, change: +22.4, action: "increased" },
-    { ticker: "MSFT", name: "Microsoft",            value:  298, shares: 0.70, weight:  6.8, change: +6.4,  action: "increased" },
-    { ticker: "NVDA", name: "NVIDIA",               value:  244, shares: 1.81, weight:  5.6, change: -32.4, action: "decreased" },
-    { ticker: "TSM",  name: "TSMC ADR",             value:  212, shares: 1.15, weight:  4.8, change: +44,   action: "new" },
-    { ticker: "MA",   name: "Mastercard",           value:  198, shares: 0.38, weight:  4.5, change: +12.4, action: "increased" },
-    { ticker: "FTNT", name: "Fortinet",             value:  176, shares: 1.86, weight:  4.0, change: +6.8,  action: "increased" },
-  ]),
-  // ---------- Soros ----------
-  filing("soros", "2024-Q4", "2025-02-14", [
-    { ticker: "AMZN", name: "Amazon",               value:  342, shares: 1.63, weight:  5.4, change: +12.4, action: "increased" },
-    { ticker: "SMCI", name: "Super Micro",          value:  248, shares: 5.20, weight:  3.9, change: -32.4, action: "decreased" },
-    { ticker: "GFI",  name: "Gold Fields",          value:  192, shares: 11.8, weight:  3.0, change: +18.4, action: "increased" },
-    { ticker: "JD",   name: "JD.com",               value:  176, shares: 4.85, weight:  2.8, change: +44,   action: "new" },
-    { ticker: "META", name: "Meta Platforms",       value:  164, shares: 0.29, weight:  2.6, change: +6.4,  action: "increased" },
-  ]),
-  // ---------- Third Point ----------
-  filing("third-point", "2024-Q4", "2025-02-14", [
-    { ticker: "PCG",  name: "PG&E",                 value:  812, shares: 41.2, weight:  9.2, change: +6.4,  action: "increased" },
-    { ticker: "META", name: "Meta Platforms",       value:  624, shares: 1.09, weight:  7.1, change: +12.4, action: "increased" },
-    { ticker: "AAPL", name: "Apple",                value:  548, shares: 2.34, weight:  6.2, change: +44,   action: "new" },
-    { ticker: "TSM",  name: "TSMC ADR",             value:  482, shares: 2.62, weight:  5.5, change: +18.4, action: "increased" },
-    { ticker: "CSX",  name: "CSX",                  value:  410, shares: 13.8, weight:  4.7, change: +2.4,  action: "increased" },
-    { ticker: "DHR",  name: "Danaher",              value:  376, shares: 1.62, weight:  4.3, change: -3.4,  action: "decreased" },
-  ]),
-  // ---------- Greenlight ----------
-  filing("greenlight", "2024-Q4", "2025-02-14", [
-    { ticker: "GRBK", name: "Green Brick Partners", value:  198, shares: 3.20, weight:  9.4, change: +6.8,  action: "increased" },
-    { ticker: "CC",   name: "Chemours",             value:  142, shares: 7.85, weight:  6.7, change: -22.4, action: "decreased" },
-    { ticker: "AAP",  name: "Advance Auto Parts",   value:  124, shares: 3.20, weight:  5.9, change: +44,   action: "new" },
-    { ticker: "PENN", name: "PENN Entertainment",   value:  108, shares: 6.40, weight:  5.1, change: +2.4,  action: "increased" },
-    { ticker: "VTRS", name: "Viatris",              value:   98, shares: 8.50, weight:  4.6, change: +12.4, action: "increased" },
-  ]),
-  // ---------- Lone Pine ----------
-  filing("lone-pine", "2024-Q4", "2025-02-14", [
-    { ticker: "META", name: "Meta Platforms",       value: 1284, shares: 2.24, weight: 12.1, change: +18.4, action: "increased" },
-    { ticker: "MSFT", name: "Microsoft",            value: 1010, shares: 2.37, weight:  9.5, change: +6.2,  action: "increased" },
-    { ticker: "GOOGL",name: "Alphabet Cl A",        value:  812, shares: 4.84, weight:  7.6, change: +4.2,  action: "increased" },
-    { ticker: "AMZN", name: "Amazon",               value:  624, shares: 2.98, weight:  5.9, change: -3.4,  action: "decreased" },
-    { ticker: "TSM",  name: "TSMC ADR",             value:  548, shares: 2.97, weight:  5.2, change: +44,   action: "new" },
-    { ticker: "MELI", name: "MercadoLibre",         value:  482, shares: 0.24, weight:  4.5, change: +12.4, action: "increased" },
-  ]),
-  // ---------- D1 Capital ----------
-  filing("d1-capital", "2024-Q4", "2025-02-14", [
-    { ticker: "META", name: "Meta Platforms",       value:  912, shares: 1.59, weight:  9.6, change: +14.2, action: "increased" },
-    { ticker: "MSFT", name: "Microsoft",            value:  788, shares: 1.85, weight:  8.3, change: +6.2,  action: "increased" },
-    { ticker: "GOOGL",name: "Alphabet Cl A",        value:  624, shares: 3.72, weight:  6.6, change: +4.2,  action: "increased" },
-    { ticker: "NVDA", name: "NVIDIA",               value:  548, shares: 4.07, weight:  5.8, change: +44,   action: "new" },
-    { ticker: "BKNG", name: "Booking Holdings",     value:  412, shares: 0.10, weight:  4.3, change: -2.4,  action: "decreased" },
-    { ticker: "UBER", name: "Uber",                 value:  348, shares: 5.20, weight:  3.7, change: +12.4, action: "increased" },
-  ]),
-  // ---------- Appaloosa ----------
-  filing("appaloosa", "2024-Q4", "2025-02-14", [
-    { ticker: "BABA", name: "Alibaba",              value:  482, shares: 5.30, weight: 12.4, change: +44,   action: "new" },
-    { ticker: "META", name: "Meta Platforms",       value:  376, shares: 0.66, weight:  9.7, change: -8.4,  action: "decreased" },
-    { ticker: "ORCL", name: "Oracle",               value:  298, shares: 1.70, weight:  7.7, change: +14.2, action: "increased" },
-    { ticker: "AMZN", name: "Amazon",               value:  242, shares: 1.15, weight:  6.2, change: +6.4,  action: "increased" },
-    { ticker: "MU",   name: "Micron",               value:  198, shares: 2.10, weight:  5.1, change: -18.4, action: "decreased" },
-    { ticker: "JD",   name: "JD.com",               value:  164, shares: 4.53, weight:  4.2, change: +44,   action: "new" },
   ]),
 ];
 
@@ -307,16 +182,5 @@ export const FILINGS_PRIOR: Omit<Filing, "id">[] = [
     { ticker: "SEAT",  cusip: "812215200", name: "SEAPORT ENTMT GROUP INC",      value: 108,  shares: 5023780,  weight: 0.7,  change: 0, action: "unchanged" },
     { ticker: "UBER",  cusip: "90353T100", name: "UBER TECHNOLOGIES INC",         value: 2173, shares: 30207734, weight: 13.3, change: 0, action: "unchanged" },
     { ticker: "META",  cusip: "30303M102", name: "META PLATFORMS INC",           value: 1529, shares: 2673569,  weight: 9.4,  change: 0, action: "unchanged" },
-  ]),
-
-  filing("bridgewater", "2024-Q3", "2024-11-14", [
-    { ticker: "IVV",  name: "iShares Core S&P 500 ETF", value: 2700, shares: 4.70, weight: 17.9, change: 0, action: "unchanged" },
-    { ticker: "SPY",  name: "SPDR S&P 500 ETF",         value: 1952, shares: 3.40, weight: 12.9, change: 0, action: "unchanged" },
-    { ticker: "GLD",  name: "SPDR Gold Shares",         value:  624, shares: 2.50, weight:  4.1, change: 0, action: "unchanged" },
-  ]),
-  filing("citadel", "2024-Q3", "2024-11-14", [
-    { ticker: "AAPL", name: "Apple",                value: 1914, shares: 8.19, weight: 3.9, change: 0, action: "unchanged" },
-    { ticker: "NVDA", name: "NVIDIA",               value: 1622, shares: 12.0, weight: 3.3, change: 0, action: "unchanged" },
-    { ticker: "MSFT", name: "Microsoft",            value: 1516, shares: 3.55, weight: 3.1, change: 0, action: "unchanged" },
   ]),
 ];
