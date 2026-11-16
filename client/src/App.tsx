@@ -5,7 +5,6 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
 import { AppShell } from "@/components/AppShell";
 import Funds13F from "@/pages/Funds13F";
 
@@ -14,7 +13,8 @@ function AppRouter() {
     <Switch>
       <Route path="/" component={Funds13F} />
       <Route path="/13f" component={Funds13F} />
-      <Route component={NotFound} />
+      {/* Any other route also opens the 13F Tracker (the only page). */}
+      <Route component={Funds13F} />
     </Switch>
   );
 }
