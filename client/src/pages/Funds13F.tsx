@@ -472,7 +472,7 @@ function buildQuarterChangeRows(
 ): QuarterChangeRow[] {
   const latestMap = new Map(latest.map((p) => [positionKey(p), p]));
   const priorMap = new Map(prior.map((p) => [positionKey(p), p]));
-  const keys = Array.from(new Set([...latestMap.keys(), ...priorMap.keys()]));
+  const keys = Array.from(new Set([...Array.from(latestMap.keys()), ...Array.from(priorMap.keys())]));
 
   return keys.map((key) => {
     const l = latestMap.get(key);
