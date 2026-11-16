@@ -1,0 +1,46 @@
+{
+  "_comment": "State for script/check_13f.py. Maps each fund CIK (10 digits, verified on EDGAR Nov 15, 2026) to its latest 13F-HR/13F-HR/A in the repo's data (server/seed/funds.ts). seen_accessions lists every 13F filing already handled, including notices (13F-NT). Filings dated before watch_since are treated as history. Update with: python3 script/check_13f.py --commit-state",
+  "updated": "2026-11-15",
+  "watch_since": "2025-10-01",
+  "funds": {
+    "0001647251": {
+      "name": "TCI Fund Management",
+      "last_period_of_report": "2026-06-30",
+      "last_accession": "0001647251-26-000007",
+      "last_form": "13F-HR",
+      "last_filing_date": "2026-08-14",
+      "seen_accessions": [
+        "0001647251-25-000014",
+        "0001647251-26-000002",
+        "0001647251-26-000004",
+        "0001647251-26-000007"
+      ]
+    },
+    "0001336528": {
+      "name": "Pershing Square Capital Management",
+      "last_period_of_report": "2026-03-31",
+      "last_accession": "0001172661-26-002336",
+      "last_form": "13F-HR",
+      "last_filing_date": "2026-05-15",
+      "seen_accessions": [
+        "0001172661-25-005039",
+        "0001172661-26-001091",
+        "0001172661-26-002336",
+        "0001172661-26-003777"
+      ]
+    },
+    "0001067983": {
+      "name": "Berkshire Hathaway",
+      "last_period_of_report": "2026-06-30",
+      "last_accession": "0001193125-26-352200",
+      "last_form": "13F-HR",
+      "last_filing_date": "2026-08-14",
+      "seen_accessions": [
+        "0001193125-25-282901",
+        "0001193125-26-054580",
+        "0001193125-26-226661",
+        "0001193125-26-352200"
+      ]
+    }
+  }
+}

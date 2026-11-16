@@ -9,7 +9,7 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 ## Contents
 
 - [Part 1: Hyperion product rules](#part-1-hyperion-product-rules)
-  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) (incl. R37–R38 Competition & moat, R39 Sourced DCF inputs) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
+  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) (incl. R40 deterministic 13F watcher) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) (incl. R37–R38 Competition & moat, R39 Sourced DCF inputs) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
 - [Investing lens hierarchy (Hohn first)](#investing-lens-hierarchy-hohn-first)
   - [How earlier Graham/Fisher conflicts resolve under Hohn](#how-earlier-grahamfisher-conflicts-resolve-under-hohn)
 - [⭐ Where they overlap most](#-where-they-overlap-most)
@@ -135,6 +135,13 @@ Today's values are TCI 4, Pershing Square 5 and Berkshire 24.
 (Before `build:static` existed, the same tweaks were kept by hand in `/workspace/hyp-site` on Grok Bot's box. The script replaces that copy.)
 
 **R19. The server build still works.** `npm run check`, `npm run build` and `npm run dev` stay supported. The server build uses `base: "./"` and the live `/api` routes.
+
+**R40. The 13F watcher is deterministic code, not LLM judgment.** Whether to refresh 13F data is decided only by `python3 script/check_13f.py` (Python stdlib only), reading the committed state file `data/13f_state.json` (TCI 0001647251, Pershing Square 0001336528, Berkshire Hathaway 0001067983). An agent or routine runs it and acts on the exit code; it never second-guesses the result.
+- **Target quarter:** the most recently ended calendar quarter (Mar 31, Jun 30, Sep 30, Dec 31) before today.
+- **Exit codes:** `0` = quarter complete, do nothing (every fund already has a 13F-HR or 13F-HR/A for the target quarter, and no network call is made); `10` = no new filings, do nothing; `20` = new filings, do the data refresh (the JSON lists each one with its EDGAR link); `1` = error, report it and do not refresh.
+- **13F-NT notices** count as new (a heads-up), never as complete. Once every fund is complete, EDGAR is not checked again until the next quarter ends.
+- **After the refresh is merged,** run `python3 script/check_13f.py --commit-state` (optionally `--accession <id>` for each filing handled) and commit `data/13f_state.json`, so the next run sees it.
+- **EDGAR etiquette:** requests send a User-Agent with a contact name and email (override with `SEC_USER_AGENT`) and stay under 10 per second. Tests: `python3 -m unittest discover -s script/tests`.
 
 ### G. Known data caveats
 
