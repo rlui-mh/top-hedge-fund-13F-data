@@ -1,23 +1,16 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useLocation } from "wouter";
-import { Wallet, ChevronsLeft, Clock, Circle } from "lucide-react";
-import { HyperionLogo } from "./HyperionLogo";
+import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fmtTime } from "@/lib/format";
 
 /* ----------------------------------------------------------------------
  * Terminal-style shell.
- *  - sidebar  (fixed nav, dense)
  *  - header   (route title + market session + ticker clock)
  *  - main     (single primary scroll region with overscroll-contain)
  *
  * No mobile drawer: dashboard is desktop-first per spec, but layout
  * collapses to a single column on narrow viewports rather than breaking.
  * ---------------------------------------------------------------------- */
-
-const NAV = [
-  { href: "/",            label: "13F Tracker",        short: "13F", icon: Wallet,    testid: "nav-13f" },
-] as const;
 
 function useClock() {
   const [now, setNow] = useState(() => new Date());
@@ -41,94 +34,14 @@ function sessionLabel(now: Date) {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const [location] = useLocation();
-  const [collapsed, setCollapsed] = useState(false);
   const now = useClock();
   const session = sessionLabel(now);
-
-  const active =
-    NAV.find((n) =>
-      n.href === "/" ? location === "/" : location.startsWith(n.href),
-    ) ?? NAV[0];
 
   return (
     <div
       className="grid h-dvh w-full overflow-hidden"
-      style={{
-        gridTemplateColumns: collapsed ? "52px 1fr" : "208px 1fr",
-        gridTemplateRows: "44px 1fr",
-        transition: "grid-template-columns 180ms ease",
-      }}
+      style={{ gridTemplateRows: "44px 1fr" }}
     >
-      {/* Sidebar */}
-      <aside
-        className="row-span-2 flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground overflow-hidden"
-        data-testid="sidebar"
-      >
-        <div className="flex items-center justify-between h-11 px-3 border-b border-sidebar-border">
-          <div className="text-primary">
-            <HyperionLogo withWordmark={!collapsed} />
-          </div>
-          <button
-            type="button"
-            aria-label="Toggle sidebar"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            onClick={() => setCollapsed((c) => !c)}
-            data-testid="button-toggle-sidebar"
-          >
-            <ChevronsLeft
-              size={14}
-              style={{ transform: collapsed ? "rotate(180deg)" : "none", transition: "transform 200ms" }}
-            />
-          </button>
-        </div>
-
-        <nav className="flex-1 overflow-y-auto overscroll-contain scrollbar-thin py-2 px-1.5">
-          <div className="px-1.5 pb-1 pt-2 text-[9px] uppercase tracking-[0.18em] text-muted-foreground/70">
-            {!collapsed && "Workspaces"}
-          </div>
-          {NAV.map(({ href, label, short, icon: Icon, testid }) => {
-            const isActive =
-              href === "/" ? location === "/" : location.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                data-testid={testid}
-                className={cn(
-                  "flex items-center gap-2 px-2 py-1.5 rounded-sm text-[12px] transition-colors",
-                  "hover:bg-sidebar-accent",
-                  isActive
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-muted-foreground",
-                )}
-                title={collapsed ? label : undefined}
-              >
-                <Icon size={14} className="shrink-0" />
-                <span className={cn("truncate", collapsed && "hidden")}>{label}</span>
-                {!collapsed && (
-                  <span className="ml-auto text-[9px] tracking-widest text-muted-foreground/70">
-                    {short}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {!collapsed && (
-          <div className="border-t border-sidebar-border p-3 text-[10px] text-muted-foreground/80 leading-tight">
-            <div className="flex items-center gap-1.5">
-              <Circle size={6} className="fill-primary text-primary" />
-              <span>v0.1 · single-user local build</span>
-            </div>
-            <div className="mt-1 text-muted-foreground/60">
-              Data is demo / mock. See provider seams.
-            </div>
-          </div>
-        )}
-      </aside>
-
       {/* Header */}
       <header
         className="flex items-center justify-between gap-3 px-4 border-b border-card-border bg-background/80 backdrop-blur"
@@ -139,7 +52,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             className="display text-base font-semibold tracking-tight text-foreground truncate"
             data-testid="text-page-title"
           >
-            {active.label}
+            13F Tracker
           </h1>
           <span className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70 hidden sm:inline">
             Investor Intelligence Terminal
