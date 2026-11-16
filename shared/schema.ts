@@ -14,9 +14,9 @@ import { z } from "zod";
  * ---------------------------------------------------------------------- */
 
 export const funds = sqliteTable("funds", {
-  id: text("id").primaryKey(),                  // e.g. "bridgewater"
+  id: text("id").primaryKey(),                  // e.g. "berkshire"
   name: text("name").notNull(),                 // "Bridgewater Associates"
-  manager: text("manager").notNull(),           // "Ray Dalio"
+  manager: text("manager").notNull(),           // "Warren Buffett"
   cik: text("cik").notNull(),                   // SEC CIK (zero-padded)
   aum: text("aum").notNull(),                   // display string ("$152B")
   style: text("style").notNull(),               // "Global Macro" etc.
