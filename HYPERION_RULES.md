@@ -9,7 +9,7 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 ## Contents
 
 - [Part 1: Hyperion product rules](#part-1-hyperion-product-rules)
-  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
+  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) (incl. R37–R38 Competition & moat) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
 - [Investing lens hierarchy (Hohn first)](#investing-lens-hierarchy-hohn-first)
   - [How earlier Graham/Fisher conflicts resolve under Hohn](#how-earlier-grahamfisher-conflicts-resolve-under-hohn)
 - [⭐ Where they overlap most](#-where-they-overlap-most)
@@ -168,14 +168,15 @@ No jargon goes undefined.
 **R22. The order is fixed.** The sections run in this order:
 1. BLUF
 2. What the company does
-3. Compact scorecard
-4. Key reasons and key risks / thesis breakers (3–5 short bullets each, per company)
-5. Valuation in a few lines plus at most one small sensitivity table
-6. Appendix
+3. Competition & moat (R37)
+4. Compact scorecard
+5. Key reasons and key risks / thesis breakers (3–5 short bullets each, per company)
+6. Valuation in a few lines plus at most one small sensitivity table
+7. Appendix
 
 The appendix holds the full gate walk-through, methodology, assumptions, data gaps and the source list.
 
-**R23. Keep the main body short.** Everything before the appendix is about 400–600 words of prose (up to about 650–700 when R26's first-use definitions need the room, excluding tables), readable in about 2 minutes. Deep detail goes in the appendix, and the appendix itself is trimmed.
+**R23. Keep the main body short.** Everything before the appendix is about 400–600 words of prose (up to about 650–700 when R26's first-use definitions need the room, excluding tables), readable in about 2 minutes. A company report with the Competition & moat section (R37) may run to **about 900 words in total, counting table text**, readable in about 4 minutes; make room by shortening other prose, never by thinning the competition analysis. Deep detail goes in the appendix, and the appendix itself is trimmed.
 
 **R24. Headings state conclusions, not topics.** For example, "VMC is fully priced; MLM is modestly cheap" rather than "Valuation".
 
@@ -192,6 +193,19 @@ The appendix holds the full gate walk-through, methodology, assumptions, data ga
 - moat, hard gate, pro forma, synergies and the names of laws such as the IIJA
 
 Use clear, plain sentences, one idea per sentence where possible. When a number needs context to mean anything (a yield vs the 10-year Treasury, a growth rate vs CPI), give it. Test: a business-school undergraduate can read the main body without looking anything up.
+
+**R37. Every company report has a deep "Competition & moat" section.** It comes right after "What the company does" (R22) and before the scorecard, because Hohn analyses competition before anything else ([Part 2 §1](#1-competition-and-moats-come-first), [§5](#5-conviction-first-the-research-process)). Its heading states the conclusion (R24). It must contain:
+1. **Who the company competes with:** the named national rivals and the kind of local or private competitors, with market share (company-wide, and for key markets where it is published) and how fragmented or concentrated the industry is. Separate businesses with different rivals (for example stone vs lime) are covered separately.
+2. **Local market structure, where it matters:** how far the product economically travels, where the company meets each named rival head to head, and which markets are most crowded.
+3. **A compact competitor table:** each rival's scale, a comparable unit price or margin, and where it meets the company, with a note on any definitions that differ.
+4. **How the moat ties to those rivals:** for each moat type (reserves, permits, distribution, scale, integration, IP, network and so on), say which rivals it beats and why, and say plainly where the moat is weaker or a rival is as strong or stronger.
+5. **Pricing evidence against rivals:** unit price and unit profit vs named peers, and whether the whole industry is raising prices (rational competition) or one company is.
+6. **Hohn's tests, applied by name:** is the moat sustainable, difficult to compete with and difficult to replace (source [S5](#sources)); are substitution and competition risk low; is the competition rational, weak or "apparent"; is scale the only advantage (helpful but not sufficient); and the bear case, "tell me how tech or competition could disrupt this".
+7. **What was not done:** if no reference calls with customers, competitors or their former executives were made, say so.
+
+Use a compact table plus short prose, follow R26, and cite every figure. Inferences, such as local market shares no one publishes, are labelled as inferences.
+
+**R38. No moat points without the competition section.** The scorecard's S1 (Moat) and S5 (Industry structure) lines ([proposed scorecard](#proposed-hohn-first-scorecard-idea-for-later)) are scored only after the R37 section is written, and the S1 "Why" cell names the competition finding. A report without it shows S1 and S5 as "not scored" and gives no total. If the competition work changes a moat or industry-structure judgement, re-score S1 and S5 and update the BLUF in the same change.
 
 ### I. Hyperion Analysis reports in the app
 
@@ -260,6 +274,7 @@ Key: **✅ strong** = an explicit, central part of their approach · **◐ parti
 |---|---|---|---|---|
 | Ignore the crowd and short-termism | ✅ strong | ✅ strong | ✅ strong | ✅ strong |
 | Durable moat / competitive advantage | ✅ strong | ✅ strong | ✅ strong | ◐ partial |
+| Map named competitors before valuing (competition first) | ✅ strong | ◐ partial | ✅ strong | — |
 | Deep research (references, scuttlebutt, knowing the business) | ✅ strong | ✅ strong | ✅ strong | ◐ partial |
 | Long-term holding, rare selling | ✅ strong | ✅ strong | ✅ strong | ✖ conflicts |
 | Concentration in a few great companies | ✅ strong | ✅ strong | ✅ strong | ✖ conflicts |
@@ -285,7 +300,7 @@ Ranked by how many of the four share the idea: strong marks first, then partial.
    - **Fisher:** don't follow the crowd.
    - **Graham:** Mr. Market's moods are there to be used, not followed.
 2. **Moats, competitive advantage and pricing power (Hohn, Buffett and Fisher strong; Graham partial).**
-   - **Hohn:** barriers to entry come first, and pricing power above inflation is the ultimate test. He credits Buffett for this.
+   - **Hohn:** barriers to entry come first, and pricing power above inflation is the ultimate test. He credits Buffett for this. A moat must be sustainable, difficult to compete with and difficult to replace, checked against named rivals before any valuation (S5).
    - **Buffett:** a moat is a deal-breaker. Without one, earnings growth is at risk.
    - **Fisher:** worthwhile, defensible margins and industry-specific advantages.
    - **Graham:** only indirectly, through earnings stability and size.
@@ -343,55 +358,64 @@ Ranked by how many of the four share the idea: strong marks first, then partial.
 
 ## Part 2: Primary lens: Chris Hohn (TCI)
 
-Everything here is paraphrased from the [sources](#sources) (S1 = The Compounding Tortoise, S2 = Morningstar). Short phrases in quotation marks appear verbatim in those sources. Where a point comes from a source author's own commentary rather than from Hohn, it says so.
+Everything here is paraphrased from the [sources](#sources) (S1 = The Compounding Tortoise, S2 = Morningstar, S5 = Sherry Yang's Medium summary of a Hohn video interview). Short phrases in quotation marks appear verbatim in those sources. S5's quotes are as the blogger rendered them ("shared mostly in his own words"); they were not checked against the video itself. Where a point comes from a source author's own commentary rather than from Hohn, it says so.
 
 ### 1. Competition and moats come first
 - Growth and novelty don't matter by themselves. What matters most is high barriers to entry, the "moats" Buffett popularised (S1).
-- His reasoning is that "competition kills profits", and substitution can eliminate a business entirely (S1).
+- His reasoning is that "competition kills profits", and substitution can eliminate a business entirely (S1). S5 puts it the same way: low substitution risk and low competition risk are key, because "both kill profits".
+- **The three-part moat test (S5):** "The best moats are sustainable, difficult to compete with, and difficult to replace." Hyperion applies all three, by name, against a company's actual rivals (R37).
 - He wants **multiple layers** of moat, so that rivals can't replicate the business and new alternatives can't erode it (S1).
 - **Moat types he names (S1):**
   - **Irreplaceable physical assets:** airports, toll roads, railroads and telecom towers, often natural monopolies. For example, nobody will build a second Madrid airport next door.
   - **Hard-to-replicate IP:** aircraft engines, with two dominant players and no new entrant in over 50 years.
   - **Installed base and aftermarket:** recurring spare parts and maintenance on engines.
-  - **Scale:** helpful, though not enough on its own.
+  - **Scale:** helpful, though not enough on its own (S1, S5). A company whose only edge over an equal-sized rival is scale has not passed the moat test.
   - **Network effects:** Visa and Meta.
   - **Brands:** McDonald's, though not every brand qualifies.
   - **Switching costs:** mission-critical software. Microsoft bundling Teams to beat Zoom is the example.
-- **Exchanges as natural monopolies.** Deutsche Börse's Eurex and the London Stock Exchange are cited as winner-takes-all on liquidity, with growth that needs little capital (S1).
+- **Exchanges as natural monopolies.** Deutsche Börse's Eurex and the London Stock Exchange are cited as winner-takes-all on liquidity, with growth that needs little capital (S1). S5 adds that their newer data businesses are "more vulnerable, but still valuable": a moat in one division doesn't automatically cover the next.
 - His framing is that good companies tend to stay good, and bad companies stay bad (S1).
 
 ### 2. Pricing power and essential products
 - **Essential, not discretionary.** The product must be essential. Recurring revenue helps, but it is secondary. Rating agencies are the example: a refinancing can be delayed, but a rating is eventually unavoidable (S1).
 - **No discretionary products.** He has never invested in high-end handbags, because he can't see what makes one bag essential (S1).
-- **The ultimate test is pricing power,** meaning the ability to raise prices above inflation. He credits Buffett with this idea (S1).
+- **The ultimate test is pricing power,** meaning the ability to raise prices above inflation. He credits Buffett with this idea (S1). S5: "Pricing power above inflation is the real test of a moat." Most companies don't have it.
+- **Recurring matters less than essential (S5):** asked about recurring revenue, "It's important, but what matters more is: is it essential?"
+- **Growth isn't required for its own sake.** Whether a company must grow depends on valuation (S5), but "growth without barriers to entry? Not interested."
 - **The 1% example (S1).** With a 20% profit margin, raising prices just 1% above inflation makes profits grow about 5% faster than revenue. Extra pricing flows almost straight to profit (1% of revenue ÷ 20% margin = 5% of profit).
 
 ### 3. "Apparent competition" and regulation
+- **The competition he likes, in his words (S5):** "Rational competition. Weak competition. Apparent competition." For aircraft engines, "reliability matters more than price. It's a rational market."
 - **Apparent competition is ideal:** rivals that exist but are weak and rational, so the industry competes on reliability and relationships rather than price. Aircraft engines are the example: Pratt & Whitney stays in the market despite major technical problems (S1).
 - **Regulation is nuanced.** Strong moats can attract regulators, but regulated businesses aren't automatically out (S1).
   - Hohn has owned airports and electricity transmission companies.
   - Spain's Aena has regulated landing charges, but a much larger unregulated segment (shops, advertising, parking) makes up about 70% of its value. That makes it attractive.
+- **Capital intensity is not a reason to reject (S5).** "Capital intensity alone doesn't matter. What matters is: are the returns high? Is there a barrier to entry?" At airports, the unregulated shops, ads and parking need little capital and earn high returns.
 
 ### 4. Excluded industries: a curated universe
 - **Excluded industries named in the sources:**
   - **Both sources:** banks, retail, insurance and media/advertising agencies.
   - **S2 only:** commodity producers, airlines and utilities.
   - **S1 only:** auto, commodity manufacturing, most manufacturing, tobacco (on ethical grounds), traditional asset managers, fossil-fuel utilities and wireless telecom.
+  - **S5's list** (banks, autos, retail, traditional asset managers, insurance, commodities, fossil fuels, airlines, media, wireless and ad agencies) matches S1 and S2; it names "commodities" and "fossil fuels" outright. A commodity-adjacent company (aggregates, lime) therefore needs an explicit HG1 argument for why it is a local franchise rather than a commodity.
+- **Disruption is underestimated (S5):** "people underestimate disruption and competition. First-mover advantage fades when tech catches up."
 - **Why they are excluded:** no sustainable competitive advantage, or problems such as leverage and opacity (banks), commodity economics, intense competition, or disruption (S1, S2).
 - **Growth without barriers is a trap.** Air travel has grown for a century, yet airlines have earned minimal profits (S1).
 - **Only about 200 companies** worldwide meet his bar for quality and investability (S1, S2).
 
 ### 5. Conviction first: the research process
-- **Valuation comes last.** TCI doesn't start on valuation until it is convinced the moat will endure (S1).
+- **Valuation comes last.** TCI doesn't start on valuation until it is convinced the moat will endure (S1). S5: "We don't even model it until we're comfortable the moat is real." This is why R37 puts the competition section before the scorecard and valuation.
 - **How conviction is built (S1):**
   - exhaustive **reference checks**
   - meeting and assessing **management**
-  - **conversations with competitors**
-  - **internal challenges from bearish team members** to stress-test every disruption assumption
+  - **conversations with competitors**, for example with former CEOs of a competitor (S5)
+  - **internal challenges from bearish team members** to stress-test every disruption assumption. S5's version of the question: "Tell me how tech or competition could disrupt this."
+- **Management is not critical if the assets are strong** (S5), consistent with §10.
 - **The aim** is to find a good or great business within the small set of companies whose future can reasonably be predicted (S1).
 
 ### 6. Valuation and DCF
 - **DCF is the preferred tool.** The longer cash flows can be reliably projected, the higher the intrinsic value (S1).
+- **For a great company the entry price matters less (S5):** "If it's a great company, it doesn't matter what you pay. The intrinsic value grows." Short-term multiples mislead. Hyperion keeps scoring price (scorecard line S4), because this only holds when the moat is proven and the horizon is long; S5 also says "DCF matters most".
 - **Long-termism in a great company is "a free lunch"** (S1, S2).
   - Sell-side models typically look only two or three years out, matching the typical investor's horizon.
   - A company that stays good for decades is therefore systematically undervalued. Most of a long-term compounder's value sits in the later years, the terminal value, which short-horizon models underweight (S2).
@@ -410,11 +434,13 @@ Everything here is paraphrased from the [sources](#sources) (S1 = The Compoundin
 - **Example:** TCI sold its US cable investments (Charter, Time Warner Cable) after about eight years, once the industry became saturated and private-equity-funded overbuilding increased competition (S1).
 
 ### 9. AI and disruption
+- **Owning Google anyway.** Per S5 he owns Google but calls it risky because AI is unpredictable.
 - **AI is eroding moats faster than before.** That raises the bar: Hohn wants **multiple barriers to entry plus an essential need** (S1).
 - **Infrastructure fits best,** such as toll roads and airports, because it is predictable, irreplaceable and necessary whatever happens to technology. Businesses with unpredictable dynamics or discretionary demand are avoided (S1).
 
 ### 10. Business quality over management
 - **Quality trumps everything.** Management matters somewhat, but a great manager can't fix a structurally poor business, and investors often overweight their impressions of management (S1).
+- **What makes a good investor (S5):** humility, a focus on company fundamentals rather than market moves, concentration, long-termism, independent thinking, and intuition ("thinking without thinking" about people, business and trust).
 - **Time helps only great businesses.** Long-termism works only when the business is exceptional; otherwise time becomes a liability (S1).
 
 ### 11. Compounding and returns on capital
@@ -645,11 +671,11 @@ Never sell just because of a forecast that the market will fall, and never sell 
 
 | # | Item | Points | What earns full marks |
 |---|---|---|---|
-| S1 | **Moat durability and layers** | 30 | Several reinforcing moat types (physical assets, IP, installed base, network, switching costs, scale, brand), durable against AI and substitution, with "apparent" rather than real competition |
+| S1 | **Moat durability and layers** | 30 | Several reinforcing moat types (physical assets, IP, installed base, network, switching costs, scale, brand), durable against AI and substitution, with "apparent" rather than real competition. **Scored only after a Competition & moat analysis against named rivals (R37–R38);** scale alone doesn't earn full marks (source S5) |
 | S2 | **Pricing power** | 20 | A long record of real (above-inflation) price increases, margins that hold or expand, and an essential product |
 | S3 | **ROIC and compounding** | 15 | ROIC and incremental ROIC well above rivals, with a reinvestment runway or growth that needs little capital |
 | S4 | **Long-horizon DCF value vs. price** | 15 | The price is fair or better against a long-horizon DCF, sense-checked with Buffett's earnings yield plus durable growth. Value should be obvious, not a close call |
-| S5 | **Industry structure and regulation** | 5 | Rational, weak competitors; regulation that is limited or confined to part of the value (the Aena pattern) |
+| S5 | **Industry structure and regulation** | 5 | Rational, weak competitors, shown with named rivals and market shares (R37); regulation that is limited or confined to part of the value (the Aena pattern) |
 | S6 | **Supporting Graham checks** | 8 | Financial strength (current ratio, modest debt) 4; earnings stability 2; no obvious speculative or "hot issue" profile 2 |
 | S7 | **Supporting Fisher/Buffett checks** | 7 | Management candour and capital allocation 3; product and R&D pipeline 2; growth without heavy dilution 2 |
 | | **Total** | **100** | |
@@ -692,6 +718,7 @@ Never sell just because of a forecast that the market will fall, and never sell 
 **Primary lens: Chris Hohn**
 - **S1:** The Compounding Tortoise, *15 Powerful Lessons from Chris Hohn on Superior Investments* (11 June 2026): https://thecompoundingtortoise.substack.com/p/15-powerful-lessons-from-chris-hohn-056. Sections 1–7 cover Hohn; later sections cover Terry Smith and the authors' own commentary.
 - **S2:** Mark LaMonica, Morningstar Australia, *Unconventional wisdom: The simple way to beat the market* (6 February 2026): https://www.morningstar.com.au/personal-finance/unconventional-wisdom-simple-way-beat-market
+- **S5:** Sherry Yang, Medium, *Lessons from Sir Chris Hohn: Moats and Long-Term Thinking* (30 June 2025): https://medium.com/@yangzqsherry/lessons-from-sir-chris-hohn-moats-and-long-term-thinking-2e24ac70ed79. A blogger's takeaways from a video interview with Hohn (https://www.youtube.com/watch?v=M01NZc2QlDk), "shared mostly in his own words". It is secondhand: quotes are as rendered by the author and were not checked against the video. Added Nov 2026 at Richard's request; used for the three-part moat test, the capital-intensity test and the "rational, weak, apparent" competition wording.
 
 **Supporting lens: Warren Buffett**
 - **S3:** nVariant Capital Fund, *Why Warren Buffett never calculates a DCF* (15 January 2023): https://nvariant.substack.com/p/why-warren-buffett-never-calculates
