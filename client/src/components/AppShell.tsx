@@ -16,9 +16,9 @@ import { fmtTime } from "@/lib/format";
  * ---------------------------------------------------------------------- */
 
 const NAV = [
-  { href: "/",            label: "Macro Pulse",       short: "MAC", icon: Activity,  testid: "nav-macro" },
+  { href: "/",            label: "13F Tracker",        short: "13F", icon: Wallet,    testid: "nav-13f" },
+  { href: "/macro",       label: "Macro Pulse",       short: "MAC", icon: Activity,  testid: "nav-macro" },
   { href: "/ai",          label: "AI & Semis",         short: "AI",  icon: Cpu,       testid: "nav-ai" },
-  { href: "/13f",         label: "13F Tracker",        short: "13F", icon: Wallet,    testid: "nav-13f" },
   { href: "/companies",   label: "Fundamentals",       short: "FND", icon: Building2, testid: "nav-companies" },
 ] as const;
 
