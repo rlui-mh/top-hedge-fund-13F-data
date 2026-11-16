@@ -7,19 +7,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { AppShell } from "@/components/AppShell";
-import MacroPulse from "@/pages/MacroPulse";
-import AiSemis from "@/pages/AiSemis";
 import Funds13F from "@/pages/Funds13F";
-import Fundamentals from "@/pages/Fundamentals";
 
 function AppRouter() {
   return (
     <Switch>
       <Route path="/" component={Funds13F} />
       <Route path="/13f" component={Funds13F} />
-      <Route path="/macro" component={MacroPulse} />
-      <Route path="/ai" component={AiSemis} />
-      <Route path="/companies" component={Fundamentals} />
       <Route component={NotFound} />
     </Switch>
   );
