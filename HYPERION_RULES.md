@@ -9,7 +9,7 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 ## Contents
 
 - [Part 1: Hyperion product rules](#part-1-hyperion-product-rules)
-  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) (incl. R37–R38 Competition & moat) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
+  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) (incl. R37–R38 Competition & moat, R39 Sourced DCF inputs) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
 - [Investing lens hierarchy (Hohn first)](#investing-lens-hierarchy-hohn-first)
   - [How earlier Graham/Fisher conflicts resolve under Hohn](#how-earlier-grahamfisher-conflicts-resolve-under-hohn)
 - [⭐ Where they overlap most](#-where-they-overlap-most)
@@ -174,7 +174,7 @@ No jargon goes undefined.
 6. Valuation in a few lines plus at most one small sensitivity table
 7. Appendix
 
-The appendix holds the full gate walk-through, methodology, assumptions, data gaps and the source list.
+The appendix holds the full gate walk-through, methodology, the R39 DCF inputs table, assumptions, data gaps and the source list.
 
 **R23. Keep the main body short.** Everything before the appendix is about 400–600 words of prose (up to about 650–700 when R26's first-use definitions need the room, excluding tables), readable in about 2 minutes. A company report with the Competition & moat section (R37) may run to **about 900 words in total, counting table text**, readable in about 4 minutes; make room by shortening other prose, never by thinning the competition analysis. Deep detail goes in the appendix, and the appendix itself is trimmed.
 
@@ -206,6 +206,17 @@ Use clear, plain sentences, one idea per sentence where possible. When a number 
 Use a compact table plus short prose, follow R26, and cite every figure. Inferences, such as local market shares no one publishes, are labelled as inferences.
 
 **R38. No moat points without the competition section.** The scorecard's S1 (Moat) and S5 (Industry structure) lines ([proposed scorecard](#proposed-hohn-first-scorecard-idea-for-later)) are scored only after the R37 section is written, and the S1 "Why" cell names the competition finding. A report without it shows S1 and S5 as "not scored" and gives no total. If the competition work changes a moat or industry-structure judgement, re-score S1 and S5 and update the BLUF in the same change.
+
+**R39. Every DCF input is sourced; no invented growth rates.** Each driver in a report's DCF is cited inline or in the appendix inputs table:
+1. **Years 1–3 growth** come from company guidance and public sell-side consensus (name the source and its date). If consensus is not publicly available, say so; never invent it.
+2. **Years 4–5** are built bottom-up as volume × price × margin. Volume comes from USGS, IIJA/federal highway funding, PCA, ARTBA or company guidance; price from the 10-K's historical price CAGR and the current year's pricing guidance.
+3. **Terminal growth** is tied to a cited long-run nominal GDP or inflation estimate (Fed Summary of Economic Projections or CBO).
+4. **WACC** is computed, with the calculation shown, from a cited risk-free rate (10-year Treasury on a stated date), a cited beta, Damodaran's current implied equity risk premium, a pre-tax cost of debt from the 10-K or bond yields, and the target or market capital structure.
+5. **The sensitivity grid** is centred on the sourced base case, and its ranges are the actual spread of sourced views (for example bear/base/bull pricing paths and Damodaran's alternative risk premiums), not arbitrary ±2-point steps.
+6. **An inputs table** lists every input with its value and source. It may sit in the appendix so the main body stays within R23. Any estimate is labelled [est] with a one-line reason. No core driver (growth, margin, terminal growth, WACC) may be unsourced.
+7. **A reverse DCF** (the growth the current price implies) is kept and compared with consensus and guidance.
+
+A DCF that breaks R39 cannot earn scorecard S4 points.
 
 ### I. Hyperion Analysis reports in the app
 
@@ -422,6 +433,7 @@ Everything here is paraphrased from the [sources](#sources) (S1 = The Compoundin
   - Moody's is the example: about 7% average annual revenue growth over a century (S1).
 - **No false precision.** The sources point out that small changes in assumptions swing a valuation widely (S2), and S1's commentary warns against over-precise multiples.
   - Hyperion treats the DCF as a reasoning tool that values durability, not as a precise price target. This matches Buffett's view in [Part 3](#part-3-supporting-lens-warren-buffett-valuation-without-a-written-dcf).
+- **Sourced inputs only.** Because small assumption changes swing the value, every DCF driver must be cited ([R39](#h-report-format-bluf)); Hyperion never makes up growth rates.
 
 ### 7. Concentration and sizing
 - **Concentration:** about 10–15 holdings (S1, S2), with positions of about 10–15% of the fund, and in the past up to 25% (S1).
@@ -674,7 +686,7 @@ Never sell just because of a forecast that the market will fall, and never sell 
 | S1 | **Moat durability and layers** | 30 | Several reinforcing moat types (physical assets, IP, installed base, network, switching costs, scale, brand), durable against AI and substitution, with "apparent" rather than real competition. **Scored only after a Competition & moat analysis against named rivals (R37–R38);** scale alone doesn't earn full marks (source S5) |
 | S2 | **Pricing power** | 20 | A long record of real (above-inflation) price increases, margins that hold or expand, and an essential product |
 | S3 | **ROIC and compounding** | 15 | ROIC and incremental ROIC well above rivals, with a reinvestment runway or growth that needs little capital |
-| S4 | **Long-horizon DCF value vs. price** | 15 | The price is fair or better against a long-horizon DCF, sense-checked with Buffett's earnings yield plus durable growth. Value should be obvious, not a close call |
+| S4 | **Long-horizon DCF value vs. price** | 15 | The price is fair or better against a long-horizon DCF built only from sourced inputs ([R39](#h-report-format-bluf): consensus/guidance for years 1–3, volume × price for years 4–5, Fed/CBO terminal growth, computed WACC, inputs table), sense-checked with Buffett's earnings yield plus durable growth and a reverse DCF. Value should be obvious, not a close call |
 | S5 | **Industry structure and regulation** | 5 | Rational, weak competitors, shown with named rivals and market shares (R37); regulation that is limited or confined to part of the value (the Aena pattern) |
 | S6 | **Supporting Graham checks** | 8 | Financial strength (current ratio, modest debt) 4; earnings stability 2; no obvious speculative or "hot issue" profile 2 |
 | S7 | **Supporting Fisher/Buffett checks** | 7 | Management candour and capital allocation 3; product and R&D pipeline 2; growth without heavy dilution 2 |
