@@ -2,7 +2,7 @@
 
 This is the definitive spec for how Project Hyperion must behave.
 - **Part 1** is the product rules. Each one is numbered and testable, and each was checked against the code on `main`.
-- **The investing principles** that follow are background and inspiration, not product requirements. They start with how the two sources are weighted (85% Graham / 15% Fisher), then cover Benjamin Graham's *The Intelligent Investor* (Part 2) and Philip Fisher's *Common Stocks and Uncommon Profits* (Part 3).
+- **The investing lens** comes next. It is background and inspiration, not product requirements. **Chris Hohn (TCI) is the primary lens.** Warren Buffett, Philip Fisher and Benjamin Graham are supporting lenses: they are used only where they agree with Hohn or add a check he doesn't contradict, and when a lens conflicts with Hohn, Hohn wins.
 
 If code and this document disagree, treat it as a bug in one of them. Fix it deliberately and update the other in the same PR.
 
@@ -10,13 +10,17 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 
 - [Part 1: Hyperion product rules](#part-1-hyperion-product-rules)
   - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats)
-- [Weighting: 85% Graham / 15% Fisher](#weighting-85-graham--15-fisher)
-  - [What the weighting means for Hyperion](#what-the-weighting-means-for-hyperion) · [Where Graham and Fisher conflict](#where-graham-and-fisher-conflict-and-how-8515-resolves-it) · [Proposed 100-point scorecard (idea for later)](#proposed-100-point-scorecard-idea-for-later)
-- [Part 2: Guiding principles from *The Intelligent Investor* (Benjamin Graham)](#part-2-guiding-principles-from-the-intelligent-investor-benjamin-graham)
-- [Part 3: Guiding principles from *Common Stocks and Uncommon Profits* (Philip Fisher)](#part-3-guiding-principles-from-common-stocks-and-uncommon-profits-philip-fisher)
-- [Ideas for later: how Graham and Fisher could apply to Hyperion](#ideas-for-later-how-graham-and-fisher-could-apply-to-hyperion)
-
----
+- [Investing lens hierarchy (Hohn first)](#investing-lens-hierarchy-hohn-first)
+  - [How earlier Graham/Fisher conflicts resolve under Hohn](#how-earlier-grahamfisher-conflicts-resolve-under-hohn)
+- [⭐ Where they overlap most](#-where-they-overlap-most)
+  - [Overlap matrix](#overlap-matrix) · [Top overlap areas, ranked](#top-overlap-areas-ranked) · [Where they differ](#where-they-differ)
+- [Part 2: Primary lens: Chris Hohn (TCI)](#part-2-primary-lens-chris-hohn-tci)
+- [Part 3: Supporting lens: Warren Buffett (valuation without a written DCF)](#part-3-supporting-lens-warren-buffett-valuation-without-a-written-dcf)
+- [Part 4: Supporting lens: Benjamin Graham, *The Intelligent Investor*](#part-4-supporting-lens-benjamin-graham-the-intelligent-investor)
+- [Part 5: Supporting lens: Philip Fisher, *Common Stocks and Uncommon Profits*](#part-5-supporting-lens-philip-fisher-common-stocks-and-uncommon-profits)
+- [Proposed Hohn-first scorecard (idea for later)](#proposed-hohn-first-scorecard-idea-for-later)
+- [Ideas for later: applying the lens to Hyperion](#ideas-for-later-applying-the-lens-to-hyperion)
+- [Sources](#sources)
 
 ## Part 1: Hyperion product rules
 
@@ -148,72 +152,242 @@ Today's values are TCI 4, Pershing Square 5 and Berkshire 24.
 
 ---
 
-## Weighting: 85% Graham / 15% Fisher
+## Investing lens hierarchy (Hohn first)
 
-Warren Buffett has described his own approach as roughly 85% Benjamin Graham and 15% Philip Fisher. That is a paraphrase of a remark he made, not an exact quote. Hyperion's investing lens adopts the same split: Graham is the foundation, and Fisher is the refinement.
+| Rank | Lens | Role |
+|---|---|---|
+| **1 (primary)** | **Chris Hohn, TCI** ([Part 2](#part-2-primary-lens-chris-hohn-tci)) | Decides what is investable and how to think about it: moats first, essential products, pricing power, excluded industries, conviction before valuation, long-horizon DCF, concentration, long holding, and selling only when the thesis or industry structure breaks. |
+| 2 (supporting) | Warren Buffett ([Part 3](#part-3-supporting-lens-warren-buffett-valuation-without-a-written-dcf)) | A cross-check on valuation (earnings yield plus growth, owner earnings, no false precision) and the source of definitions Hohn himself uses (moat, pricing power, risk). |
+| 3 (supporting) | Philip Fisher ([Part 5](#part-5-supporting-lens-philip-fisher-common-stocks-and-uncommon-profits)) | Research depth: scuttlebutt and the 15 points, especially margins, competitive position, management candour and integrity. |
+| 4 (supporting) | Benjamin Graham ([Part 4](#part-4-supporting-lens-benjamin-graham-the-intelligent-investor)) | Safety checks: financial strength, accounting skepticism, Mr. Market discipline, and avoiding hot new issues and speculation. |
 
-### What the weighting means for Hyperion
+**How the hierarchy works:**
+1. **Hohn decides.** A company must pass Hohn's tests (industry not excluded, a durable multi-layer moat, an essential product, pricing power) before any other lens is consulted.
+2. **Supporting lenses only add.** A Buffett, Fisher or Graham check is used only where it agrees with Hohn, or adds a check he doesn't contradict, such as Graham's balance-sheet strength or Fisher's integrity test.
+3. **On conflict, Hohn wins.** No supporting lens can make a Hohn-excluded or moat-less business investable. Graham-style cheapness can't rescue it either, because, per Hohn, a great manager or a low price can't fix a structurally poor business.
 
-1. **Graham is the primary gate.** His quantitative, margin-of-safety rules decide whether a stock passes at all: price relative to earnings and assets, financial strength, the earnings and dividend record, and a real discount to a conservative estimate of value (Part 2, §3 and §6).
-2. **Fisher is a secondary overlay.** His qualitative checks on growth runway, management quality and depth, competitive position and integrity (Part 3) act as a tie-breaker between candidates that pass Graham, and as a conviction modifier for how strongly to hold or add to them. In any scoring they carry about **15%** of the weight.
-3. **Fisher can't override a Graham fail on price or safety.** If a stock fails the margin-of-safety test or the financial-strength test, an excellent Fisher profile goes on a watch list, not a buy list. It can be reconsidered only if the price falls or the balance sheet improves enough to pass Graham.
-4. **Fisher can lower conviction in a Graham pass.** A statistically cheap company with serious Fisher red flags, such as questionable integrity, no candour about problems, or growth that depends on heavy dilution, should be treated as a weaker candidate or a value trap. Integrity is the one Fisher point that can **veto** a pass. It can never **rescue** a fail.
+**What this replaces.** Buffett has described himself as roughly 85% Graham and 15% Fisher. That was his own self-description, paraphrased here. An earlier version of this document used that 85/15 split as Hyperion's weighting. **Hyperion now ranks Hohn first**, and the 85/15 weighting and its scorecard are retired.
 
-### Where Graham and Fisher conflict, and how 85/15 resolves it
+### How earlier Graham/Fisher conflicts resolve under Hohn
 
-| Topic | Graham | Fisher | Resolution under 85/15 |
+| Conflict | Graham | Fisher | Resolution (Hohn wins) |
 |---|---|---|---|
-| **Diversification vs. concentration** | Hold roughly 10–30 sound companies; no single stock should be able to hurt you badly. | Concentrate in a small number of outstanding companies you know deeply; over-diversifying dilutes results. | Diversify by default, as Graham says. Within that, Fisher's conviction can justify **larger weights** in the highest-scoring names, but never so concentrated that one holding can do serious damage. |
-| **Buy cheap vs. pay up for quality** | Buy only with a margin of safety: moderate P/E, moderate price-to-assets, price well below value. | A truly outstanding growth company is often worth a price that looks high on current numbers. | The price gate stays Graham's. Fisher quality can tip the choice between names that **already pass** the price tests, or justify sitting near the top of Graham's acceptable range, but not paying beyond it. |
-| **When to sell** | Sell, or rebalance, when price clearly exceeds value or when the stock/bond mix drifts. Mr. Market's high prices are an opportunity to trim. | Rarely. Sell only if the original judgement was wrong, the company no longer meets the 15 points, or a clearly better opportunity appears. Never sell on a market forecast. | Default to **holding** while a company still passes both lenses (Fisher). Trim or sell when the price goes clearly beyond a conservative value (Graham), when the business fails Graham's safety tests, or when Fisher's sell reasons apply. Market forecasts are never a reason, under either lens. |
-| **Dividends** | A long, unbroken dividend record is a defensive requirement. | Don't overstress dividends; reinvesting at high returns can be worth more. | Keep Graham's dividend-record criterion in the gate, but give it modest weight (see the scorecard). Fisher's view is reflected by not penalising sensible retention beyond that. |
-| **Research style** | Mostly published numbers: statements, ratios and history. | "Scuttlebutt": qualitative field research with customers, suppliers, competitors and ex-employees. | Numbers come first and decide. Scuttlebutt-style evidence is gathered only for names that pass the numbers, and it feeds the 15% overlay. |
-
-### Proposed 100-point scorecard (idea for later)
-
-> **Status: a proposal, not a current app rule.** Nothing below is built into Hyperion. It would need fundamentals data (sales, earnings history, dividends, balance sheet, book value, price), which Hyperion doesn't have today. It would also need Richard's approval before it became a rule in Part 1.
-
-**Graham: 85 points (the gate)**
-
-| # | Criterion (Part 2 §3, §6) | Points | Full marks when (thresholds as Graham stated them; size needs adjusting for inflation) |
-|---|---|---|---|
-| G1 | Adequate size | 8 | A large, established company (inflation-adjusted equivalent of Graham's sales and asset floors) |
-| G2 | Strong financial condition | 15 | Current ratio ≥ 2 and long-term debt ≤ net current assets (for utilities, debt ≤ about 2× equity) |
-| G3 | Earnings stability | 10 | Positive earnings in each of the last 10 years |
-| G4 | Dividend record | 6 | Uninterrupted dividends for 20+ years |
-| G5 | Earnings growth | 9 | 10-year per-share earnings growth ≥ one-third (3-year averages) |
-| G6 | Moderate P/E | 10 | Price ≤ 15× average earnings of the past 3 years |
-| G7 | Moderate price-to-assets | 9 | P/B ≤ 1.5, or P/E × P/B ≤ 22.5 (price ≤ the Graham number) |
-| G8 | Margin of safety | 18 | Price at a substantial discount, e.g. 25–33% or more, to a conservative value estimate |
-| | **Graham subtotal** | **85** | |
-
-Partial credit would scale linearly between "fails" and "full marks".
-
-**Hard gates:** a stock that fails G2 (financial condition) or G8 (margin of safety), or that exceeds both G6 and G7 limits, is a **fail** whatever its total score, Fisher points included.
-
-**Fisher: 15 points (the overlay; condensed from the 15 points in Part 3 §1)**
-
-| # | Condensed Fisher check | Fisher points covered | Points |
-|---|---|---|---|
-| F1 | Growth runway: products and markets that can grow sales for years, plus effective R&D | 1, 2, 3 | 4 |
-| F2 | Profitability engine: worthwhile and defensible margins, and a strong sales organisation | 4, 5, 6 | 3 |
-| F3 | People and management depth: labour relations, executive relations and bench strength | 7, 8, 9 | 2 |
-| F4 | Competitive position and controls: cost controls, an industry-specific edge (moat), and a long-range outlook | 10, 11, 12 | 3 |
-| F5 | Owner-friendliness: no growth that depends on heavy dilution, candour in bad times, unquestioned integrity | 13, 14, 15 | 3 |
-| | **Fisher subtotal** | | **15** |
-
-**Integrity veto:** a clear failure on point 15 (integrity) moves the stock to "avoid" even if it passes Graham.
-
-**Reading a score:**
-- **Fail:** any hard gate fails, or the integrity veto applies.
-- **Pass:** total of 70 or more with all gates passed.
-- **High conviction:** total of 85 or more, with a Fisher subtotal of 11 or more.
-
-Fisher points rank and size names that pass. They never turn a fail into a pass.
+| **Diversification vs. concentration** | Hold roughly 10–30 names; no single stock should hurt you badly. | Concentrate in a few outstanding companies. | **Concentration.** Hohn holds about 10–15 companies, with positions of roughly 10–15% and in the past up to 25%. Risk is managed by knowing the business deeply, not by owning many. |
+| **Buy cheap vs. pay up for quality** | Buy only at a statistical discount: moderate P/E and P/B, a margin of safety. | A great growth company is often worth a price that looks high. | **Quality first, then a fair price for a durable compounder.** Valuation comes only after conviction on the moat. A great company held for decades is undervalued by short-horizon models, so paying a fair price beats buying a cheap business without a moat. |
+| **When to sell** | Trim or sell when price exceeds value, and rebalance the stock/bond mix. | Rarely: when the original judgement was wrong, the company no longer meets the 15 points, or a clearly better opportunity appears. | **Sell only when the thesis or industry structure breaks,** meaning conviction in the moat's durability weakens or industry dynamics change. TCI's exit from US cable after about eight years is the example. Never sell on price alone or on a market forecast. |
+| **Valuation method** | Distrusts long-range forecasts; relies on current and past numbers. | Emphasises future growth over current cheapness. | **A DCF over a long horizon.** The longer cash flows can be reliably projected, the higher the value, and that is where short-horizon investors misprice great companies. This is subject to Buffett's warning against false precision (see [Part 3](#part-3-supporting-lens-warren-buffett-valuation-without-a-written-dcf)). |
+| **Dividends** | A long dividend record is required. | Don't overstress dividends. | **Not a criterion.** Dividends don't appear in Hohn's tests in the sources. What matters is moat, pricing power and returns on capital. |
+| **Growth** | Modest earnings-growth screen. | Seek companies with years of sales growth. | **Growth counts only behind barriers to entry.** Growth without barriers is a trap; airlines are the example. |
 
 ---
 
-## Part 2: Guiding principles from *The Intelligent Investor* (Benjamin Graham)
+## ⭐ Where they overlap most
+
+> **This is the highlight.** These are the ideas the four investors most agree on, and therefore the most robust parts of Hyperion's investing lens.
+
+### Overlap matrix
+
+Key: **✅ strong** = an explicit, central part of their approach · **◐ partial** = consistent or implied, but not central or stated differently · **✖ conflicts** = their approach points the other way · **—** = not addressed in the sources used here.
+
+| Principle | Hohn (primary) | Buffett | Fisher | Graham |
+|---|---|---|---|---|
+| Ignore the crowd and short-termism | ✅ strong | ✅ strong | ✅ strong | ✅ strong |
+| Durable moat / competitive advantage | ✅ strong | ✅ strong | ✅ strong | ◐ partial |
+| Deep research (references, scuttlebutt, knowing the business) | ✅ strong | ✅ strong | ✅ strong | ◐ partial |
+| Long-term holding, rare selling | ✅ strong | ✅ strong | ✅ strong | ✖ conflicts |
+| Concentration in a few great companies | ✅ strong | ✅ strong | ✅ strong | ✖ conflicts |
+| Pricing power above inflation | ✅ strong | ✅ strong | ◐ partial | — |
+| Integrity and business quality over management charisma | ◐ partial | ✅ strong | ✅ strong | ◐ partial |
+| Risk = not knowing what you're doing | ✅ strong | ✅ strong | ◐ partial | ◐ partial |
+| Avoid promotional / hot new issues | ◐ partial | — | ✅ strong | ✅ strong |
+| Margin of safety | ◐ partial | ◐ partial | ◐ partial | ✅ strong |
+| High returns on capital and compounding | ✅ strong | ✅ strong | ◐ partial | — |
+| Essential (not discretionary) products | ✅ strong | — | — | — |
+| Whole industries excluded up front | ✅ strong | ✖ conflicts | — | ✖ conflicts |
+| Long-horizon DCF as the main valuation tool | ✅ strong | ◐ partial | ◐ partial | ✖ conflicts |
+| Dividends as a requirement | — | — | ✖ conflicts | ✅ strong |
+| Engaged owner / activism | ✅ strong | — | — | ◐ partial |
+
+### Top overlap areas, ranked
+
+Ranked by how many of the four share the idea: strong marks first, then partial. Hohn's view is listed first in each.
+
+1. **Ignore the crowd and short-termism (all four, strong).**
+   - **Hohn:** long-termism in a great company is a "free lunch", because sell-side models only look two or three years out.
+   - **Buffett:** ignores short-term noise and judges the business.
+   - **Fisher:** don't follow the crowd.
+   - **Graham:** Mr. Market's moods are there to be used, not followed.
+2. **Moats, competitive advantage and pricing power (Hohn, Buffett and Fisher strong; Graham partial).**
+   - **Hohn:** barriers to entry come first, and pricing power above inflation is the ultimate test. He credits Buffett for this.
+   - **Buffett:** a moat is a deal-breaker. Without one, earnings growth is at risk.
+   - **Fisher:** worthwhile, defensible margins and industry-specific advantages.
+   - **Graham:** only indirectly, through earnings stability and size.
+3. **Deep research and scuttlebutt (Hohn, Buffett and Fisher strong; Graham partial).**
+   - **Hohn:** reference checks, competitor conversations, management meetings and internal bear challenges.
+   - **Fisher:** scuttlebutt with customers, suppliers, competitors and ex-employees.
+   - **Buffett:** time spent understanding why a business is worth owning and its main risks matters more than spreadsheets.
+   - **Graham:** thorough analysis, but mostly of published numbers.
+4. **Long-term holding and rare selling (Hohn, Buffett and Fisher strong; Graham conflicts).**
+   - **Hohn:** an average holding of about 8 years; sells only when conviction in durability weakens.
+   - **Fisher:** the time to sell is almost never.
+   - **Buffett:** holds great businesses for the long term.
+   - **Graham:** would trim when price exceeds value, which conflicts.
+5. **Concentration (Hohn, Buffett and Fisher strong; Graham conflicts).**
+   - **Hohn:** 10–15 holdings with large positions.
+   - **Fisher:** don't overdiversify.
+   - **Buffett:** a concentrated owner, via Hohn's citation.
+   - **Graham:** 10–30 names for defensive investors, which conflicts.
+6. **Integrity and quality over management charisma (Buffett and Fisher strong; Hohn and Graham partial, tied with 7).**
+   - **Fisher:** management of unquestionable integrity, and candour in bad times.
+   - **Buffett:** trustworthy capital allocation and honest accounting are deal-breakers.
+   - **Hohn:** management matters somewhat, but business quality trumps it, and a great manager can't fix a bad business.
+   - **Graham:** shareholders should hold management accountable.
+7. **Risk is not knowing what you're doing (Hohn and Buffett strong; Fisher and Graham partial).**
+   - **Hohn:** uses Buffett's definition, so concentration in well-understood businesses is not reckless.
+   - **Fisher:** implies the same through deep knowledge of few companies.
+   - **Graham:** manages risk through margin of safety and diversification instead.
+8. **Avoid promotional or hot new issues (Graham and Fisher strong; Hohn partial).**
+   - **Graham:** avoid IPOs and hot stocks.
+   - **Fisher:** avoid promotional companies.
+   - **Hohn:** consistent, because unproven businesses rarely clear his quality and moat bar.
+9. **Margin of safety (Graham strong; Hohn, Buffett and Fisher partial).**
+   - **Graham:** makes it explicit, as cheapness against a conservative value.
+   - **Hohn and Buffett:** get theirs mainly from **durability**, meaning moats, pricing power and long-horizon value that short-term models miss. Buffett adds that the value should be obvious rather than a close call.
+   - **Fisher:** gets his from business quality.
+
+### Where they differ
+
+- **Valuation method.**
+  - **Hohn:** prefers a long-horizon DCF.
+  - **Buffett:** doesn't write one down. He starts from earnings yield and growth, and wants value that "screams out".
+  - **Graham:** distrusts long forecasts and uses current and past numbers.
+- **Cheap vs. quality.** Graham buys statistical cheapness. Hohn, Buffett and Fisher will pay a fair price for a durable compounder.
+- **Diversification.** Graham diversifies widely. The others concentrate.
+- **Industry exclusions.**
+  - **Hohn:** rules out whole industries, including banks, insurance, airlines, commodity producers, retail, utilities and media.
+  - **Buffett:** owns some of these. Berkshire's seeded 13F in Hyperion includes Bank of America (bank), Chubb (insurer) and Chevron (commodity producer).
+  - **Graham:** has criteria for utilities and no blanket exclusions.
+- **Essential products.** Only Hohn makes "essential, not discretionary" an explicit test.
+- **Dividends.** Graham requires a long dividend record. Fisher says not to overstress dividends. Hohn's sources don't use them.
+- **Selling.** Graham sells on price. Hohn and Fisher sell on a broken thesis.
+- **Activism.** Hohn is an engaged, sometimes activist owner. Graham encourages shareholder accountability. Buffett and Fisher are not covered here.
+
+---
+
+## Part 2: Primary lens: Chris Hohn (TCI)
+
+Everything here is paraphrased from the [sources](#sources) (S1 = The Compounding Tortoise, S2 = Morningstar). Short phrases in quotation marks appear verbatim in those sources. Where a point comes from a source author's own commentary rather than from Hohn, it says so.
+
+### 1. Competition and moats come first
+- Growth and novelty don't matter by themselves. What matters most is high barriers to entry, the "moats" Buffett popularised (S1).
+- His reasoning is that "competition kills profits", and substitution can eliminate a business entirely (S1).
+- He wants **multiple layers** of moat, so that rivals can't replicate the business and new alternatives can't erode it (S1).
+- **Moat types he names (S1):**
+  - **Irreplaceable physical assets:** airports, toll roads, railroads and telecom towers, often natural monopolies. For example, nobody will build a second Madrid airport next door.
+  - **Hard-to-replicate IP:** aircraft engines, with two dominant players and no new entrant in over 50 years.
+  - **Installed base and aftermarket:** recurring spare parts and maintenance on engines.
+  - **Scale:** helpful, though not enough on its own.
+  - **Network effects:** Visa and Meta.
+  - **Brands:** McDonald's, though not every brand qualifies.
+  - **Switching costs:** mission-critical software. Microsoft bundling Teams to beat Zoom is the example.
+- **Exchanges as natural monopolies.** Deutsche Börse's Eurex and the London Stock Exchange are cited as winner-takes-all on liquidity, with growth that needs little capital (S1).
+- His framing is that good companies tend to stay good, and bad companies stay bad (S1).
+
+### 2. Pricing power and essential products
+- **Essential, not discretionary.** The product must be essential. Recurring revenue helps, but it is secondary. Rating agencies are the example: a refinancing can be delayed, but a rating is eventually unavoidable (S1).
+- **No discretionary products.** He has never invested in high-end handbags, because he can't see what makes one bag essential (S1).
+- **The ultimate test is pricing power,** meaning the ability to raise prices above inflation. He credits Buffett with this idea (S1).
+- **The 1% example (S1).** With a 20% profit margin, raising prices just 1% above inflation makes profits grow about 5% faster than revenue. Extra pricing flows almost straight to profit (1% of revenue ÷ 20% margin = 5% of profit).
+
+### 3. "Apparent competition" and regulation
+- **Apparent competition is ideal:** rivals that exist but are weak and rational, so the industry competes on reliability and relationships rather than price. Aircraft engines are the example: Pratt & Whitney stays in the market despite major technical problems (S1).
+- **Regulation is nuanced.** Strong moats can attract regulators, but regulated businesses aren't automatically out (S1).
+  - Hohn has owned airports and electricity transmission companies.
+  - Spain's Aena has regulated landing charges, but a much larger unregulated segment (shops, advertising, parking) makes up about 70% of its value. That makes it attractive.
+
+### 4. Excluded industries: a curated universe
+- **Excluded industries named in the sources:**
+  - **Both sources:** banks, retail, insurance and media/advertising agencies.
+  - **S2 only:** commodity producers, airlines and utilities.
+  - **S1 only:** auto, commodity manufacturing, most manufacturing, tobacco (on ethical grounds), traditional asset managers, fossil-fuel utilities and wireless telecom.
+- **Why they are excluded:** no sustainable competitive advantage, or problems such as leverage and opacity (banks), commodity economics, intense competition, or disruption (S1, S2).
+- **Growth without barriers is a trap.** Air travel has grown for a century, yet airlines have earned minimal profits (S1).
+- **Only about 200 companies** worldwide meet his bar for quality and investability (S1, S2).
+
+### 5. Conviction first: the research process
+- **Valuation comes last.** TCI doesn't start on valuation until it is convinced the moat will endure (S1).
+- **How conviction is built (S1):**
+  - exhaustive **reference checks**
+  - meeting and assessing **management**
+  - **conversations with competitors**
+  - **internal challenges from bearish team members** to stress-test every disruption assumption
+- **The aim** is to find a good or great business within the small set of companies whose future can reasonably be predicted (S1).
+
+### 6. Valuation and DCF
+- **DCF is the preferred tool.** The longer cash flows can be reliably projected, the higher the intrinsic value (S1).
+- **Long-termism in a great company is "a free lunch"** (S1, S2).
+  - Sell-side models typically look only two or three years out, matching the typical investor's horizon.
+  - A company that stays good for decades is therefore systematically undervalued. Most of a long-term compounder's value sits in the later years, the terminal value, which short-horizon models underweight (S2).
+  - Moody's is the example: about 7% average annual revenue growth over a century (S1).
+- **No false precision.** The sources point out that small changes in assumptions swing a valuation widely (S2), and S1's commentary warns against over-precise multiples.
+  - Hyperion treats the DCF as a reasoning tool that values durability, not as a precise price target. This matches Buffett's view in [Part 3](#part-3-supporting-lens-warren-buffett-valuation-without-a-written-dcf).
+
+### 7. Concentration and sizing
+- **Concentration:** about 10–15 holdings (S1, S2), with positions of about 10–15% of the fund, and in the past up to 25% (S1).
+- **Hohn calls this a double-edged sword.** It is excellent when right and painful when wrong, but there aren't hundreds of great companies (S1).
+- **Risk means not knowing what you're doing.** Hohn uses Buffett's definition: deep understanding of the business is what reduces risk, whatever the position size (S1).
+
+### 8. Holding period and sell discipline
+- **Long holding:** the average holding period is about **8 years** (S1, S2), compared with under a year for a typical US stock. Hohn likens it to private equity: there is no pressure to sell at bad prices (S1).
+- **When to sell:** when **conviction in the business's durability weakens**, which is more than a matter of price or apparent value, or when **industry dynamics change** (S1).
+- **Example:** TCI sold its US cable investments (Charter, Time Warner Cable) after about eight years, once the industry became saturated and private-equity-funded overbuilding increased competition (S1).
+
+### 9. AI and disruption
+- **AI is eroding moats faster than before.** That raises the bar: Hohn wants **multiple barriers to entry plus an essential need** (S1).
+- **Infrastructure fits best,** such as toll roads and airports, because it is predictable, irreplaceable and necessary whatever happens to technology. Businesses with unpredictable dynamics or discretionary demand are avoided (S1).
+
+### 10. Business quality over management
+- **Quality trumps everything.** Management matters somewhat, but a great manager can't fix a structurally poor business, and investors often overweight their impressions of management (S1).
+- **Time helps only great businesses.** Long-termism works only when the business is exceptional; otherwise time becomes a liability (S1).
+
+### 11. Compounding and returns on capital
+- **Durability compounds.** Hohn's focus is durable businesses whose returns keep improving through pricing above inflation and low maintenance investment (S1, the author's summary of Hohn).
+- **ROIC well above rivals.** The S1 authors add that the strongest signal is ROIC and incremental ROIC well above competitors, for example double or triple. This is the source author's commentary, consistent with Hohn's moat focus, but not a direct Hohn quote.
+- **Equities compound.** In S1, the point that equities are the asset class that compounds (unlike bonds or property) is made by **Terry Smith**, not Hohn. Hyperion adopts it as consistent with Hohn's long-horizon view.
+
+### 12. Engaged owner and activism
+- **Act as an owner.** A willing, engaged shareholder in a public company can exert real influence, through constructive dialogue or, when needed, activist campaigns (S1).
+- **Activism has limits.** It is pointless in a bad industry or a bad company, and the strength of the argument can win over other shareholders whatever the activist's stake (S1).
+- **The best companies are usually public,** because scale and scope matter in many industries (S1).
+
+---
+
+## Part 3: Supporting lens: Warren Buffett (valuation without a written DCF)
+
+Paraphrased from S3 (nVariant, *Why Warren Buffett never calculates a DCF*). ⟷ marks an overlap with Hohn.
+
+- **No written DCF, no false precision.**
+  - Munger said he never saw Buffett do a DCF. Buffett's view, as quoted there, is: "If [the value of a company] doesn't just scream out at you, it's too close."
+  - DCF outputs swing wildly with small changes in assumptions, and give you endless levers to justify a business you have fallen for.
+  - ⟷ Hohn also values long-term cash flows, but Buffett does it implicitly rather than in a spreadsheet. Both avoid false precision.
+- **Start with earnings yield.** Earnings per share ÷ price; for example, a $100 stock earning $10 after tax yields 10%.
+- **Then estimate growth.** Buffett accepts a lower yield for faster, durable growth, and wants a higher yield for slower growth.
+- **Use owner earnings, not reported GAAP earnings.** These are the earnings an owner could actually take out, after adjusting for things like depreciation that understates real reinvestment, or heavy stock-option grants.
+- **Three deal-breakers,** any of which makes the arithmetic irrelevant:
+  1. **No strong moat,** so growth is at risk from competitors or changing tastes. ⟷ This is Hohn's first test.
+  2. **Poor capital allocation by management.** Buffett trusted Tim Cook to buy back stock and pay dividends sensibly, and to avoid speculative big acquisitions. ⟷ Partial overlap: Hohn says management matters, but less than business quality.
+  3. **Overstated earnings or misleading financials.** ⟷ This is consistent with Hohn's research and is also a Graham theme.
+- **The upside is a re-rating of the P/E.**
+  - Buffett began buying Apple in 2016 at about $24 (split-adjusted), against $2.32 of GAAP earnings: about a 10× P/E, or roughly a 9.7% earnings yield. EPS had grown about 18% a year over the prior five years.
+  - If EPS grew around 15% a year, he would earn about that even if the P/E stayed low. When the P/E later re-rated to about 21×, his returns were roughly double the EPS growth (as of the article's January 2023 writing).
+  - ⟷ This matches Hohn's "free lunch": the market under-prices a durable compounder.
+- **The key skill is research,** meaning understanding why a business is worth owning and what its biggest risks are, rather than building complex models. ⟷ Strong overlap with Hohn's conviction-first process.
+
+---
+
+## Part 4: Supporting lens: Benjamin Graham, *The Intelligent Investor*
+
+> **Supporting lens.** Graham is used only where he agrees with Hohn or adds a check Hohn doesn't contradict, such as financial strength, accounting skepticism, Mr. Market discipline and avoiding hot new issues. Where Graham conflicts with Hohn (diversification, buying statistically cheap, selling when price passes value, distrust of long-range forecasts), Hohn wins. See [Investing lens hierarchy](#investing-lens-hierarchy-hohn-first).
 
 Everything below is paraphrased. It summarises the book's ideas in plain language and is not quoted from it.
 
@@ -317,11 +491,11 @@ For an enterprising investor, Graham allows a looser screen in exchange for more
 
 ---
 
-## Part 3: Guiding principles from *Common Stocks and Uncommon Profits* (Philip Fisher)
+## Part 5: Supporting lens: Philip Fisher, *Common Stocks and Uncommon Profits*
 
 Everything below is paraphrased. It summarises the book's ideas in plain language and is not quoted from it. Where the book's exact wording or list order is uncertain, the idea is described in general terms.
 
-Under the 85/15 weighting, these principles are a **secondary overlay** on Graham's gate (see [Weighting](#weighting-85-graham--15-fisher)).
+> **Supporting lens.** Fisher overlaps heavily with Hohn: moats and margins, scuttlebutt-style research, concentration, long holding and rare selling. His checks are used to deepen Hohn's research process. Where Fisher's growth enthusiasm conflicts with Hohn's rule that growth without barriers to entry doesn't count, Hohn wins. See [Investing lens hierarchy](#investing-lens-hierarchy-hohn-first).
 
 ### 1. The 15 points to look for in a common stock
 
@@ -386,19 +560,79 @@ Never sell just because of a forecast that the market will fall, and never sell 
 
 ---
 
-## Ideas for later: how Graham and Fisher could apply to Hyperion
+## Proposed Hohn-first scorecard (idea for later)
 
-*These are ideas only. They are **not** current rules, and none of them is built. Each needs Richard's go-ahead before it changes Part 1. Any scoring should follow the [85% Graham / 15% Fisher weighting](#weighting-85-graham--15-fisher): Graham decides pass or fail, and Fisher ranks and sizes.*
+> **Status: a proposal, not a current app rule.** Nothing below is built into Hyperion. It would need data Hyperion doesn't have (industry classification, moat assessment, pricing history, ROIC, cash flows, balance sheets) and Richard's approval before it became a rule in Part 1. It replaces the retired 85% Graham / 15% Fisher scorecard.
 
-- **Treat 13F moves as a lead, not a verdict.** A famous fund buying a stock is a reason to analyse it, not a reason to buy it.
-- **Margin-of-safety view.** For each holding a fund adds or increases, show simple value measures such as P/E on average earnings, price-to-book, P/E × P/B against 22.5, and the Graham number, compared with the current price.
-- **Defensive screen badge.** Mark positions that pass Graham's seven defensive criteria (size, financial condition, ten-year earnings stability, twenty-year dividend record, earnings growth, P/E ≤ 15, P/E × P/B ≤ 22.5).
-- **Mr. Market context.** Next to a big decrease or exit, show how far the stock's price had moved in the quarter. That helps tell a manager acting on business value apart from one reacting to price.
-- **Avoid-the-hot-IPO flag.** Highlight new positions in recent IPOs or very expensive "story" stocks as speculative by Graham's standards.
-- **Diversification check.** Show each fund's concentration (top-5 weight, number of holdings) next to Graham's suggested range for a defensive investor. Concentrated funds such as Pershing Square deliberately sit outside it.
-- **Long-horizon view.** Show several quarters of a holding's history, not just the latest change, so that one quarter's noise isn't over-read.
-- **85/15 scorecard.** Implement the [proposed 100-point scorecard](#proposed-100-point-scorecard-idea-for-later) for holdings in the tracked funds: 85 points from Graham's seven defensive criteria plus margin of safety, and 15 from condensed Fisher checks. Graham hard gates and Fisher's integrity veto would apply. This needs a fundamentals data source.
-- **Fisher notes per holding.** Add a short, human-entered "scuttlebutt" note for each high-conviction holding, covering growth runway, margins, management depth and candour, that feeds the Fisher 15 points.
-- **"Temporary problem" flag (Fisher, when to buy).** Highlight holdings where a tracked fund **added** while the stock was down on a company-specific, apparently temporary setback.
-- **Sell-discipline view.** When a tracked fund exits a position, show whether the reason looks like a Fisher reason (thesis broken, company deteriorated, better opportunity) or a Graham reason (price well above value). Never show it as a market-timing signal.
-- **Concentration lens.** Compare each fund's concentration with both ideals: Graham's 10–30 holdings and Fisher's few outstanding companies. Under 85/15, Hyperion would treat moderate diversification as the default.
+**Step 1: hard gates.** Failing any gate means **reject**, whatever the score.
+
+| Gate | Fails when | Lens |
+|---|---|---|
+| HG1: Excluded industry | The company is in an industry Hohn excludes ([Part 2 §4](#4-excluded-industries-a-curated-universe)) | Hohn |
+| HG2: No durable multi-layer moat | Fewer than two credible moat types, or a moat that substitution or AI can clearly erode | Hohn |
+| HG3: Discretionary product | Demand is discretionary rather than essential | Hohn |
+| HG4: No pricing power | No evidence of raising prices above inflation without losing customers | Hohn (and Buffett) |
+| HG5: Integrity failure | Questionable integrity, misleading accounts, or no candour in bad times | Fisher #15 and Buffett's deal-breakers |
+
+**Step 2: score out of 100.** Only companies that pass every gate are scored.
+
+| # | Item | Points | What earns full marks |
+|---|---|---|---|
+| S1 | **Moat durability and layers** | 30 | Several reinforcing moat types (physical assets, IP, installed base, network, switching costs, scale, brand), durable against AI and substitution, with "apparent" rather than real competition |
+| S2 | **Pricing power** | 20 | A long record of real (above-inflation) price increases, margins that hold or expand, and an essential product |
+| S3 | **ROIC and compounding** | 15 | ROIC and incremental ROIC well above rivals, with a reinvestment runway or growth that needs little capital |
+| S4 | **Long-horizon DCF value vs. price** | 15 | The price is fair or better against a long-horizon DCF, sense-checked with Buffett's earnings yield plus durable growth. Value should be obvious, not a close call |
+| S5 | **Industry structure and regulation** | 5 | Rational, weak competitors; regulation that is limited or confined to part of the value (the Aena pattern) |
+| S6 | **Supporting Graham checks** | 8 | Financial strength (current ratio, modest debt) 4; earnings stability 2; no obvious speculative or "hot issue" profile 2 |
+| S7 | **Supporting Fisher/Buffett checks** | 7 | Management candour and capital allocation 3; product and R&D pipeline 2; growth without heavy dilution 2 |
+| | **Total** | **100** | |
+
+**Reading a score:**
+- **Reject:** any hard gate fails.
+- **Investable:** 70 or more.
+- **High conviction:** 85 or more, with S1 at least 24 and S2 at least 15.
+
+**Sizing idea (Hohn):** a portfolio of about 10–15 high-conviction names, with the best at about 10–15% each.
+
+**Selling idea (Hohn):** re-run the hard gates. A company that newly fails HG2, HG3 or HG4, or whose industry structure changes, is a sell candidate. A high price on its own is not.
+
+---
+
+## Ideas for later: applying the lens to Hyperion
+
+*These are ideas only. They are **not** current rules, and none of them is built. Each needs Richard's go-ahead before it changes Part 1. They follow the [lens hierarchy](#investing-lens-hierarchy-hohn-first): Hohn decides, and the others support.*
+
+**Hohn-first ideas**
+- **Moat-type tags.** Tag each holding of the three tracked funds (TCI, Pershing Square, Berkshire) with its moat type(s): physical asset, IP, installed base, scale, network, brand, switching costs. Show how many layers each has.
+- **Excluded-industry flag.** Flag holdings in Hohn's excluded industries. Berkshire's seeded positions in banks (BAC), insurance (CB) and commodity producers (CVX) are the obvious first cases, while TCI's own holdings should mostly pass.
+- **Essential vs. discretionary tag** on each holding.
+- **Hohn-first scorecard.** Implement the [proposed scorecard](#proposed-hohn-first-scorecard-idea-for-later) for each holding: hard gates first, then the 100-point score. This needs fundamentals and pricing-history data.
+- **Holding-period tracker.** Count how many consecutive quarters each fund has held each position, and compare with Hohn's average of about 8 years.
+- **Concentration lens.** Show each fund's number of holdings and top-position weights against Hohn's pattern (10–15 names, positions of 10–15%).
+- **Sell-discipline labels.** When a tracked fund exits, record whether the reason looks like a broken thesis or industry structure (Hohn's reason) or something else (price, rebalancing). Never present an exit as a market-timing signal.
+- **Pricing-power evidence.** For each holding, note recent price increases against inflation, along with gross and operating margin trends.
+
+**Supporting-lens ideas** (only where consistent with Hohn)
+- **Buffett cross-check.** Show the earnings yield on owner earnings and a simple yield-plus-growth estimate next to any DCF, as a sanity check against false precision.
+- **Graham safety check.** Show the current ratio and debt against net current assets as a supporting balance-sheet check. It is not a cheapness gate.
+- **Fisher scuttlebutt notes.** Add a short, human-entered research note per high-conviction holding covering references, competitor views, management candour and integrity.
+- **"Temporary problem" flag (Fisher, when to buy).** Highlight holdings that a fund added to during a company-specific, apparently temporary setback, provided the moat is intact.
+
+---
+
+## Sources
+
+**Primary lens: Chris Hohn**
+- **S1:** The Compounding Tortoise, *15 Powerful Lessons from Chris Hohn on Superior Investments* (11 June 2026): https://thecompoundingtortoise.substack.com/p/15-powerful-lessons-from-chris-hohn-056. Sections 1–7 cover Hohn; later sections cover Terry Smith and the authors' own commentary.
+- **S2:** Mark LaMonica, Morningstar Australia, *Unconventional wisdom: The simple way to beat the market* (6 February 2026): https://www.morningstar.com.au/personal-finance/unconventional-wisdom-simple-way-beat-market
+
+**Supporting lens: Warren Buffett**
+- **S3:** nVariant Capital Fund, *Why Warren Buffett never calculates a DCF* (15 January 2023): https://nvariant.substack.com/p/why-warren-buffett-never-calculates
+
+**Supporting lenses: Graham and Fisher**
+- Benjamin Graham, *The Intelligent Investor* (revised edition), paraphrased in [Part 4](#part-4-supporting-lens-benjamin-graham-the-intelligent-investor).
+- Philip A. Fisher, *Common Stocks and Uncommon Profits*, paraphrased in [Part 5](#part-5-supporting-lens-philip-fisher-common-stocks-and-uncommon-profits).
+- Buffett's "about 85% Graham / 15% Fisher" self-description, paraphrased, is mentioned only as history.
+
+**Hyperion data**
+- Berkshire's seeded 13F holdings in `server/seed/funds.ts`, which include BAC, CB and CVX.
