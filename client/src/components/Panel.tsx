@@ -21,11 +21,11 @@ export function Panel({
 }) {
   return (
     <section
-      className={cn("panel flex flex-col", className)}
+      className={cn("panel flex flex-col min-w-0", className)}
       data-testid={testId}
     >
       {(title || actions) && (
-        <header className="panel-header">
+        <header className="panel-header gap-2 flex-wrap">
           <div className="flex items-baseline gap-2 min-w-0">
             {title && (
               <h2 className="panel-title truncate" data-testid={testId ? `${testId}-title` : undefined}>

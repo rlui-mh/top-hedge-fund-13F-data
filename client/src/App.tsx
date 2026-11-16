@@ -7,13 +7,22 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppShell } from "@/components/AppShell";
 import Funds13F from "@/pages/Funds13F";
+import ReportPage from "@/pages/Report";
+import { getReport } from "@/lib/reports";
 
 function AppRouter() {
   return (
     <Switch>
       <Route path="/" component={Funds13F} />
       <Route path="/13f" component={Funds13F} />
-      {/* Any other route also opens the 13F Tracker (the only page). */}
+      {/* Hyperion Analysis reports: #/<TICKER> when reports/<TICKER>.md exists. */}
+      <Route path="/:ticker">
+        {(params: { ticker: string }) => {
+          const report = getReport(params.ticker);
+          return report ? <ReportPage report={report} /> : <Funds13F />;
+        }}
+      </Route>
+      {/* Any other route opens the 13F Tracker. */}
       <Route component={Funds13F} />
     </Switch>
   );

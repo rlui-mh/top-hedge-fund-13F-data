@@ -1,11 +1,12 @@
 import { useState, useMemo } from "react";
+import { hasReport, reportHref } from "@/lib/reports";
 import { useQuery } from "@tanstack/react-query";
 import { Panel } from "@/components/Panel";
 import type { Fund, Filing } from "@shared/schema";
 import { fmtMoney, fmtPercent, fmtDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { computeMovers, moverLabel, MOVER_THRESHOLD_PCT, type Mover } from "@shared/movers";
-import { Info, Layers, ChevronRight, AlertCircle } from "lucide-react";
+import { Info, Layers, ChevronRight, ChevronDown, AlertCircle } from "lucide-react";
 import {
   PieChart,
   Pie,
@@ -76,18 +77,41 @@ export default function Funds13F() {
     queryKey: ["/api/13f/overview"],
   });
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [railOpen, setRailOpen] = useState(true);
   const sel = selectedId ?? overview[0]?.fund.id ?? null;
+  const selName = overview.find((o) => o.fund.id === sel)?.fund.name;
+
+  const onSelect = (id: string) => {
+    setSelectedId(id);
+    // Mobile: fold the library away after a pick so the fund detail is in view.
+    if (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches) {
+      setRailOpen(false);
+      requestAnimationFrame(() =>
+        document.querySelector('[data-testid="panel-fund-rail"]')?.scrollIntoView({ block: "start" }),
+      );
+    }
+  };
 
   return (
-    <div className="p-3 grid gap-3" data-testid="page-13f">
+    <div className="p-3 grid grid-cols-1 gap-3 min-w-0" data-testid="page-13f">
       <ExplainerRow />
 
-      <div className="grid gap-3" style={{ gridTemplateColumns: "minmax(280px, 320px) minmax(0, 1fr)" }}>
+      {/* Below md the library stacks above the detail; on md+ it sits beside it while open. */}
+      <div
+        className={cn(
+          "grid grid-cols-1 gap-3 min-w-0 items-start",
+          railOpen && "md:grid-cols-[minmax(260px,320px)_minmax(0,1fr)]",
+        )}
+        data-testid="layout-13f"
+      >
         <FundRail
           funds={overview}
           loading={isLoading}
           selected={sel}
-          onSelect={setSelectedId}
+          selectedName={selName}
+          onSelect={onSelect}
+          open={railOpen}
+          onToggle={() => setRailOpen((o) => !o)}
         />
         {sel ? (
           <FundDetailView fundId={sel} />
@@ -113,7 +137,7 @@ function ExplainerRow() {
     >
       <button
         type="button"
-        className="flex items-center gap-2 text-foreground"
+        className="flex items-center gap-2 min-h-[44px] -my-2 text-foreground"
         onClick={() => setOpen((o) => !o)}
         data-testid="button-explainer-13f"
       >
@@ -144,20 +168,49 @@ function FundRail({
   funds,
   loading,
   selected,
+  selectedName,
   onSelect,
+  open,
+  onToggle,
 }: {
   funds: FundOverview[];
   loading: boolean;
   selected: string | null;
+  selectedName?: string;
   onSelect: (id: string) => void;
+  open: boolean;
+  onToggle: () => void;
 }) {
   return (
-    <Panel
-      title="Fund library"
-      subtitle={`${funds.length} prepopulated`}
-      testId="panel-fund-rail"
-    >
-      <ul className="divide-row max-h-[640px] overflow-y-auto overscroll-contain">
+    <section className="panel flex flex-col min-w-0" data-testid="panel-fund-rail" data-open={open ? "true" : "false"}>
+      <button
+        type="button"
+        className={cn(
+          "flex items-center gap-2 w-full min-h-[44px] px-3 py-2 text-left row-hover",
+          open && "border-b border-card-border",
+        )}
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls="fund-library-list"
+        data-testid="button-toggle-fund-rail"
+      >
+        <span className="panel-title shrink-0">Fund library</span>
+        {open ? (
+          <span className="text-[10px] text-muted-foreground/80 truncate">{funds.length} prepopulated</span>
+        ) : (
+          <span className="text-[12px] text-foreground font-medium truncate" data-testid="text-fund-rail-selected">
+            {selectedName ?? "Select a fund"}
+          </span>
+        )}
+        <ChevronDown
+          size={16}
+          className="ml-auto shrink-0 text-muted-foreground"
+          style={{ transform: open ? "rotate(180deg)" : "none", transition: "transform 150ms" }}
+          aria-hidden
+        />
+      </button>
+      {open && (
+      <ul id="fund-library-list" className="divide-row max-h-[640px] overflow-y-auto overscroll-contain">
         {loading && (
           <li className="px-3 py-3 text-[12px] text-muted-foreground">Loading…</li>
         )}
@@ -175,7 +228,7 @@ function FundRail({
               <button
                 type="button"
                 className={cn(
-                  "w-full text-left px-3 py-2 row-hover",
+                  "w-full min-h-[44px] text-left px-3 py-2 row-hover",
                   isFeatured && !isSel && "bg-[#0f2044] border-l-2 border-blue-500/60",
                   isFeatured && isSel && "bg-[#1a3460] border-l-2 border-blue-400",
                   !isFeatured && isSel && "bg-sidebar-accent/40",
@@ -203,7 +256,8 @@ function FundRail({
           );
         })}
       </ul>
-    </Panel>
+      )}
+    </section>
   );
 }
 
@@ -292,7 +346,7 @@ function FundDetailView({ fundId }: { fundId: string }) {
   );
 
   return (
-    <div className="grid gap-3">
+    <div className="grid grid-cols-1 gap-3 min-w-0">
       <Panel
         title="New & exited positions"
         subtitle={`Movers this quarter · ${moverLabel(movers.length)} · new, exited, or size Δ ≥ ${MOVER_THRESHOLD_PCT}%`}
@@ -380,7 +434,7 @@ function FundDetailView({ fundId }: { fundId: string }) {
           </div>
         </Panel>
 
-        <div className="grid gap-3">
+        <div className="grid grid-cols-1 gap-3 min-w-0">
           <Panel title="Sector composition" subtitle="By disclosed value" testId="panel-sectors">
             <div className="p-2" style={{ height: 220 }}>
               <ResponsiveContainer>
@@ -582,10 +636,13 @@ function MoverList({
           <li className="px-3 py-2 text-[11.5px] text-muted-foreground italic">None</li>
         )}
         {items.map((m) => (
-          <li key={m.key} className="px-3 py-1.5 flex items-baseline justify-between gap-2 text-[12px]">
-            <div className="min-w-0 truncate">
-              <span className="font-medium">{m.ticker}</span>
-              <span className="ml-2 text-muted-foreground">{m.name}</span>
+          <li key={m.key} className="px-3 py-1.5 flex items-baseline justify-between gap-2 text-[12px]" data-testid={`mover-${m.ticker}`}>
+            <div className="min-w-0 flex-1">
+              <div className="truncate">
+                <span className="font-medium">{m.ticker}</span>
+                <span className="ml-2 text-muted-foreground">{m.name}</span>
+              </div>
+              {hasReport(m.ticker) && <ReportBadge ticker={m.ticker} />}
             </div>
             <span className={cn("num text-[11px] shrink-0", tone === "pos" ? "delta-pos" : "delta-neg")}>
               {m.kind === "new"
@@ -598,6 +655,22 @@ function MoverList({
         ))}
       </ul>
     </div>
+  );
+}
+
+/* "Hyperion Analysis Available" tag: shown for any ticker with a reports/<TICKER>.md file. */
+function ReportBadge({ ticker }: { ticker: string }) {
+  return (
+    <a
+      href={reportHref(ticker)}
+      className="inline-flex items-center min-h-[44px] -my-2.5"
+      data-testid={`badge-report-${ticker}`}
+      aria-label={`Hyperion Analysis Available for ${ticker}: open report`}
+    >
+      <span className="pill bg-primary/15 text-primary border border-primary/40 hover:bg-primary/25">
+        Hyperion Analysis Available
+      </span>
+    </a>
   );
 }
 
