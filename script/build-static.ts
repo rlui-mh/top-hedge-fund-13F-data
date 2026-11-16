@@ -9,6 +9,8 @@
  *      and VITE_STATIC_API = "true", so the client reads JSON files.
  *   2. Exports every GET endpoint the 13F Tracker uses to dist/static/api/:
  *        api/funds.json, api/funds/<id>.json, api/13f/overview.json
+ *      plus api/reports.json and reports/<TICKER>.md (the Hyperion Analysis
+ *      reports, which are also bundled into the JS for #/<TICKER> routes),
  *      using the same seed data and ordering as server/storage.ts and the
  *      same mover logic (shared/movers.ts) as /api/13f/overview.
  *
@@ -70,7 +72,22 @@ async function main() {
     }),
   );
 
-  console.log(`static build: ${funds.length} funds, ${filings.length} filings -> ${OUT} (base ${BASE})`);
+  // Hyperion Analysis reports (reports/<TICKER>.md): list + raw copies.
+  const reportsDir = path.resolve(import.meta.dirname, "..", "reports");
+  const reportFiles = fs.existsSync(reportsDir)
+    ? fs.readdirSync(reportsDir).filter((f) => f.toLowerCase().endsWith(".md")).sort()
+    : [];
+  fs.mkdirSync(path.join(OUT, "reports"), { recursive: true });
+  for (const f of reportFiles) fs.copyFileSync(path.join(reportsDir, f), path.join(OUT, "reports", f));
+  write(
+    "reports",
+    reportFiles.map((f) => {
+      const ticker = f.replace(/\.md$/i, "").toUpperCase();
+      return { ticker, route: `#/${ticker}`, file: `reports/${f}` };
+    }),
+  );
+
+  console.log(`static build: ${funds.length} funds, ${filings.length} filings, ${reportFiles.length} reports -> ${OUT} (base ${BASE})`);
 }
 
 main().catch((err) => {

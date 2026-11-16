@@ -59,7 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </span>
         </div>
 
-        <div className="flex items-center gap-4 text-[11px]">
+        <div className="flex items-center gap-3 sm:gap-4 text-[11px] shrink-0">
           <SessionPill session={session} />
           <div className="flex items-center gap-1.5 text-muted-foreground" data-testid="text-clock">
             <Clock size={12} />
@@ -71,7 +71,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Main scroll region (the only one) */}
       <main
-        className="overflow-y-auto overscroll-contain"
+        id="main-scroll"
+        className="overflow-y-auto overflow-x-hidden overscroll-contain min-w-0"
         data-testid="main"
       >
         {children}
@@ -93,7 +94,7 @@ function SessionPill({
   };
   return (
     <span
-      className="inline-flex items-center gap-1.5 text-muted-foreground"
+      className="inline-flex items-center gap-1.5 text-muted-foreground whitespace-nowrap"
       data-testid="status-session"
     >
       <span className={cn("inline-block w-1.5 h-1.5 rounded-full", colorMap[session.state])} />

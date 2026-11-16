@@ -9,7 +9,7 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 ## Contents
 
 - [Part 1: Hyperion product rules](#part-1-hyperion-product-rules)
-  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf)
+  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
 - [Investing lens hierarchy (Hohn first)](#investing-lens-hierarchy-hohn-first)
   - [How earlier Graham/Fisher conflicts resolve under Hohn](#how-earlier-grahamfisher-conflicts-resolve-under-hohn)
 - [⭐ Where they overlap most](#-where-they-overlap-most)
@@ -26,7 +26,7 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 
 ### A. Scope
 
-**R1. Hyperion is only the 13F Tracker.** The client has exactly one page, `client/src/pages/Funds13F.tsx`. Every route goes to it, including `#/`, `#/13f` and any unknown hash such as `#/macro` (see `client/src/App.tsx`). There is no 404 page.
+**R1. Hyperion is the 13F Tracker plus single-company report pages.** The main page is `client/src/pages/Funds13F.tsx`. The only other page is a Hyperion Analysis report at `#/<TICKER>`, which exists only for tickers that have a report file (see [I. Hyperion Analysis reports](#i-hyperion-analysis-reports-in-the-app)). Every other route goes to the 13F Tracker, including `#/`, `#/13f` and any unknown hash such as `#/macro` or `#/AAPL` with no report (see `client/src/App.tsx`). There is no 404 page.
 
 **R2. These features were deliberately removed and must not come back unless Richard asks for them:**
 - the Macro Pulse page, the AI & Semis page and the Fundamentals (company) page
@@ -51,7 +51,7 @@ All of these are read-only and served from seeded data. No API keys are required
 
 **R6. The page order is fixed:**
 1. the collapsible "What is a 13F?" explainer
-2. a two-column row: the Fund library on the left and the selected fund's detail on the right
+2. the Fund library and the selected fund's detail. These sit side by side at `md` (768px) and up while the library is open, and stack with the library on top below `md` (see R33)
 3. the "13F Automation Flow" panel
 4. the "Cross-fund Overlap Analysis" panel, a Phase 2 placeholder
 
@@ -119,7 +119,7 @@ Today's values are TCI 4, Pershing Square 5 and Berkshire 24.
 **R15. How the static build works** (`npm run build:static` → `dist/static/`):
 - **Base path:** Vite builds with `base` set to `HYPERION_BASE`, which defaults to `/games/stocks/`.
 - **Data:** the build sets `VITE_STATIC_API = "true"`, so `client/src/lib/queryClient.ts` reads `${BASE_URL}api/<path>.json` instead of calling a server. A non-JSON response, such as the site's catch-all rewrite to its own index page, is treated as a 404.
-- **Exported data:** `api/funds.json`, `api/funds/<id>.json` for the three funds only, and `api/13f/overview.json`. They are produced from the same seeds, ordering and mover logic as the server.
+- **Exported data:** `api/funds.json`, `api/funds/<id>.json` for the three funds only, and `api/13f/overview.json`. They are produced from the same seeds, ordering and mover logic as the server. The build also writes `api/reports.json` (ticker, route, file) and copies `reports/*.md` to `reports/` (see R31).
 - **Routing:** the app uses hash routing (`#/…`, via wouter `useHashLocation`). Deep links and refreshes therefore never 404 on static hosting, with or without a trailing slash.
 
 **R16. No secrets in the client or the static output.** The build reads no API keys. `.env` files and `data.db` are git-ignored.
@@ -175,11 +175,47 @@ No jargon goes undefined.
 
 The appendix holds the full gate walk-through, methodology, assumptions, data gaps and the source list.
 
-**R23. Keep the main body short.** Everything before the appendix is about 400–600 words (around 650 counting the tables), readable in about 2 minutes. Deep detail goes in the appendix, and the appendix itself is trimmed.
+**R23. Keep the main body short.** Everything before the appendix is about 400–600 words of prose (up to about 650–700 when R26's first-use definitions need the room, excluding tables), readable in about 2 minutes. Deep detail goes in the appendix, and the appendix itself is trimmed.
 
 **R24. Headings state conclusions, not topics.** For example, "VMC is fully priced; MLM is modestly cheap" rather than "Valuation".
 
 **R25. Rigor survives the cut.** Every figure still cites a source and its as-of date. Estimates are labelled [est] with their assumptions, which may sit in the appendix. The report ends with a "not investment advice" line.
+
+**R26. Write for a reader with college-level stock knowledge, and explain jargon the first time.** Assume the reader knows what a stock, revenue, earnings and a P/E ratio are. Every other term of art gets a short plain-English explanation in parentheses or a clause the first time it appears, for example:
+- aggregates (crushed stone, sand and gravel used in concrete and roads)
+- ROIC (return on invested capital)
+- DCF (discounted cash flow: today's value of the cash a business should produce)
+- WACC (the discount rate)
+- EBITDA (earnings before interest, taxes, depreciation and amortization)
+- owner earnings (the cash an owner could take out each year)
+- 13F (a fund's quarterly holdings report to the SEC)
+- moat, hard gate, pro forma, synergies and the names of laws such as the IIJA
+
+Use clear, plain sentences, one idea per sentence where possible. When a number needs context to mean anything (a yield vs the 10-year Treasury, a growth rate vs CPI), give it. Test: a business-school undergraduate can read the main body without looking anything up.
+
+### I. Hyperion Analysis reports in the app
+
+**R27. Reports live in the repo, one company per file.** Each report is `reports/<TICKER>.md` (ticker in upper case). It has YAML-style front matter with `ticker`, `company`, `title`, `score`, `band` and `asOf`, followed by a Markdown body. Each file covers exactly one company, follows the BLUF format in section H (R20–R26), and may mention a peer's score in one line for context. Comparisons live in each company's own report, not in a combined report.
+
+**R28. Each report has its own route.** `#/<TICKER>` (for example https://www.richardlui.dev/games/stocks/#/VMC) renders `client/src/pages/Report.tsx` for that file. The page shows a "Back to 13F Tracker" link (to `#/`) at the top and bottom, a "Hyperion Analysis" label, the ticker, company, title and score pill, then the body. The body is rendered by `client/src/components/Markdown.tsx`, which supports headings, paragraphs, bullets, tables, blockquotes (the BLUF box), bold, italic and links. Lowercase routes (`#/vmc`) work too. A hash with no matching file falls back to the 13F Tracker (R1).
+
+**R29. The report list is data-driven.** `client/src/lib/reports.ts` builds the list from `import.meta.glob("reports/*.md")`, so adding or removing a file is the only step needed to add or remove a route and its badges. Do not hard-code tickers anywhere else.
+
+**R30. "Hyperion Analysis Available" badge.** In the "New & exited positions" panel (R9–R10), every mover row whose ticker has a report shows a small badge reading **"Hyperion Analysis Available"** under the ticker and name. It links to `#/<TICKER>`. This applies in all four groups and for every fund. Rows without a report show no badge. The badge's tap target is at least 44px tall.
+
+**R31. Reports ship with the static site.** Report bodies are bundled into the client JS at build time, so `#/<TICKER>` works on static hosting with no server. `npm run build:static` also writes `api/reports.json` and copies the raw Markdown to `reports/<TICKER>.md` in the output.
+
+### J. Responsive / mobile
+
+**R32. Zoom is never blocked.** `client/index.html` uses `<meta name="viewport" content="width=device-width, initial-scale=1">`, with no `maximum-scale` and no `user-scalable=no`, so pinch zoom works.
+
+**R33. The page never scrolls sideways.** At 390×844 (iPhone), 768px, desktop and desktop at 200% zoom, `document.documentElement.scrollWidth <= innerWidth` and the main region's `scrollWidth <= clientWidth`, on the 13F Tracker and on every report page. Layouts use fluid widths (`minmax(0, 1fr)` grid tracks and `min-w-0`), and below `md` (768px) the Fund library stacks above the fund detail. Wide tables, such as "Quarter-to-quarter change" and report tables, scroll inside their own `overflow-x-auto` container, never the page.
+
+**R34. The Fund library is collapsible on every screen size.** Its header is a toggle button reading "Fund library" with a chevron (`aria-expanded`, `data-testid="button-toggle-fund-rail"`). Open, it shows the fund count and the list. Collapsed, it shows the selected fund's name, and on `md` and up the detail takes the full width. The library starts open. Below `md`, picking a fund collapses it automatically and scrolls the detail into view.
+
+**R35. Tap targets are at least 44px tall.** This covers the Fund library toggle, the fund rows, the "What is a 13F?" toggle, the report badges and the report back links. Report text uses rem and `clamp()` sizes, so it reflows at 200% zoom.
+
+**R36. How to check it.** Run headless Chrome at 390×844, 768×1024, 1440×900 and 720×450 at device scale factor 2 (a 1440px window at 200% zoom). Assert R33's overflow checks, the toggle flipping open → closed → open, auto-collapse after a fund is picked on mobile, `#/VMC` and `#/MLM` rendering, the badges linking to their reports, the `#/macro` fallback, and no console errors.
 
 ---
 
