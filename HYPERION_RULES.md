@@ -9,7 +9,7 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 ## Contents
 
 - [Part 1: Hyperion product rules](#part-1-hyperion-product-rules)
-  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats)
+  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf)
 - [Investing lens hierarchy (Hohn first)](#investing-lens-hierarchy-hohn-first)
   - [How earlier Graham/Fisher conflicts resolve under Hohn](#how-earlier-grahamfisher-conflicts-resolve-under-hohn)
 - [⭐ Where they overlap most](#-where-they-overlap-most)
@@ -149,6 +149,37 @@ Today's values are TCI 4, Pershing Square 5 and Berkshire 24.
 **C5. Filing dates can show a day early.** `fmtDate` parses date-only strings as UTC midnight, so in US time zones a filing dated 2026-08-14 displays as "Aug 13, 2026".
 
 **C6. Some panels are placeholders.** Values are in $M (`value`), while `totalValue` is in dollars. Sector labels come from a hard-coded `SECTOR_HINTS` map, and unknown tickers show as "Other". "Cross-fund Overlap Analysis" and "13F Automation Flow" are descriptive placeholders, not live features.
+
+
+### H. Report format (BLUF)
+
+These rules apply to every investing analysis report Hyperion produces, whether a Page, markdown or a PR description. The format follows the Animalz *bottom line up front* (BLUF) article ([S4](#sources)): put the most important point first, then give the reasoning, and cut the throat-clearing.
+
+**R20. The bottom line comes first.** The report opens with the verdict in 2–3 sentences, before any table, heading, context or methodology. Those sentences say which company fits the lens better (or whether to act), give the score (for example "72 vs 66"), and make a one-line valuation or action call for each company. Test: a reader who stops after the first three sentences knows the answer.
+
+**R21. "What the company does" comes next.** Every company covered gets 2–3 plain-English sentences on:
+- what it sells;
+- who buys it;
+- where it operates;
+- its rough revenue scale, with a cited source.
+
+No jargon goes undefined.
+
+**R22. The order is fixed.** The sections run in this order:
+1. BLUF
+2. What the company does
+3. Compact scorecard
+4. Key reasons and key risks / thesis breakers (3–5 short bullets each, per company)
+5. Valuation in a few lines plus at most one small sensitivity table
+6. Appendix
+
+The appendix holds the full gate walk-through, methodology, assumptions, data gaps and the source list.
+
+**R23. Keep the main body short.** Everything before the appendix is about 400–600 words (around 650 counting the tables), readable in about 2 minutes. Deep detail goes in the appendix, and the appendix itself is trimmed.
+
+**R24. Headings state conclusions, not topics.** For example, "VMC is fully priced; MLM is modestly cheap" rather than "Valuation".
+
+**R25. Rigor survives the cut.** Every figure still cites a source and its as-of date. Estimates are labelled [est] with their assumptions, which may sit in the appendix. The report ends with a "not investment advice" line.
 
 ---
 
@@ -628,6 +659,9 @@ Never sell just because of a forecast that the market will fall, and never sell 
 
 **Supporting lens: Warren Buffett**
 - **S3:** nVariant Capital Fund, *Why Warren Buffett never calculates a DCF* (15 January 2023): https://nvariant.substack.com/p/why-warren-buffett-never-calculates
+
+**Report format**
+- **S4:** Jan-Erik Asplund (refreshed by Nathan Wahl), Animalz, *BLUF: The Military Standard That Can Make Your Writing More Powerful* (published 9 Sep 2019, updated 3 Feb 2026): https://www.animalz.co/blog/bottom-line-up-front
 
 **Supporting lenses: Graham and Fisher**
 - Benjamin Graham, *The Intelligent Investor* (revised edition), paraphrased in [Part 4](#part-4-supporting-lens-benjamin-graham-the-intelligent-investor).
