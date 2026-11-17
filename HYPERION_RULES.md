@@ -145,9 +145,9 @@ Today's values are TCI 4, Pershing Square 5 and Berkshire 24.
 
 ### G. Known data caveats
 
-**C1. Berkshire's prior quarter is incomplete.** Its latest filing (2026-Q2) lists 29 positions, but the prior one (2026-Q1) lists only 11. Positions such as GOOGL, GOOG, DAL, SIRI and KR therefore count as "New" (18 new in total), which inflates Berkshire's mover count to 24. Fixing it means seeding the full Q1 holdings, not changing the mover rules.
+**C1. Berkshire's 2026-Q1 filing is incomplete.** The 2026-Q1 seed lists only 11 positions against 29 in 2026-Q2, so Q2-vs-Q1 history inflates Berkshire's "New" count. Since the 2026-Q3 refresh (filed 2026-11-16), the live movers compare Q3 with the full Q2 filing (30 positions), so this no longer affects the current view.
 
-**C2. Pershing Square is one quarter behind.** Its latest filing is 2026-Q1, while TCI and Berkshire are on 2026-Q2. Its prior filing is labelled 2025-Q4 but dated 2025-11-14, before that quarter even ended, so the date looks wrong.
+**C2. Pershing Square is two quarters behind.** Its latest holdings filing is 2026-Q1. For 2026-Q2 and 2026-Q3 it filed only 13F-NT notices (2026-08-14 and 2026-11-16), which carry no holdings, while TCI and Berkshire are on 2026-Q3. Its prior filing is labelled 2025-Q4 but dated 2025-11-14, before that quarter even ended, so the date looks wrong.
 
 **C3. Pershing's ~95% GOOGL and GOOG cuts are real in the seed data,** so they show as Decreased ≥10%. They are not a calculation bug.
 
