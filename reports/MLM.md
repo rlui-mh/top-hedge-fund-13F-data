@@ -4,10 +4,10 @@ company: Martin Marietta Materials
 title: "Martin Marietta (MLM): fairly priced, and the Lhoist deal has to deliver"
 score: 64
 band: Watchlist
-asOf: Prices as of the Nov 13, 2026 close · prepared Nov 15, 2026 (PT)
+asOf: Prices as of the Nov 16, 2026 close · refreshed Nov 17, 2026 after TCI's Q3-2026 13F (PT)
 ---
 
-> **Bottom line:** Martin Marietta (MLM) scores **64/100** on Hyperion's Hohn-first scorecard (a 100-point quality checklist modelled on TCI's Chris Hohn): watchlist, below the 70 investable bar. At $513.61 (Nov 13, 2026 close) it trades about 2% above my $502 DCF value (discounted cash flow, built only from sourced inputs), so it is fairly priced, and only if its $12.9B purchase of Lhoist North America's lime business pays off. That deal added heavy debt (about 3.7x yearly operating cash earnings), 18% more shares and exposure to the steel cycle. Peers: [Vulcan](#/VMC) 68, [CRH](#/CRH) 68.
+> **Bottom line:** Martin Marietta (MLM) scores **64/100** on Hyperion's Hohn-first scorecard (a 100-point quality checklist modelled on TCI's Chris Hohn): watchlist, below the 70 investable bar. At $510.39 (Nov 16, 2026 close) it trades about 1% above my $506 DCF value (discounted cash flow, built only from sourced inputs), so it is fairly priced, and only if its $12.9B purchase of Lhoist North America's lime business pays off. The deal added heavy debt (about 3.7x operating cash earnings), 18% more shares and steel-cycle exposure. Peers: [Vulcan](#/VMC) 68, [CRH](#/CRH) 68.
 
 ## What Martin Marietta does: it sells crushed stone and is now the largest US lime producer
 Martin Marietta sells construction aggregates (the crushed stone, sand and gravel in concrete, asphalt and road beds) from about 400 sites in 28 states, Canada and the Bahamas. In 2026 it swapped its cement business to Quikrete for quarries and bought Lhoist North America, making it the nation's leading producer of lime (burned limestone used in steel making, pollution control and soil stabilization). 2025 revenue was **$6.15B**; about **$7.8B** is guided for 2026. ([10-K FY2025](https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm), [Q3-2026 release](https://www.sec.gov/Archives/edgar/data/916076/000119312526446178/mlm-ex99_1.htm))
@@ -43,7 +43,7 @@ Martin Marietta sells construction aggregates (the crushed stone, sand and grave
 | S1 Moat (30) | 24 | Competition test passed; lime adds steel-cycle exposure |
 | S2 Pricing power (20) | 15 | +7.8%/yr in 2018–25, but 2026 organic price only +1% |
 | S3 ROIC and compounding (15) | 7 | ROIC (return on invested capital) diluted by the $12.9B deal |
-| S4 DCF vs price (15) | 6 | About 2% above sourced base value |
+| S4 DCF vs price (15) | 6 | About 1% above sourced base value |
 | S5 Industry structure (5) | 4 | Local stone oligopolies; concentrated lime; IIJA lapsed |
 | S6 Graham, supporting (8) | 4 | Fails Graham's cheapness tests; weaker balance sheet |
 | S7 Fisher/Buffett, supporting (7) | 4 | Candid management; issued 10.95M shares |
@@ -51,7 +51,7 @@ Martin Marietta sells construction aggregates (the crushed stone, sand and grave
 
 ## Why own it: the longest reserves and a fair price, if the deal works
 - **Pricing power.** Average selling price per ton rose from $13.75 (2018) to $23.30 (2025), +7.8% a year vs CPI's +3.6%.
-- **Reachable bar.** The price implies about 5.8% yearly growth, close to 2027 consensus (+4.5%) and the 2027 pricing guidance (mid- to high-single digits).
+- **Reachable bar.** The price implies about 5.6% yearly growth, close to 2027 consensus (+4.5%) and the 2027 pricing guidance (mid- to high-single digits).
 
 ## What could go wrong: leverage, dilution and a cost squeeze
 - **Debt and dilution.** Lhoist cost $7.0B cash plus 10.95M new shares (+18%); net debt was about 3.7x EBITDA (operating cash earnings) at closing.
@@ -59,17 +59,17 @@ Martin Marietta sells construction aggregates (the crushed stone, sand and grave
 - **Thesis breakers:** net debt above 2.5x EBITDA by Aug 2028, the $85M of promised cost synergies slipping, or price at or below CPI for two years.
 
 ## Valuation: fairly priced on sourced inputs
-Growth: consensus revenue, then 0% volume (US Geological Survey trend) × price. WACC (cost of capital) 8.41% and terminal growth 4.0% come from cited inputs (appendix).
+Growth: consensus revenue, then 0% volume (US Geological Survey trend) × price. WACC (cost of capital) 8.38% and terminal growth 4.0% come from cited inputs (appendix).
 
 | DCF value/share | Bear | Base | Bull |
 |---|---|---|---|
-| ERP 3.79% (WACC 7.9%) | $505 | $584 | $672 |
-| **ERP 4.41% (WACC 8.4%)** | $432 | **$502** | $579 |
-| ERP 5.81% (WACC 9.5%) | $313 | $368 | $428 |
+| ERP 3.79% (WACC 7.9%) | $509 | $590 | $678 |
+| **ERP 4.41% (WACC 8.4%)** | $436 | **$506** | $584 |
+| ERP 5.81% (WACC 9.4%) | $316 | $371 | $431 |
 
-ERP is the equity risk premium. Owner earnings (Buffett's cash an owner could take out) yield about 3.8% [est], below 5.15% Treasuries.
+ERP is the equity risk premium. Owner earnings (Buffett's cash an owner could take out) yield about 3.8% [est], below 5.12% Treasuries.
 
-**Why TCI might hold it (inference).** TCI's 13F (quarterly holdings filing) shows it opened MLM and VMC in the same quarter, which *suggests* a bet on the aggregates oligopoly; TCI has not said so.
+**Why TCI might hold it (inference).** TCI opened MLM and VMC in the same quarter (Q2-2026) and in Q3 added 36.9% to MLM (1.80M shares, $864M), which *suggests* a bet on the aggregates oligopoly; TCI has not said so.
 
 *Not investment advice.*
 
@@ -84,22 +84,22 @@ ERP is the equity risk premium. Owner earnings (Buffett's cash an owner could ta
 
 | Input | Value | Source |
 |---|---|---|
-| Price, shares | $513.61; 71.12M | Nov 13, 2026 close; S&P via StockAnalysis |
+| Price, shares | $510.39; 71.12M | Nov 16, 2026 close; S&P via StockAnalysis |
 | Base EBITDA | $3.07B | 2026 guidance midpoint $2.48B (Q3-26 release) + ~64% of Lhoist's $786M + $85M synergies [est: Aug 21 close splits the year] |
-| D&A, capex, tax | ~$1.0B, ~$740M, 21.0% | D&A and capex [est: reported run-rate plus Lhoist, not yet in a full year of filings]; tax from 2026 guidance |
+| D&A, capex, tax | ~$1.0B, ~$740M, 21.0% | Last 12 months $774M / $650M (S&P via StockAnalysis) plus a full year of Lhoist [est]; tax from 2026 guidance |
 | Net debt | $13.11B | Debt $13.25B less cash $0.14B (S&P via StockAnalysis) |
 | Yr 1 growth | 4.5% | Consensus 2027 revenue $9.35B (S&P via StockAnalysis, Nov 2026) vs pro forma 2026 $8.95B [est: $7.80B guidance + 64% of Lhoist's $1.8B] |
 | Yrs 2–3 | bear 5%, base 6.5%, bull 8% | No organic consensus public; 0% volume × 2027 pricing guidance "mid- to high-single digit" (Q3-26 release) |
 | Yrs 4–5 | bear 2.7%, base 5.25%, bull 7.8% | 0% volume (USGS 2021–25) × price: Q3-26 organic mix-adjusted +2.7% / midpoint / 2018–25 ASP CAGR (10-Ks) |
 | Terminal | 4.0% | Fed SEP Sep 16, 2026 longer-run medians |
-| Risk-free | 5.15% | 10-yr Treasury, Nov 13 (CME) |
+| Risk-free | 5.12% | 10-yr Treasury, Nov 16 (US Treasury) |
 | Beta | 1.03 | 5-yr, S&P via StockAnalysis |
 | ERP | 4.41% (3.79–5.81%) | Damodaran implied ERP, Nov 1, 2026 |
 | Cost of debt | 6.18% pre-tax | ICE BofA BBB yield, Nov 12 (FRED); rated BBB+ (S&P, May 19, 2026) |
-| Weights | 73% equity / 27% debt | Market cap $36.53B; debt $13.25B |
+| Weights | 73% equity / 27% debt | Market cap $36.30B; debt $13.25B |
 
-  - WACC = 0.734 × (5.15% + 1.03 × 4.41%) + 0.266 × 6.18% × (1 − 21%) = 8.41%. Margins held flat [est: no long-run margin guidance]. Years 6–10 fade to 4.0%.
-  - Reverse DCF at 8.41%: the price implies about 5.8% yearly growth in years 1–5, vs 4.5% consensus for 2027 and 5–8% pricing guidance.
+  - WACC = 0.733 × (5.12% + 1.03 × 4.41%) + 0.267 × 6.18% × (1 − 21%) = 8.38%. Margins held flat [est: no long-run margin guidance]. Years 6–10 fade to 4.0%.
+  - Reverse DCF at 8.38%: the price implies about 5.6% yearly growth in years 1–5, vs 4.5% consensus for 2027 and 5–8% pricing guidance.
   - Old (unsourced) inputs: g 5/7/9%, WACC 7/8/9%, 3.5% terminal; base $563.
 - **Competition method [est].** Share ≈ 199M ÷ 227M tons × Vulcan's ~10% share. Rival prices use different definitions (Vulcan, Arcosa, Amrize freight-adjusted; Knife River includes freight; CRH ~$19.0 is Americas Jan–Oct 2025, and its 231M tons include Canada). IBISWorld's revenue-share estimates rank Carmeuse and Graymont above Lhoist, which conflicts with MLM's "leading producer" claim, so no lime shares are shown. Metro-level shares are not published.
 - **Gaps.** No reference calls with former rival executives (Hohn's scuttlebutt step). MLM has not published combined pro forma figures with Lhoist, so those are my estimates. Forward P/E sources disagree (31.9x vs 22.1x). The 10-year earnings-stability check was not run.
@@ -107,13 +107,14 @@ ERP is the equity risk premium. Owner earnings (Buffett's cash an owner could ta
   - [MLM Lhoist deal](https://ir.martinmarietta.com/news-releases/news-release-details/martin-marietta-combine-lhoist-north-america-135-billion) (Jun 29, 2026)
   - [MLM 2019 release](https://www.sec.gov/Archives/edgar/data/916076/000156459020004209/mlm-ex991_6.htm)
   - [BLS CPI-U](https://data.bls.gov/timeseries/CUUR0000SA0?annualAveragesRequested=true)
-  - [StockAnalysis MLM](https://stockanalysis.com/stocks/mlm/statistics/) (Nov 13, 2026)
+  - [StockAnalysis MLM](https://stockanalysis.com/stocks/mlm/statistics/) (Nov 16, 2026)
   - [TCI 13F Q2-2026](https://filingspy.com/investors/chris-hohn/q/2026q2)
-  - [10-yr Treasury, CME](https://www.cmegroup.com/videos/2026/11/13/10-year-treasury-yields-climb-30-bps-on-week-to-top-5-15-11-13.html)
+  - [10-yr Treasury, US Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026)
+  - [TCI 13F Q3-2026](https://www.sec.gov/Archives/edgar/data/1647251/000164725126000011/)
   - [Highway funding, NAPA](https://napanow.org/2026/11/09/congress-returns-to-packed-agenda-as-highway-funding-deadline-nears/)
   - DCF: [consensus](https://stockanalysis.com/stocks/mlm/forecast/), [statistics](https://stockanalysis.com/stocks/mlm/statistics/), [Damodaran ERP](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm), [Fed SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm), [FRED BBB yield](https://fred.stlouisfed.org/series/BAMLC0A4CBBBEY)
   - Competition: [MLM 10-K FY2025](https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm), [Vulcan 10-K FY2025](https://www.sec.gov/Archives/edgar/data/1396009/000162828026009546/vmc-20251231.htm), [CRH 2025 Annual Report](https://www.crh.com/wp-content/uploads/2026/03/2025-Annual-Report.pdf), [Amrize FY2025](https://investors.amrize.com/news/detail/122/amrize-delivers-strong-free-cash-flow-in-2025-shareholder-return-plan-proposed), [Arcosa FY2025](https://www.sec.gov/Archives/edgar/data/1739445/000173944526000027/exh991earningsrelease12312.htm), [Arcosa 10-K](https://www.sec.gov/Archives/edgar/data/1739445/000173944526000029/aca-20251231.htm), [Knife River FY2025](https://investors.kniferiver.com/news/news-details/2026/Knife-River-Corporation-Reports-Fourth-Quarter-and-Full-Year-2025-Financial-Results/default.aspx), [Vulcan Q3-2026](https://www.sec.gov/Archives/edgar/data/1396009/000114036126041095/ef20084525_ex99-1.htm), [USGS lime 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lime.pdf), [IBISWorld Carmeuse](https://www.ibisworld.com/united-states/company/carmeuse/9602/), [CalCIMA permitting](https://calcima.org/page/landusepermitting)
   - Hohn: [Sherry Yang, "Lessons from Sir Chris Hohn" (Medium, Jun 2025)](https://medium.com/@yangzqsherry/lessons-from-sir-chris-hohn-moats-and-long-term-thinking-2e24ac70ed79), a summary of a [video interview](https://www.youtube.com/watch?v=M01NZc2QlDk)
   - [Format: Animalz BLUF](https://www.animalz.co/blog/bottom-line-up-front)
 
-*Not investment advice: an educational application of the Hyperion rules using public data as of Nov 13–15, 2026.*
+*Not investment advice: an educational application of the Hyperion rules using public data as of Nov 13–17, 2026.*
