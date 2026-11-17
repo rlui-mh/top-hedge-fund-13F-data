@@ -108,7 +108,7 @@ The layout is one column on mobile, two columns at `md` and four columns at `xl`
 
 **R12. Counts must match everywhere.** `/api/13f/overview` (server) and the static export (`script/build-static.ts`) both call the same `computeMovers`. So each fund card's pill equals the total of the four groups in that fund's panel. The pill uses `moverLabel`: **"1 mover"** in the singular and "N movers" otherwise. It is displayed in upper case as "1 MOVER" or "4 MOVERS".
 
-Today's values are TCI 4, Pershing Square 5 and Berkshire 24.
+Today's values (2026-Q3 refresh, Nov 17, 2026) are TCI 3, Pershing Square 5 and Berkshire 8.
 
 **R13. "Conviction moves" is a separate panel and must not be confused with movers.** It lists positions whose share change is 15% or more (QoQ Δ ≥ 15%).
 

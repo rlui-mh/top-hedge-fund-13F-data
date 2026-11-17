@@ -4,10 +4,10 @@ company: Vulcan Materials Company
 title: "Vulcan (VMC): a great business at a rich price"
 score: 68
 band: Watchlist
-asOf: Prices as of the Nov 13, 2026 close · prepared Nov 15, 2026 (PT)
+asOf: Prices as of the Nov 16, 2026 close · refreshed Nov 17, 2026 after TCI's Q3-2026 13F (PT)
 ---
 
-> **Bottom line:** Vulcan Materials (VMC) scores **68/100** on Hyperion's Hohn-first scorecard (a 100-point quality checklist modelled on TCI's Chris Hohn): watchlist, just below the 70 investable bar. It has the purest moat (a lasting competitive edge) in US aggregates (crushed stone, sand and gravel) and prices rising about 4 points a year faster than inflation. But at $278.63 (Nov 13, 2026 close) it trades about 49% above my $187 DCF value (discounted cash flow, built only from sourced inputs): the price implies about 11% yearly growth against a consensus of about 4–5%. Peers: [CRH](#/CRH) 68, [Martin Marietta](#/MLM) 64.
+> **Bottom line:** Vulcan Materials (VMC) scores **68/100** on Hyperion's Hohn-first scorecard (a 100-point quality checklist modelled on TCI's Chris Hohn): watchlist, just below the 70 investable bar. It has the purest moat (a lasting competitive edge) in US aggregates (crushed stone, sand and gravel) and prices rising about 4 points a year faster than inflation. But at $277.26 (Nov 16, 2026 close) it trades about 47% above my $188 DCF value (discounted cash flow, built only from sourced inputs): the price implies about 11% yearly growth against a consensus of about 4–5%. TCI still added 13.5% in Q3. Peers: [CRH](#/CRH) 68, [Martin Marietta](#/MLM) 64.
 
 ## What Vulcan does: it sells crushed stone, the cheapest and most essential input in construction
 Vulcan is the largest US supplier of construction aggregates: the crushed stone, sand and gravel in concrete, asphalt and road beds. It runs 425 aggregates facilities in 23 states plus DC and also sells asphalt and some ready-mixed concrete. Buyers include public road projects (40–55% of volume), data centers and housing. 2025 revenue was **$7.94B**. ([10-K FY2025](https://www.sec.gov/Archives/edgar/data/1396009/000162828026009546/vmc-20251231.htm))
@@ -43,7 +43,7 @@ Vulcan is the largest US supplier of construction aggregates: the crushed stone,
 | S1 Moat (30) | 25 | Competition test passed: permitted reserves, local radius, rational rivals |
 | S2 Pricing power (20) | 17 | +7.5%/yr vs CPI +3.6%; held through the 2026 diesel spike |
 | S3 ROIC and compounding (15) | 10 | ROIC (return on invested capital) 15.9%; free cash flow 105% of net earnings |
-| S4 DCF vs price (15) | 2 | Price ~49% above sourced base value |
+| S4 DCF vs price (15) | 2 | Price ~47% above sourced base value |
 | S5 Industry structure (5) | 4 | Local oligopolies; federal highway law (IIJA) lapsed |
 | S6 Graham, supporting (8) | 5 | Fails Graham's cheapness tests |
 | S7 Fisher/Buffett, supporting (7) | 5 | Candid guidance cut; no dilution |
@@ -59,17 +59,17 @@ Vulcan is the largest US supplier of construction aggregates: the crushed stone,
 - **Thesis breakers:** two years of price at or below CPI, metro permitting opening to new quarries, or large dilutive M&A.
 
 ## Valuation: about a third below the price on sourced inputs
-Growth: consensus revenue, then 0% volume (US Geological Survey trend) × price. WACC (cost of capital) 8.95% and terminal growth 4.0% come from cited inputs (appendix).
+Growth: consensus revenue, then 0% volume (US Geological Survey trend) × price. WACC (cost of capital) 8.92% and terminal growth 4.0% come from cited inputs (appendix).
 
 | DCF value/share | Bear | Base | Bull |
 |---|---|---|---|
-| ERP 3.79% (WACC 8.4%) | $200 | $215 | $230 |
-| **ERP 4.41% (WACC 9.0%)** | $174 | **$187** | $200 |
-| ERP 5.81% (WACC 10.2%) | $132 | $141 | $151 |
+| ERP 3.79% (WACC 8.4%) | $202 | $216 | $232 |
+| **ERP 4.41% (WACC 8.9%)** | $175 | **$188** | $201 |
+| ERP 5.81% (WACC 10.1%) | $133 | $142 | $152 |
 
-ERP is the equity risk premium. Even the most generous cell ($230) is below the price. Owner earnings (Buffett's cash an owner could take out) yield about 3.0% [est], below 5.15% Treasuries.
+ERP is the equity risk premium. Even the most generous cell ($232) is below the price. Owner earnings (Buffett's cash an owner could take out) yield about 3.0% [est], below 5.12% Treasuries.
 
-**Why TCI might hold it (inference).** TCI's 13F (quarterly holdings filing) shows it opened VMC and MLM in the same quarter, which *suggests* a bet on the aggregates oligopoly; TCI has not said so.
+**Why TCI might hold it (inference).** TCI opened VMC and MLM in the same quarter (Q2-2026) and added to both in Q3 (VMC +13.5%, MLM +36.9%), which *suggests* a bet on the aggregates oligopoly; TCI has not said so.
 
 *Not investment advice.*
 
@@ -84,7 +84,7 @@ ERP is the equity risk premium. Even the most generous cell ($230) is below the 
 
 | Input | Value | Source |
 |---|---|---|
-| Price, shares | $278.63; 128.34M | Nov 13, 2026 close; S&P via StockAnalysis |
+| Price, shares | $277.26; 128.34M | Nov 16, 2026 close; S&P via StockAnalysis |
 | Base EBITDA | $2.4B | 2026 guidance (Q3-26 release) |
 | D&A, capex, tax | $714M, $733M, 21.6% | Last 12 months, S&P via StockAnalysis |
 | Net debt | $5.22B | Debt $5.32B less cash $0.11B (same) |
@@ -92,14 +92,14 @@ ERP is the equity risk premium. Even the most generous cell ($230) is below the 
 | Yrs 2–3 | 4.1% | Consensus 3-yr revenue growth (same) |
 | Yrs 4–5 | bear 3.8%, base 5.65%, bull 7.5% | 0% volume (USGS 2021–25) × price: Q3-26 freight-adjusted +3.8% / midpoint / 2018–25 CAGR (10-Ks) |
 | Terminal | 4.0% | Fed SEP Sep 16, 2026 longer-run medians |
-| Risk-free | 5.15% | 10-yr Treasury, Nov 13 (CME) |
+| Risk-free | 5.12% | 10-yr Treasury, Nov 16 (US Treasury) |
 | Beta | 1.00 | 5-yr, S&P via StockAnalysis |
 | ERP | 4.41% (3.79–5.81%) | Damodaran implied ERP, Nov 1, 2026 |
 | Cost of debt | 6.18% pre-tax | ICE BofA BBB yield, Nov 12 (FRED); Vulcan rated BBB+ (S&P) |
-| Weights | 87% equity / 13% debt | Market cap $35.76B; debt $5.32B |
+| Weights | 87% equity / 13% debt | Market cap $35.58B; debt $5.32B |
 
-  - WACC = 0.870 × (5.15% + 1.00 × 4.41%) + 0.130 × 6.18% × (1 − 21.6%) = 8.95%. Margins held flat [est: no long-run margin guidance]. Years 6–10 fade to 4.0%.
-  - Reverse DCF at 8.95%: the price implies about 11.0% yearly growth in years 1–5, vs consensus 4.1–5.1%.
+  - WACC = 0.870 × (5.12% + 1.00 × 4.41%) + 0.130 × 6.18% × (1 − 21.6%) = 8.92%. Margins held flat [est: no long-run margin guidance]. Years 6–10 fade to 4.0%.
+  - Reverse DCF at 8.92%: the price implies about 10.8% yearly growth in years 1–5, vs consensus 4.1–5.1%.
   - Old (unsourced) inputs: g 5/7/9%, WACC 7/8/9%, 3.5% terminal; base $253.
 - **Competition method [est].** Rival tons and prices are each company's 2025 reports; definitions differ (Vulcan, Arcosa and Amrize are freight-adjusted; Knife River includes freight; CRH's ~$19.0 is Americas, Jan–Oct 2025, and its 231M tons include Canada). Metro-level market shares are not published by anyone, so "few rivals per market" is inferred from trucking economics, not measured. USGS crushed-stone unit value went from $13.26 (2021) to $18.50/metric ton (2025), about 8.7%/yr.
 - **Gaps.** No reference calls with former rival executives (Hohn's scuttlebutt step). The 10-year earnings-stability check was not run. TCI's cost basis is unknown because 13F values are quarter-end only.
@@ -107,9 +107,10 @@ ERP is the equity risk premium. Even the most generous cell ($230) is below the 
   - [VMC Q3-2026 release](https://www.sec.gov/Archives/edgar/data/1396009/000114036126041095/ef20084525_ex99-1.htm) (Oct 29, 2026)
   - [VMC 2019 release](https://www.sec.gov/Archives/edgar/data/1396009/000110465920022261/tm209250d1_ex99-1.htm)
   - [BLS CPI-U](https://data.bls.gov/timeseries/CUUR0000SA0?annualAveragesRequested=true)
-  - [StockAnalysis VMC](https://stockanalysis.com/stocks/vmc/statistics/) (Nov 13, 2026)
+  - [StockAnalysis VMC](https://stockanalysis.com/stocks/vmc/statistics/) (Nov 16, 2026)
   - [TCI 13F Q2-2026](https://filingspy.com/investors/chris-hohn/q/2026q2)
-  - [10-yr Treasury, CME](https://www.cmegroup.com/videos/2026/11/13/10-year-treasury-yields-climb-30-bps-on-week-to-top-5-15-11-13.html)
+  - [10-yr Treasury, US Treasury](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026)
+  - [TCI 13F Q3-2026](https://www.sec.gov/Archives/edgar/data/1647251/000164725126000011/)
   - [Highway funding, NAPA](https://napanow.org/2026/11/09/congress-returns-to-packed-agenda-as-highway-funding-deadline-nears/)
   - [ICSID case](https://arbitration.org/case/legacy-vulcan-v-mexican-states-arb-19-1)
   - DCF: [consensus](https://stockanalysis.com/stocks/vmc/forecast/), [statistics](https://stockanalysis.com/stocks/vmc/statistics/), [Damodaran ERP](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm), [Fed SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260916.htm), [FRED BBB yield](https://fred.stlouisfed.org/series/BAMLC0A4CBBBEY)
@@ -117,4 +118,4 @@ ERP is the equity risk premium. Even the most generous cell ($230) is below the 
   - Hohn: [Sherry Yang, "Lessons from Sir Chris Hohn" (Medium, Jun 2025)](https://medium.com/@yangzqsherry/lessons-from-sir-chris-hohn-moats-and-long-term-thinking-2e24ac70ed79), a summary of a [video interview](https://www.youtube.com/watch?v=M01NZc2QlDk)
   - [Format: Animalz BLUF](https://www.animalz.co/blog/bottom-line-up-front)
 
-*Not investment advice: an educational application of the Hyperion rules using public data as of Nov 13–15, 2026.*
+*Not investment advice: an educational application of the Hyperion rules using public data as of Nov 13–17, 2026.*
