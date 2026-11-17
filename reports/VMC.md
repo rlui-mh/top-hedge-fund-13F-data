@@ -7,7 +7,7 @@ band: Watchlist
 asOf: Prices as of the Nov 16, 2026 close · refreshed Nov 17, 2026 after TCI's Q3-2026 13F (PT)
 ---
 
-> **Bottom line:** Vulcan Materials (VMC) scores **68/100** on Hyperion's Hohn-first scorecard (a 100-point quality checklist modelled on TCI's Chris Hohn): watchlist, just below the 70 investable bar. It has the purest moat (a lasting competitive edge) in US aggregates (crushed stone, sand and gravel) and prices rising about 4 points a year faster than inflation. But at $277.26 (Nov 16, 2026 close) it trades about 47% above my $188 DCF value (discounted cash flow, built only from sourced inputs): the price implies about 11% yearly growth against a consensus of about 4–5%. TCI still added 13.5% in Q3. Peers: [CRH](#/CRH) 68, [Martin Marietta](#/MLM) 64.
+> **Bottom line:** Vulcan Materials (VMC) scores **68/100** on Hyperion's Hohn-first scorecard (a 100-point quality checklist modelled on TCI's Chris Hohn): watchlist, just below the 70 investable bar. It has the purest moat (a lasting competitive edge) in US aggregates (crushed stone, sand and gravel) and prices rising about 4 points a year faster than inflation. But at $277.26 (Nov 16, 2026 close) it trades about 47% above my $188 DCF value (discounted cash flow, built only from sourced inputs): the price implies about 11% yearly growth against a consensus of about 4–5%. TCI's reported VMC shares rose 13.5% between Jun 30 and Sep 30 (13F). Peers: [CRH](#/CRH) 68, [Martin Marietta](#/MLM) 64.
 
 ## What Vulcan does: it sells crushed stone, the cheapest and most essential input in construction
 Vulcan is the largest US supplier of construction aggregates: the crushed stone, sand and gravel in concrete, asphalt and road beds. It runs 425 aggregates facilities in 23 states plus DC and also sells asphalt and some ready-mixed concrete. Buyers include public road projects (40–55% of volume), data centers and housing. 2025 revenue was **$7.94B**. ([10-K FY2025](https://www.sec.gov/Archives/edgar/data/1396009/000162828026009546/vmc-20251231.htm))
@@ -25,16 +25,16 @@ Vulcan is the largest US supplier of construction aggregates: the crushed stone,
 | Knife River | 32M | $18.99 | Texas, mid-size western markets |
 | Heidelberg, Cemex, private locals | not disclosed | — | Top-ten producers; thousands of single-quarry firms |
 
-*Prices use different freight and product-mix definitions, so treat gaps as rough.*
+*Price definitions differ; treat gaps as rough.*
 
 **How the moat ties to these rivals.**
 - **Against new entrants:** a greenfield (brand-new) quarry takes a decade or more to permit in places like California, so Vulcan's permitted reserves (16.6B tons, about 73 years [est]) are the scarce asset: Hohn's "irreplaceable physical asset", like an airport.
-- **Against equal-sized rivals:** each quarry wins only its own trucking radius, so Martin Marietta and CRH can't undercut from afar. Rail, barge and ship yards let Vulcan reach Gulf and East Coast markets that lack local rock.
+- **Against equal-sized rivals:** each quarry wins only its own trucking radius, so Martin Marietta and CRH can't undercut from afar. Rail and ship yards reach Gulf and East Coast markets without local rock.
 - **Where it is weaker:** CRH is as big and also owns paving crews that buy from its own quarries, a captive customer Vulcan can't win. Scale alone, Hohn notes, is not sufficient.
 
 **Pricing evidence.** Vulcan's price trails only Martin Marietta's, and its cash gross profit per ton ($11.33) beats Arcosa's ($8.21). But the whole industry priced up: USGS's average crushed-stone value rose about 8.7% a year in 2021–25 [est]. That fits Hohn's "rational competition": rivals raise prices instead of fighting for volume.
 
-**Hohn's tests.** Hard to replace: yes. Substitution risk is low: recycled material is about 2% of crushed-stone volume (USGS). Competition is real but "apparent": local, freight-limited and rational. Bear case: a rival wins a new permit near a Vulcan metro, or a slump breaks price discipline. Not done: Hohn's reference calls with former rival executives.
+**Hohn's tests.** Hard to replace: yes. Substitution risk is low: recycled material is about 2% of crushed-stone volume (USGS). Competition is real but "apparent": local, freight-limited and rational. Bear case: a rival wins a new permit near a Vulcan metro, or a slump breaks price discipline.
 
 ## Scorecard: 68, watchlist: top moat and pricing, poor value
 | Hohn-first line (max) | VMC | Why |
@@ -69,7 +69,7 @@ Growth: consensus revenue, then 0% volume (US Geological Survey trend) × price.
 
 ERP is the equity risk premium. Even the most generous cell ($232) is below the price. Owner earnings (Buffett's cash an owner could take out) yield about 3.0% [est], below 5.12% Treasuries.
 
-**Why TCI might hold it (inference).** TCI opened VMC and MLM in the same quarter (Q2-2026) and added to both in Q3 (VMC +13.5%, MLM +36.9%), which *suggests* a bet on the aggregates oligopoly; TCI has not said so.
+**What TCI's 13Fs show.** Fact: no VMC or MLM at Mar 31, 2026; 2.45M VMC and 1.32M MLM shares at Jun 30; 2.78M (+13.5%) and 1.80M (+36.9%) at Sep 30. Inference: owning both *may* be a bet on the aggregates oligopoly, or two separate picks. 13Fs are quarter-end snapshots: they show neither when TCI traded nor why, and TCI has not said.
 
 *Not investment advice.*
 

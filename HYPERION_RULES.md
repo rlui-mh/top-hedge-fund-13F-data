@@ -9,7 +9,7 @@ If code and this document disagree, treat it as a bug in one of them. Fix it del
 ## Contents
 
 - [Part 1: Hyperion product rules](#part-1-hyperion-product-rules)
-  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) (incl. R40 deterministic 13F watcher) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) (incl. R37–R38 Competition & moat, R39 Sourced DCF inputs) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
+  - [A. Scope](#a-scope) · [B. Layout and shell](#b-layout-and-shell) · [C. Funds](#c-funds) · [D. Fund detail page](#d-fund-detail-page) · [E. Movers](#e-movers) · [F. Deployment](#f-deployment) (incl. R40 deterministic 13F watcher) · [G. Known data caveats](#g-known-data-caveats) · [H. Report format (BLUF)](#h-report-format-bluf) (incl. R37–R38 Competition & moat, R39 Sourced DCF inputs, R41 Fund behavior: Fact vs Inference) · [I. Hyperion Analysis reports in the app](#i-hyperion-analysis-reports-in-the-app) · [J. Responsive / mobile](#j-responsive--mobile)
 - [Investing lens hierarchy (Hohn first)](#investing-lens-hierarchy-hohn-first)
   - [How earlier Graham/Fisher conflicts resolve under Hohn](#how-earlier-grahamfisher-conflicts-resolve-under-hohn)
 - [⭐ Where they overlap most](#-where-they-overlap-most)
@@ -157,6 +157,8 @@ Today's values (2026-Q3 refresh, Nov 17, 2026) are TCI 3, Pershing Square 5 and 
 
 **C6. Some panels are placeholders.** Values are in $M (`value`), while `totalValue` is in dollars. Sector labels come from a hard-coded `SECTOR_HINTS` map, and unknown tickers show as "Other". "Cross-fund Overlap Analysis" and "13F Automation Flow" are descriptive placeholders, not live features.
 
+**C7. Spin-offs show as "New" movers.** The movers logic compares quarter-end holdings by CUSIP, so shares received in a spin-off appear as a new position. Example: TCI's 623,651 MBGL shares at Sep 30, 2026 came from S&P Global's one-for-one spin-off (record date June 15, 2026), not a purchase. Reports must say so (R41).
+
 
 ### H. Report format (BLUF)
 
@@ -224,6 +226,13 @@ Use a compact table plus short prose, follow R26, and cite every figure. Inferen
 7. **A reverse DCF** (the growth the current price implies) is kept and compared with consensus and guidance.
 
 A DCF that breaks R39 cannot earn scorecard S4 points.
+
+**R41. Fund behavior is Fact or Inference, never blurred.** Every claim in a report about what a fund did or intends (bought, sold, added, exited, "a bet on", "conviction in") is labelled:
+- **Fact:** what a filing shows, with the filing cited (fund, form, period, share count). Example: "TCI's 13F shows 623,651 MBGL shares at Sep 30, 2026."
+- **Inference:** a conclusion drawn from facts, with the reasoning stated and at least one alternative explanation. Example: "TCI likely disposed of most of its spin-off shares; alternatively it sold the entitlement before the distribution."
+- **13F limits:** a 13F is a quarter-end snapshot of long positions in US-listed securities. It cannot show trades within the quarter, their timing or prices, short sales, hedges, options economics beyond listed puts and calls, or "when-issued" trading. It cannot prove why a fund acted. A change between two quarter-ends is a fact about holdings, not about intent.
+- **Corporate actions are not trades:** shares received in a spin-off, merger or split are not purchases, even when the tracker shows them as "New" (caveat C7).
+- **BLUF:** never state an inference as fact in the bottom line. If fund behavior appears there, it carries the Fact / Inference labels.
 
 ### I. Hyperion Analysis reports in the app
 

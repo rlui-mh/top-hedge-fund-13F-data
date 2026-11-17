@@ -25,7 +25,7 @@ Martin Marietta sells construction aggregates (the crushed stone, sand and grave
 | Knife River | 32M | $18.99 | Texas, mid-size western markets |
 | Lime: Carmeuse, Graymont | private | — | Top five make 80% of US lime (USGS) |
 
-*Prices use different freight and mix definitions, so treat gaps as rough.*
+*Price definitions differ; treat gaps as rough.*
 
 **How the moat ties to these rivals.**
 - **Against new entrants:** brand-new quarries can take a decade or more to permit, and Martin Marietta's reserves last about 85 years. Its 13 underground mines, the most in the US, serve Midwest markets short of surface rock: Hohn's "irreplaceable physical asset".
@@ -69,7 +69,7 @@ Growth: consensus revenue, then 0% volume (US Geological Survey trend) × price.
 
 ERP is the equity risk premium. Owner earnings (Buffett's cash an owner could take out) yield about 3.8% [est], below 5.12% Treasuries.
 
-**Why TCI might hold it (inference).** TCI opened MLM and VMC in the same quarter (Q2-2026) and in Q3 added 36.9% to MLM (1.80M shares, $864M), which *suggests* a bet on the aggregates oligopoly; TCI has not said so.
+**What TCI's 13Fs show.** Fact: no VMC or MLM at Mar 31, 2026; 2.45M VMC and 1.32M MLM shares at Jun 30; 2.78M (+13.5%) and 1.80M (+36.9%) at Sep 30. Inference: owning both *may* be a bet on the aggregates oligopoly, or two separate picks. 13Fs are quarter-end snapshots: they show neither when TCI traded nor why, and TCI has not said.
 
 *Not investment advice.*
 
