@@ -27,13 +27,15 @@ def wacc(beta, tax, E, D, erp=ERP, rf=None, kdp=None):
     rf = RF if rf is None else rf; kdp = KD if kdp is None else kdp
     ke = rf + beta*erp; kd = kdp*(1-tax); w = D/(D+E)
     return (1-w)*ke + w*kd, ke, kd, w
-def dcf(u0, path, r, tg=TG):
-    """path = growth for years 1..5; years 6-10 fade linearly from yr5 growth to tg."""
-    pv = 0; f = u0; g5 = path[-1]
+def dcf(u0, path, r, tg=TG, wc=0.0, rev0=0.0):
+    """path = growth for years 1..5; years 6-10 fade linearly from yr5 growth to tg.
+    wc/rev0 (optional, e.g. homebuilders): each year also reinvests wc x (revenue increase) in land and homes,
+    so FCF_t = UFCF0 x growth - wc x rev_{t-1} x g_t (a shrinking business releases that capital)."""
+    pv = 0; f = u0; rev = rev0; g5 = path[-1]
     gs = list(path) + [g5 + (tg-g5)*k/5 for k in range(1,6)]
     for t,g in enumerate(gs,1):
-        f *= 1+g; pv += f/(1+r)**t
-    return pv + f*(1+tg)/(r-tg)/(1+r)**10
+        f *= 1+g; inv = wc*rev*g; rev *= 1+g; pv += (f-inv)/(1+r)**t
+    return pv + (f*(1+tg) - wc*rev*tg)/(r-tg)/(1+r)**10
 co = {
  # VMC: EBITDA $2.4B = 2026 guidance (Q3-26 release); D&A $714M, capex $733M LTM (S&P/StockAnalysis); tax 21.57% LTM (same).
  # Y1 +5.1% = consensus 2027 revenue $8.43B vs $8.02B (S&P via StockAnalysis, Nov 9 2026); Y2-3 4.1% = consensus 3-yr revenue CAGR.
@@ -54,6 +56,27 @@ co = {
  # (average Q3-26 Americas price change: aggs +5, asphalt +7, cement -2, RMC +3), bull 9.3% (Americas aggs 2023-25: +14/+10/+4%), base midpoint.
  'CRH': dict(ebitda=8390, da=2450, capex=2800, tax=0.215, E=61970, D=30080, nd=23540, sh=665.23, px=93.16, beta=1.22,
              bear=[0.04,0.047,0.047,0.0325,0.0325], base=[0.04,0.047,0.047,0.0628,0.0628], bull=[0.04,0.047,0.047,0.093,0.093]),
+ # LEN (Lennar; FY ends Nov 30; price $83.79 Nov 16, 2026 close; sources accessed Nov 15-16, 2026):
+ #  EBITDA 1,980, EBIT 1,840, D&A 140, capex 126, tax 25.81% = LTM to Aug 31, 2026 (S&P Global via StockAnalysis).
+ #  Debt 4,297 = homebuilding senior notes, cash 1,150 = homebuilding cash (Q3-26 10-Q, Aug 31 2026); financial-services
+ #    warehouse debt funds mortgages held for sale and is excluded. Shares 237.90M (A+B, S&P); E = shares x price.
+ #  Beta 1.38 (5-yr, S&P via StockAnalysis). Kd 6.18% = ICE BofA BBB yield (S&P BBB, Moody's Baa2; Fitch BBB+ outlook
+ #    negative Oct 13 2026). rf 5.12% (RF2).
+ #  wc 0.59 = (inventory owned $11.54B + land deposits $7.33B, 10-Q) / LTM revenue $31.97B: capital tied up per $ of growth.
+ #  rev0 31,470 = consensus FY26 revenue. Y1 +1.1% = consensus FY27 revenue $31.82B vs $31.47B; Y2 +4.8% = FY28 implied by
+ #    consensus 3-yr revenue CAGR -0.81% from FY25 $34.19B [derived]; (S&P via StockAnalysis, updated Nov 3 2026).
+ #  Y3-5 volume x price: bear -5.4% = deliveries -2.5% (FY26 guide 80.5k vs FY25 82,583; Q3-26 8-K) x ASP -3%
+ #    (Q3-26 $372k vs $383k); bull +8.4% = deliveries +6.3%/yr (73,087 FY23 -> 82,583 FY25; 10-K) x price +2.0%
+ #    (Fed SEP longer-run PCE inflation); base = midpoint 1.5%.
+ 'LEN': dict(ebitda=1980, da=140, capex=126, tax=0.2581, E=19934, D=4297, nd=3147, sh=237.90, px=83.79, beta=1.38,
+             rf=0.0512, wc=0.59, rev0=31470,
+             bear=[0.011,0.048,-0.054,-0.054,-0.054], base=[0.011,0.048,0.015,0.015,0.015], bull=[0.011,0.048,0.084,0.084,0.084]),
+ # LEN-MC (scenario, not the base case): operating income averaged over FY21-FY25 = $5,114M (2,858/5,095/5,486/6,791/5,339;
+ #   S&P via StockAnalysis) -> EBITDA 5,254 with the same D&A, capex, tax, balance sheet and paths. Pre-2025 years predate the
+ #   Millrose land-bank spin (Feb 2025), whose option costs now sit in gross margin, so this overstates today's mid-cycle.
+ 'LEN-MC': dict(ebitda=5254, da=140, capex=126, tax=0.2581, E=19934, D=4297, nd=3147, sh=237.90, px=83.79, beta=1.38,
+             rf=0.0512, wc=0.59, rev0=31470,
+             bear=[0.011,0.048,-0.054,-0.054,-0.054], base=[0.011,0.048,0.015,0.015,0.015], bull=[0.011,0.048,0.084,0.084,0.084]),
  'MBGL': dict(ebitda=730, da=311, capex=39, tax=0.315, kdtax=0.21, E=7088, D=2050, nd=1699, sh=294.84, px=24.04, beta=0.93,
              rf=0.0512, kd=0.0553,
              bear=[0.0769,0.0768,0.0768,0.045,0.045], base=[0.0769,0.0768,0.0768,0.071,0.071], bull=[0.0769,0.0768,0.0768,0.076,0.076]),
@@ -67,12 +90,24 @@ for k,c in co.items():
     print(f"{k}: UFCF0 {u:.0f}  Ke {ke:.2%} Kd(after tax) {kd:.2%} D/(D+E) {wt:.1%}  WACC {w:.2%}  (ERP lo/hi -> {ws[0]:.2%}/{ws[2]:.2%})")
     grid={}
     for lab,r in zip(('ERP 3.79%','ERP 4.41%','ERP 5.81%'),ws):
-        row=[round((dcf(u,c[s],r)-c['nd'])/c['sh']) for s in ('bear','base','bull')]
+        row=[round((dcf(u,c[s],r,wc=c.get('wc',0),rev0=c.get('rev0',0))-c['nd'])/c['sh']) for s in ('bear','base','bull')]
         grid[lab]=row; print('  ',lab,f'WACC {r:.2%}',row)
-    base=(dcf(u,c['base'],w)-c['nd'])/c['sh']
-    lo,hi=-0.1,0.3
+    base=(dcf(u,c['base'],w,wc=c.get('wc',0),rev0=c.get('rev0',0))-c['nd'])/c['sh']
+    lo,hi=-0.3,0.3
     for _ in range(80):
         m=(lo+hi)/2
-        if (dcf(u,[m]*5,w)-c['nd'])/c['sh']<c['px']: lo=m
+        if (dcf(u,[m]*5,w,wc=c.get('wc',0),rev0=c.get('rev0',0))-c['nd'])/c['sh']<c['px']: lo=m
         else: hi=m
-    print(f"   base value {base:.0f} vs price {c['px']} ({base/c['px']-1:+.0%}); reverse DCF implied yr1-5 growth {m:.1%}")
+    kw = dict(wc=c.get('wc',0), rev0=c.get('rev0',0))
+    if (dcf(u,[0.3]*5,w,**kw)-c['nd'])/c['sh'] < c['px']:
+        # growth cannot reach the price (reinvestment eats the cash): solve for the starting cash flow the price implies
+        lo2,hi2=0.0,20.0
+        for _ in range(80):
+            k2=(lo2+hi2)/2
+            if (dcf(u*k2,c['base'],w,**kw)-c['nd'])/c['sh']<c['px']: lo2=k2
+            else: hi2=k2
+        ebit_impl=(u*k2-c['da']+c['capex'])/(1-c['tax'])
+        print(f"   base value {base:.0f} vs price {c['px']} ({base/c['px']-1:+.0%}); no yr1-5 growth up to 30% reaches the price;"
+              f" price implies starting UFCF {u*k2:.0f} (x{k2:.2f}), i.e. EBIT ~{ebit_impl:.0f} on the base path")
+    else:
+        print(f"   base value {base:.0f} vs price {c['px']} ({base/c['px']-1:+.0%}); reverse DCF implied yr1-5 growth {m:.1%}")

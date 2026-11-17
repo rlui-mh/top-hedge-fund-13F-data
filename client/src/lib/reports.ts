@@ -6,7 +6,8 @@
  * takes: it gets a hash route (#/<TICKER>) and a "Hyperion Analysis
  * Available" badge wherever that ticker appears in a movers panel.
  * Files are bundled at build time (Vite raw import), so the static export
- * includes them with no server.
+ * includes them with no server. An optional front-matter line
+ * `aliases: LEN.B` points other share classes at the same report.
  * ---------------------------------------------------------------------- */
 
 export interface Report {
@@ -16,6 +17,7 @@ export interface Report {
   score?: number;
   band?: string;
   asOf?: string;
+  aliases: string[];
   body: string;
 }
 
@@ -45,18 +47,20 @@ export function parseReport(fileName: string, raw: string): Report {
     score: meta.score ? Number(meta.score) : undefined,
     band: meta.band,
     asOf: meta.asOf,
+    aliases: (meta.aliases || "").split(/[,\s]+/).map((a) => a.trim().toUpperCase()).filter(Boolean),
     body,
   };
 }
 
-export const REPORTS: Record<string, Report> = Object.fromEntries(
-  Object.entries(files).map(([file, raw]) => {
-    const r = parseReport(file, raw);
-    return [r.ticker, r];
-  }),
-);
+const PARSED: Report[] = Object.entries(files).map(([file, raw]) => parseReport(file, raw));
 
-export const REPORT_TICKERS: string[] = Object.keys(REPORTS).sort();
+/** Canonical tickers first, then aliases (an alias never overrides a canonical ticker). */
+export const REPORTS: Record<string, Report> = Object.fromEntries([
+  ...PARSED.flatMap((r) => r.aliases.map((a) => [a, r] as const)),
+  ...PARSED.map((r) => [r.ticker, r] as const),
+]);
+
+export const REPORT_TICKERS: string[] = PARSED.map((r) => r.ticker).sort();
 
 export function getReport(ticker: string | undefined | null): Report | undefined {
   if (!ticker) return undefined;

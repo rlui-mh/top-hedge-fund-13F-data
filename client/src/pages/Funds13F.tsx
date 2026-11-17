@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { hasReport, reportHref } from "@/lib/reports";
+import { getReport, hasReport, reportHref } from "@/lib/reports";
 import { useQuery } from "@tanstack/react-query";
 import { Panel } from "@/components/Panel";
 import type { Fund, Filing } from "@shared/schema";
@@ -662,7 +662,7 @@ function MoverList({
 function ReportBadge({ ticker }: { ticker: string }) {
   return (
     <a
-      href={reportHref(ticker)}
+      href={reportHref(getReport(ticker)?.ticker ?? ticker)}
       className="inline-flex items-center min-h-[44px] -my-2.5"
       data-testid={`badge-report-${ticker}`}
       aria-label={`Hyperion Analysis Available for ${ticker}: open report`}
