@@ -37,11 +37,15 @@ export default function ReportPage({ report }: { report: Report }) {
           {report.title}
         </h1>
         <div className="flex flex-wrap items-center gap-2 text-[0.8rem] text-muted-foreground">
-          {report.score !== undefined && (
+          {report.score !== undefined ? (
             <span className="pill bg-card text-foreground border border-card-border" data-testid="report-score">
               Hohn-first score {report.score}/100{report.band ? ` · ${report.band}` : ""}
             </span>
-          )}
+          ) : report.band ? (
+            <span className="pill bg-card text-foreground border border-card-border" data-testid="report-score">
+              Hohn-first: {report.band}
+            </span>
+          ) : null}
           {report.asOf && <span>{report.asOf}</span>}
         </div>
       </header>

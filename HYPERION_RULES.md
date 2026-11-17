@@ -159,6 +159,8 @@ Today's values (2026-Q3 refresh, Nov 17, 2026) are TCI 3, Pershing Square 5 and 
 
 **C7. Spin-offs show as "New" movers.** The movers logic compares quarter-end holdings by CUSIP, so shares received in a spin-off appear as a new position. Example: TCI's 623,651 MBGL shares at Sep 30, 2026 came from S&P Global's one-for-one spin-off (record date June 15, 2026), not a purchase. Reports must say so (R41).
 
+**C8. Abbreviated Berkshire Q1-2026 seed.** The 2026-Q1 Berkshire filing in `server/seed/funds.ts` lists only its 11 largest holdings, so Q2-2026 rows for smaller positions held at Mar 31 were marked "new". Lennar was corrected from the 13F (LEN 10,099,642 → 13,111,741, +29.8%; LEN.B 237,703 → 298,117, +25.4%); other Q2 "new" flags were not re-checked. Latest-quarter movers (Q3 vs Q2) are unaffected.
+
 
 ### H. Report format (BLUF)
 
@@ -224,6 +226,7 @@ Use a compact table plus short prose, follow R26, and cite every figure. Inferen
 5. **The sensitivity grid** is centred on the sourced base case, and its ranges are the actual spread of sourced views (for example bear/base/bull pricing paths and Damodaran's alternative risk premiums), not arbitrary ±2-point steps.
 6. **An inputs table** lists every input with its value and source. It may sit in the appendix so the main body stays within R23. Any estimate is labelled [est] with a one-line reason. No core driver (growth, margin, terminal growth, WACC) may be unsourced.
 7. **A reverse DCF** (the growth the current price implies) is kept and compared with consensus and guidance.
+8. **Capital-heavy businesses** (homebuilders, distributors) also subtract reinvestment: a balance-sheet ratio (for example inventory plus land deposits ÷ revenue, from the latest 10-Q) × each year's revenue increase (`wc`/`rev0` in `script/dcf/hyperion_dcf.py`). When returns are below the cost of capital, growth lowers value and no growth rate reaches the price; the reverse DCF then reports the starting operating profit the price implies (see `reports/LEN.md`).
 
 A DCF that breaks R39 cannot earn scorecard S4 points.
 
@@ -239,6 +242,8 @@ A DCF that breaks R39 cannot earn scorecard S4 points.
 **R27. Reports live in the repo, one company per file.** Each report is `reports/<TICKER>.md` (ticker in upper case). It has YAML-style front matter with `ticker`, `company`, `title`, `score`, `band` and `asOf`, followed by a Markdown body. Each file covers exactly one company, follows the BLUF format in section H (R20–R26), and may mention a peer's score in one line for context. Comparisons live in each company's own report, not in a combined report.
 
 **R28. Each report has its own route.** `#/<TICKER>` (for example https://www.richardlui.dev/games/stocks/#/VMC) renders `client/src/pages/Report.tsx` for that file. The page shows a "Back to 13F Tracker" link (to `#/`) at the top and bottom, a "Hyperion Analysis" label, the ticker, company, title and score pill, then the body. The body is rendered by `client/src/components/Markdown.tsx`, which supports headings, paragraphs, bullets, tables, blockquotes (the BLUF box), bold, italic and links. Lowercase routes (`#/vmc`) work too. A hash with no matching file falls back to the 13F Tracker (R1).
+
+**R27a. Share classes and rejects.** A report may list other share classes in an optional `aliases:` front-matter line (for example `aliases: LEN.B`); the badge then also shows on those mover rows and links to the main ticker's route (`#/LEN`; dotted tickers such as `#/LEN.B` are not routes). A company that fails any hard gate omits `score` and sets `band` to "Reject (fails HGx…)", optionally with an indicative total; the page shows that band in the pill instead of a score.
 
 **R29. The report list is data-driven.** `client/src/lib/reports.ts` builds the list from `import.meta.glob("reports/*.md")`, so adding or removing a file is the only step needed to add or remove a route and its badges. Do not hard-code tickers anywhere else.
 
