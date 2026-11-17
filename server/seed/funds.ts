@@ -44,6 +44,58 @@ function filing(
 }
 
 export const FILINGS_SEED: Omit<Filing, "id">[] = [
+  // ---------- TCI Fund Management (2026-Q3, filed 2026-11-16, accession 0001647251-26-000011) ----------
+  filing("tci", "2026-Q3", "2026-11-16", [
+    { ticker: "GE",    cusip: "369604301", name: "GE AEROSPACE",                  value: 14793, shares: 47368233,  weight: 29.8, change: -0.1,  action: "decreased" },
+    { ticker: "V",     cusip: "92826C839", name: "VISA INC",                      value: 10918, shares: 30384133,  weight: 22.0, change: -0.4,  action: "decreased" },
+    { ticker: "MCO",   cusip: "615369105", name: "MOODYS CORP",                   value: 6485,  shares: 14279021,  weight: 13.1, change: -0.4,  action: "decreased" },
+    { ticker: "SPGI",  cusip: "78409V104", name: "S&P GLOBAL INC",                value: 5555,  shares: 14081957,  weight: 11.2, change: 0,     action: "unchanged" },
+    { ticker: "CP",    cusip: "13646K108", name: "CANADIAN PACIFIC KANSAS CITY",  value: 3787,  shares: 44469458,  weight: 7.6,  change: -1.9,  action: "decreased" },
+    { ticker: "GOOG",  cusip: "02079K107", name: "ALPHABET INC",                  value: 3430,  shares: 10067338,  weight: 6.9,  change: +1.3,  action: "increased" },
+    { ticker: "FER",   cusip: "N3168P101", name: "FERROVIAL NV",                  value: 1127,  shares: 20940441,  weight: 2.3,  change: 0,     action: "unchanged" },
+    { ticker: "CNI",   cusip: "136375102", name: "CANADIAN NATL RY CO",           value: 1123,  shares: 9433422,   weight: 2.3,  change: 0,     action: "unchanged" },
+    { ticker: "MLM",   cusip: "573284106", name: "MARTIN MARIETTA MATLS INC",     value: 864,   shares: 1800889,   weight: 1.7,  change: +36.9, action: "increased" },
+    { ticker: "GOOGL", cusip: "02079K305", name: "ALPHABET INC",                  value: 812,   shares: 2361288,   weight: 1.6,  change: -3.9,  action: "decreased" },
+    { ticker: "VMC",   cusip: "929160109", name: "VULCAN MATLS CO",               value: 679,   shares: 2776873,   weight: 1.4,  change: +13.5, action: "increased" },
+    { ticker: "MBGL",  cusip: "60744M106", name: "MOBILITY GLOBAL INC",           value: 11,    shares: 623651,    weight: 0.0,  change: +100,  action: "new" },
+  ]),
+
+  // ---------- Berkshire Hathaway (2026-Q3, filed 2026-11-16, accession 0001193125-26-463399) ----------
+  filing("berkshire", "2026-Q3", "2026-11-16", [
+    { ticker: "AAPL",  cusip: "037833100", name: "APPLE INC",                     value: 75901, shares: 227917808, weight: 25.0, change: 0,     action: "unchanged" },
+    { ticker: "AXP",   cusip: "025816109", name: "AMERICAN EXPRESS CO",           value: 46105, shares: 151610700, weight: 15.2, change: 0,     action: "unchanged" },
+    { ticker: "KO",    cusip: "191216100", name: "COCA-COLA CO",                  value: 34432, shares: 400000000, weight: 11.3, change: 0,     action: "unchanged" },
+    { ticker: "GOOGL", cusip: "02079K305", name: "ALPHABET INC",                  value: 27110, shares: 78791167,  weight: 8.9,  change: 0,     action: "unchanged" },
+    { ticker: "BAC",   cusip: "060505104", name: "BANK OF AMERICA CORP",          value: 24813, shares: 455860908, weight: 8.2,  change: -5.7,  action: "decreased" },
+    { ticker: "CVX",   cusip: "166764100", name: "CHEVRON CORP",                  value: 17230, shares: 84375856,  weight: 5.7,  change: 0,     action: "unchanged" },
+    { ticker: "OXY",   cusip: "674599105", name: "OCCIDENTAL PETROLEUM CORP",     value: 14657, shares: 264941431, weight: 4.8,  change: 0,     action: "unchanged" },
+    { ticker: "MCO",   cusip: "615369105", name: "MOODYS CORP",                   value: 11203, shares: 24669778,  weight: 3.7,  change: 0,     action: "unchanged" },
+    { ticker: "CB",    cusip: "H1467J104", name: "CHUBB LTD",                     value: 11140, shares: 34249183,  weight: 3.7,  change: 0,     action: "unchanged" },
+    { ticker: "GOOG",  cusip: "02079K107", name: "ALPHABET INC",                  value: 9264,  shares: 27188433,  weight: 3.0,  change: 0,     action: "unchanged" },
+    { ticker: "KHC",   cusip: "500754106", name: "KRAFT HEINZ CO",                value: 7398,  shares: 325634818, weight: 2.4,  change: 0,     action: "unchanged" },
+    { ticker: "DAL",   cusip: "247361702", name: "DELTA AIR LINES INC",           value: 5379,  shares: 64450000,  weight: 1.8,  change: +12.4, action: "increased" },
+    { ticker: "DVA",   cusip: "23918K108", name: "DAVITA INC",                    value: 5020,  shares: 28697229,  weight: 1.7,  change: -0.6,  action: "decreased" },
+    { ticker: "SIRI",  cusip: "829933100", name: "SIRIUSXM HOLDINGS INC",         value: 3230,  shares: 124807117, weight: 1.1,  change: 0,     action: "unchanged" },
+    { ticker: "LEN",   cusip: "526057104", name: "LENNAR CORP",                   value: 2124,  shares: 26034436,  weight: 0.7,  change: +98.6, action: "increased" },
+    { ticker: "KR",    cusip: "501044101", name: "KROGER CO",                     value: 2052,  shares: 35000000,  weight: 0.7,  change: -10.3, action: "decreased" },
+    { ticker: "VRSN",  cusip: "92343E102", name: "VERISIGN INC",                  value: 1670,  shares: 5922136,   weight: 0.5,  change: -34.1, action: "decreased" },
+    { ticker: "LLYVA", cusip: "530909308", name: "LIBERTY LIVE HOLDINGS INC",     value: 1030,  shares: 10587143,  weight: 0.3,  change: 0,     action: "unchanged" },
+    { ticker: "ALLY",  cusip: "02005N100", name: "ALLY FINANCIAL INC",            value: 1016,  shares: 27000000,  weight: 0.3,  change: 0,     action: "unchanged" },
+    { ticker: "NYT",   cusip: "650111107", name: "NEW YORK TIMES CO",             value: 1000,  shares: 15700000,  weight: 0.3,  change: 0,     action: "unchanged" },
+    { ticker: "BSP",   cusip: "T19377109", name: "BENDING SPOONS SPA",            value: 689,   shares: 20689655,  weight: 0.2,  change: +100,  action: "new" },
+    { ticker: "LLYVK", cusip: "530909100", name: "LIBERTY LIVE HOLDINGS INC",     value: 472,   shares: 4986588,   weight: 0.2,  change: 0,     action: "unchanged" },
+    { ticker: "NUE",   cusip: "670346105", name: "NUCOR CORP",                    value: 370,   shares: 1580776,   weight: 0.1,  change: -14.9, action: "decreased" },
+    { ticker: "LPX",   cusip: "546347105", name: "LOUISIANA-PACIFIC CORP",        value: 366,   shares: 5664793,   weight: 0.1,  change: 0,     action: "unchanged" },
+    { ticker: "COF",   cusip: "14040H105", name: "CAPITAL ONE FINANCIAL CORP",    value: 222,   shares: 1150000,   weight: 0.1,  change: -61.7, action: "decreased" },
+    { ticker: "M",     cusip: "55616P104", name: "MACY'S INC",                    value: 172,   shares: 7538800,   weight: 0.1,  change: +2.6,  action: "increased" },
+    { ticker: "NVR",   cusip: "62944T105", name: "NVR INC",                       value: 68,    shares: 11112,     weight: 0.0,  change: 0,     action: "unchanged" },
+    { ticker: "LEN.B", cusip: "526057302", name: "LENNAR CORP",                   value: 44,    shares: 553000,    weight: 0.0,  change: +85.5, action: "increased" },
+    { ticker: "JEF",   cusip: "47233W109", name: "JEFFERIES FINANCIAL GROUP INC", value: 20,    shares: 433558,    weight: 0.0,  change: 0,     action: "unchanged" },
+    { ticker: "DHI",   cusip: "23331A109", name: "D.R. HORTON INC",               value: 0,     shares: 3564,      weight: 0.0,  change: 0,     action: "unchanged" },
+  ]),
+  // Pershing Square: a 13F-NT (no holdings; reported by another manager or late) was filed
+  // 2026-11-16 for Q3 2026 (accession 0001172661-26-005462). Its latest holdings remain 2026-Q1.
+
   // ---------- TCI Fund Management (2026-Q2, filed 2026-08-14, accession 0001647251-26-000007) ----------
   filing("tci", "2026-Q2", "2026-08-14", [
     { ticker: "GE",    cusip: "369604301", name: "GE AEROSPACE",                  value: 17725, shares: 47428233, weight: 33.6, change: -0.2,  action: "decreased" },
