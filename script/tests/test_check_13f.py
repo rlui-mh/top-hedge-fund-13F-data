@@ -215,5 +215,213 @@ class ErrorTests(unittest.TestCase):
         self.assertEqual(set(st["funds"]), {TCI, PSQ, BRK})
 
 
+# ---------------------------------------------------------------- regressions (error contract)
+import os
+import socket
+import urllib.error
+from unittest import mock
+
+
+def http_error(code):
+    return urllib.error.HTTPError("https://data.sec.gov/x", code, "err", {}, None)
+
+
+class HttpFetcherTests(unittest.TestCase):
+    """Exercise make_http_fetcher with urllib mocked (no network)."""
+
+    def run_fetch(self, side_effect):
+        fetcher = w.make_http_fetcher("test-agent")
+        with mock.patch.object(w.urllib.request, "urlopen", side_effect=side_effect) as uo, \
+                mock.patch.object(w.time, "sleep") as sl:
+            try:
+                return fetcher("https://data.sec.gov/x"), None, uo.call_count, sl.call_args_list
+            except Exception as e:  # noqa: BLE001 - test inspects the raised error
+                return None, e, uo.call_count, sl.call_args_list
+
+    def test_timeout_becomes_watch_error(self):
+        _, err, calls, _ = self.run_fetch(socket.timeout("timed out"))
+        self.assertIsInstance(err, w.WatchError)
+        self.assertIn("network error", str(err))
+        self.assertEqual(calls, 1)
+
+    def test_connection_reset_becomes_watch_error(self):
+        _, err, _, _ = self.run_fetch(ConnectionResetError("reset"))
+        self.assertIsInstance(err, w.WatchError)
+
+    def test_retries_once_on_429_then_succeeds(self):
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b'{"filings": {}}'
+        data, err, calls, sleeps = self.run_fetch([http_error(429), ok])
+        self.assertIsNone(err)
+        self.assertEqual(data, {"filings": {}})
+        self.assertEqual(calls, 2)
+        self.assertIn(mock.call(w.RETRY_BACKOFF), sleeps)
+
+    def test_retries_once_on_503_then_fails(self):
+        _, err, calls, _ = self.run_fetch([http_error(503), http_error(503)])
+        self.assertIsInstance(err, w.WatchError)
+        self.assertIn("HTTP 503", str(err))
+        self.assertEqual(calls, 2)
+
+    def test_no_retry_on_403(self):
+        _, err, calls, _ = self.run_fetch(http_error(403))
+        self.assertIsInstance(err, w.WatchError)
+        self.assertIn("HTTP 403", str(err))
+        self.assertEqual(calls, 1)
+
+    def test_non_object_json_is_watch_error(self):
+        ok = mock.MagicMock()
+        ok.__enter__.return_value.read.return_value = b"[]"
+        _, err, _, _ = self.run_fetch([ok])
+        self.assertIsInstance(err, w.WatchError)
+
+
+class CliErrorContractTests(unittest.TestCase):
+    def assert_json_error(self, code, out):
+        self.assertEqual(code, 1)
+        self.assertEqual(out["status"], "error")
+
+    def test_timeout_through_cli_emits_json_error(self):
+        run = Run(base_state())
+        out = io.StringIO()
+        with mock.patch.object(w.urllib.request, "urlopen", side_effect=socket.timeout("timed out")), \
+                contextlib.redirect_stdout(out):
+            code = w.main(["--today", "2026-11-15", "--state", str(run.path)])
+        self.assert_json_error(code, json.loads(out.getvalue()))
+
+    def test_ragged_arrays_emit_json_error(self):
+        bad = {"filings": {"recent": {"form": ["13F-HR"], "accessionNumber": [],
+                                     "reportDate": ["2026-09-30"], "filingDate": ["2026-11-13"]}}}
+        code, out = Run(base_state())("2026-11-15", lambda url: bad)
+        self.assert_json_error(code, out)
+        self.assertIn("accessionNumber", out["error"])
+
+    def test_null_filings_emit_json_error(self):
+        code, out = Run(base_state())("2026-11-15", lambda url: {"filings": None})
+        self.assert_json_error(code, out)
+
+    def test_non_list_column_emits_json_error(self):
+        bad = {"filings": {"recent": {"form": "13F-HR"}}}
+        code, out = Run(base_state())("2026-11-15", lambda url: bad)
+        self.assert_json_error(code, out)
+
+    def test_list_state_emits_json_error(self):
+        run = Run(base_state())
+        run.path.write_text("[]")
+        code, out = run("2026-11-15", FakeEdgar())
+        self.assert_json_error(code, out)
+
+    def test_non_object_fund_emits_json_error(self):
+        st = base_state()
+        st["funds"][TCI] = "oops"
+        code, out = Run(st)("2026-11-15", FakeEdgar())
+        self.assert_json_error(code, out)
+
+
+class StateDateValidationTests(unittest.TestCase):
+    def test_bad_period_format_is_error(self):
+        st = base_state()
+        st["funds"][TCI]["last_period_of_report"] = "09/30/2026"
+        code, out = Run(st)("2026-11-15", FakeEdgar())
+        self.assertEqual((code, out["status"]), (1, "error"))
+        self.assertIn("last_period_of_report", out["error"])
+
+    def test_bad_filing_date_and_watch_since_are_errors(self):
+        st = base_state()
+        st["funds"][BRK]["last_filing_date"] = "2026-13-01"
+        code, out = Run(st)("2026-11-15", FakeEdgar())
+        self.assertEqual((code, out["status"]), (1, "error"))
+        st = base_state()
+        st["watch_since"] = "Oct 1 2025"
+        code, out = Run(st)("2026-11-15", FakeEdgar())
+        self.assertEqual((code, out["status"]), (1, "error"))
+
+    def test_compact_iso_date_is_rejected(self):
+        st = base_state()
+        st["funds"][TCI]["last_period_of_report"] = "20260630"
+        code, out = Run(st)("2026-11-15", FakeEdgar())
+        self.assertEqual((code, out["status"]), (1, "error"))
+
+    def test_committed_state_file_still_valid(self):
+        w.load_state(w.DEFAULT_STATE)
+
+
+class CliFlagTests(unittest.TestCase):
+    def test_accession_without_commit_state_is_error(self):
+        run = Run(base_state())
+        code, out = run("2026-11-15", FakeEdgar(), "--accession", "0001647251-26-000009")
+        self.assertEqual((code, out["status"]), (1, "error"))
+        self.assertIn("--commit-state", out["error"])
+
+    def test_empty_user_agent_flag_is_error(self):
+        code, out = Run(base_state())("2026-11-15", FakeEdgar(), "--user-agent", "")
+        self.assertEqual((code, out["status"]), (1, "error"))
+
+    def test_blank_user_agent_flag_is_error(self):
+        code, out = Run(base_state())("2026-11-15", FakeEdgar(), "--user-agent", "   ")
+        self.assertEqual((code, out["status"]), (1, "error"))
+
+    def test_commit_with_nothing_new_does_not_rewrite_state(self):
+        run = Run(base_state())
+        before = run.path.read_bytes()
+        mtime = run.path.stat().st_mtime_ns
+        code, out = run("2026-11-17", FakeEdgar(), "--commit-state")
+        self.assertEqual(code, 0)
+        self.assertEqual(out["recorded"], [])
+        self.assertIs(out["state_written"], False)
+        self.assertEqual(run.path.read_bytes(), before)
+        self.assertEqual(run.path.stat().st_mtime_ns, mtime)
+        self.assertFalse(run.path.with_suffix(".tmp").exists())
+
+    def test_commit_with_new_filing_writes_state(self):
+        edgar = FakeEdgar({TCI: subs(("13F-HR", "0001647251-26-000009", "2026-09-30", "2026-11-13"))})
+        run = Run(base_state())
+        code, out = run("2026-11-17", edgar, "--commit-state")
+        self.assertEqual(code, 0)
+        self.assertNotIn("state_written", out)
+        self.assertEqual(run.state()["updated"], "2026-11-17")
+
+
+class UserAgentTests(unittest.TestCase):
+    def sent_user_agent(self, extra=(), env=None):
+        run = Run(base_state())
+        seen = []
+
+        def fake_urlopen(req, timeout=None):
+            seen.append(req.get_header("User-agent"))
+            resp = mock.MagicMock()
+            resp.__enter__.return_value.read.return_value = json.dumps(subs()).encode()
+            return resp
+
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, env or {}, clear=False), \
+                mock.patch.object(w.urllib.request, "urlopen", side_effect=fake_urlopen), \
+                contextlib.redirect_stdout(out):
+            if env is not None and "SEC_USER_AGENT" not in env:
+                os.environ.pop("SEC_USER_AGENT", None)
+            code = w.main(["--today", "2026-11-15", "--state", str(run.path), *extra])
+        return code, seen
+
+    def test_default_user_agent_is_generic_project_string(self):
+        code, seen = self.sent_user_agent(env={})
+        self.assertEqual(code, 10)
+        self.assertTrue(seen)
+        self.assertEqual(set(seen), {w.DEFAULT_USER_AGENT})
+        self.assertNotIn("@", w.DEFAULT_USER_AGENT)
+        self.assertIn("github.com/rlui-mh/top-hedge-fund-13F-data", w.DEFAULT_USER_AGENT)
+
+    def test_env_user_agent_used_when_flag_absent(self):
+        _, seen = self.sent_user_agent(env={"SEC_USER_AGENT": "Example App contact"})
+        self.assertEqual(set(seen), {"Example App contact"})
+
+    def test_flag_overrides_env(self):
+        _, seen = self.sent_user_agent(extra=("--user-agent", "Flag Agent"),
+                                       env={"SEC_USER_AGENT": "Env Agent"})
+        self.assertEqual(set(seen), {"Flag Agent"})
+
+    def test_empty_env_user_agent_falls_back_to_default(self):
+        _, seen = self.sent_user_agent(env={"SEC_USER_AGENT": ""})
+        self.assertEqual(set(seen), {w.DEFAULT_USER_AGENT})
+
 if __name__ == "__main__":
     unittest.main()
