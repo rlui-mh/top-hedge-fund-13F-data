@@ -16,3 +16,6 @@ data.db-journal
 .DS_Store
 
 __pycache__/
+
+# Temp files from atomic state writes
+data/*.tmp

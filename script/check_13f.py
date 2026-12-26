@@ -29,16 +29,17 @@ Rules:
   * Once every fund is complete, EDGAR is not checked again until the next
     quarter ends (late amendments for that quarter are not watched).
 
-SEC fair-access policy: requests carry a User-Agent with a contact name and
-email, and stay under 10 requests/second
-(https://www.sec.gov/os/accessing-edgar-data). Override the User-Agent with
-the SEC_USER_AGENT environment variable or --user-agent. Note: EDGAR returned
-HTTP 403 for a users.noreply.github.com address when tested on Nov 15, 2026,
-so the default uses the same contact address as the repo's commits.
+SEC fair-access policy: requests carry a declared User-Agent and stay under
+10 requests/second (https://www.sec.gov/os/accessing-edgar-data). The
+User-Agent comes from --user-agent, else the SEC_USER_AGENT environment
+variable, else a generic default that names this project and its repository.
+An empty User-Agent is rejected. Transient EDGAR failures (HTTP 429 or 5xx)
+are retried once after a short backoff.
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import datetime as dt
 import json
 import os
@@ -51,11 +52,12 @@ from typing import Callable, Optional
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_STATE = REPO_ROOT / "data" / "13f_state.json"
-DEFAULT_USER_AGENT = "Richard Lui rlui@tractian.com"
+DEFAULT_USER_AGENT = "top-hedge-fund-13F-data (https://github.com/rlui-mh/top-hedge-fund-13F-data)"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 HOLDINGS_FORMS = ("13F-HR", "13F-HR/A")
 WATCHED_FORMS = HOLDINGS_FORMS + ("13F-NT", "13F-NT/A")
 MIN_REQUEST_INTERVAL = 0.15  # seconds -> at most ~6.7 requests/second
+RETRY_BACKOFF = 1.0  # seconds before the single retry of a 429 / 5xx response
 
 EXIT_COMPLETE, EXIT_NONE, EXIT_NEW, EXIT_ERROR = 0, 10, 20, 1
 
@@ -79,22 +81,48 @@ def quarter_label(qend: dt.date) -> str:
 
 
 # ---------------------------------------------------------------- state
+def _check_iso_date(value, what: str, allow_empty: bool = False) -> None:
+    if allow_empty and value == "":
+        return
+    if isinstance(value, str):
+        try:
+            parsed = dt.date.fromisoformat(value)
+        except ValueError:
+            parsed = None
+        if parsed is not None and parsed.isoformat() == value:
+            return
+    raise WatchError(f"{what} must be a YYYY-MM-DD date, got {value!r}")
+
+
 def load_state(path: Path) -> dict:
     try:
         with open(path) as f:
             state = json.load(f)
     except (OSError, json.JSONDecodeError) as e:
         raise WatchError(f"cannot read state file {path}: {e}") from e
+    if not isinstance(state, dict):
+        raise WatchError(f"state file {path} must contain a JSON object")
     funds = state.get("funds")
     if not isinstance(funds, dict) or not funds:
         raise WatchError(f"state file {path} has no 'funds' mapping")
+    if "watch_since" in state:
+        _check_iso_date(state["watch_since"], f"state file {path}: 'watch_since'", allow_empty=True)
     for cik, fund in funds.items():
         if not (len(cik) == 10 and cik.isdigit()):
             raise WatchError(f"CIK must be 10 digits, got {cik!r}")
+        if not isinstance(fund, dict):
+            raise WatchError(f"fund {cik} must be a JSON object")
         for key in ("name", "last_period_of_report", "last_accession", "last_form"):
             if key not in fund:
                 raise WatchError(f"fund {cik} is missing {key!r}")
+        _check_iso_date(fund["last_period_of_report"], f"fund {cik}: 'last_period_of_report'",
+                        allow_empty=True)
+        if "last_filing_date" in fund:
+            _check_iso_date(fund["last_filing_date"], f"fund {cik}: 'last_filing_date'",
+                            allow_empty=True)
         fund.setdefault("seen_accessions", [])
+        if not isinstance(fund["seen_accessions"], list):
+            raise WatchError(f"fund {cik}: 'seen_accessions' must be a list")
     return state
 
 
@@ -122,7 +150,7 @@ def known_accessions(fund: dict) -> set:
 def make_http_fetcher(user_agent: str) -> Fetcher:
     last = [0.0]
 
-    def fetch(url: str) -> dict:
+    def get_once(url: str) -> bytes:
         wait = MIN_REQUEST_INTERVAL - (time.monotonic() - last[0])
         if wait > 0:
             time.sleep(wait)
@@ -131,17 +159,32 @@ def make_http_fetcher(user_agent: str) -> Fetcher:
         )
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
-                body = resp.read()
-        except urllib.error.HTTPError as e:
-            raise WatchError(f"HTTP {e.code} from {url}") from e
-        except urllib.error.URLError as e:
-            raise WatchError(f"network error for {url}: {e.reason}") from e
+                return resp.read()
         finally:
             last[0] = time.monotonic()
+
+    def fetch(url: str) -> dict:
+        for attempt in (1, 2):
+            try:
+                body = get_once(url)
+                break
+            except urllib.error.HTTPError as e:
+                transient = e.code == 429 or 500 <= e.code < 600
+                if transient and attempt == 1:
+                    time.sleep(RETRY_BACKOFF)
+                    continue
+                raise WatchError(f"HTTP {e.code} from {url}") from e
+            except urllib.error.URLError as e:
+                raise WatchError(f"network error for {url}: {e.reason}") from e
+            except OSError as e:  # e.g. socket timeout (TimeoutError) or connection reset
+                raise WatchError(f"network error for {url}: {e}") from e
         try:
-            return json.loads(body)
-        except json.JSONDecodeError as e:
+            data = json.loads(body)
+        except (json.JSONDecodeError, UnicodeDecodeError) as e:
             raise WatchError(f"non-JSON response from {url}") from e
+        if not isinstance(data, dict):
+            raise WatchError(f"unexpected JSON response from {url}: not an object")
+        return data
 
     return fetch
 
@@ -154,11 +197,30 @@ def filing_url(cik: str, accession: str) -> str:
 
 
 def unseen_filings(cik: str, fund: dict, submissions: dict, watch_since: str = "") -> list:
-    recent = submissions.get("filings", {}).get("recent", {})
-    forms = recent.get("form", [])
-    accs = recent.get("accessionNumber", [])
-    periods = recent.get("reportDate", [])
-    dates = recent.get("filingDate", [])
+    if not isinstance(submissions, dict):
+        raise WatchError(f"unexpected EDGAR submissions payload for CIK {cik}: not an object")
+    filings = submissions.get("filings", {})
+    if not isinstance(filings, dict):
+        raise WatchError(f"unexpected EDGAR submissions payload for CIK {cik}: 'filings' is not an object")
+    recent = filings.get("recent", {})
+    if not isinstance(recent, dict):
+        raise WatchError(f"unexpected EDGAR submissions payload for CIK {cik}: 'filings.recent' is not an object")
+    columns = {}
+    for key in ("form", "accessionNumber", "reportDate", "filingDate"):
+        col = recent.get(key, [])
+        if not isinstance(col, list):
+            raise WatchError(f"unexpected EDGAR submissions payload for CIK {cik}: '{key}' is not a list")
+        columns[key] = col
+    forms = columns["form"]
+    accs = columns["accessionNumber"]
+    periods = columns["reportDate"]
+    dates = columns["filingDate"]
+    for key in ("accessionNumber", "reportDate", "filingDate"):
+        if len(columns[key]) != len(forms):
+            raise WatchError(
+                f"malformed EDGAR submissions payload for CIK {cik}: '{key}' has "
+                f"{len(columns[key])} entries but 'form' has {len(forms)}"
+            )
     known = known_accessions(fund)
     out = []
     for i, form in enumerate(forms):
@@ -240,7 +302,8 @@ def commit_state(state: dict, today: dt.date, fetcher: Fetcher, only: Optional[s
         missing = sorted(only - set(recorded))
         if missing:
             raise WatchError(f"accession(s) not found among new filings: {', '.join(missing)}")
-    state["updated"] = today.isoformat()
+    if recorded:
+        state["updated"] = today.isoformat()
     qend = target_quarter_end(today)
     return {
         "status": "state_committed",
@@ -259,25 +322,37 @@ def main(argv=None, fetcher: Optional[Fetcher] = None) -> int:
                    help="write newly found filings into the state file")
     p.add_argument("--accession", action="append",
                    help="with --commit-state, record only this accession (repeatable)")
-    p.add_argument("--user-agent", default=os.environ.get("SEC_USER_AGENT", DEFAULT_USER_AGENT))
+    p.add_argument("--user-agent", default=None,
+                   help="User-Agent sent to SEC EDGAR (default: $SEC_USER_AGENT or the project default)")
     try:
         args = p.parse_args(argv)
     except SystemExit as e:
         return EXIT_ERROR if e.code else 0
     try:
+        if args.accession and not args.commit_state:
+            raise WatchError("--accession can only be used with --commit-state")
+        user_agent = args.user_agent
+        if user_agent is None:
+            user_agent = os.environ.get("SEC_USER_AGENT") or DEFAULT_USER_AGENT
+        if not user_agent.strip():
+            raise WatchError("User-Agent must not be empty (set --user-agent or SEC_USER_AGENT)")
         today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
         state_path = Path(args.state)
         state = load_state(state_path)
-        fetch = fetcher or make_http_fetcher(args.user_agent)
+        fetch = fetcher or make_http_fetcher(user_agent)
         if args.commit_state:
+            before = copy.deepcopy(state)
             out = commit_state(state, today, fetch, set(args.accession or []) or None)
-            save_state(state_path, state)
+            if state != before:
+                save_state(state_path, state)
+            else:
+                out["state_written"] = False
             print(json.dumps(out, indent=2))
             return 0
         result, code = check(state, today, fetch)
         print(json.dumps(result, indent=2))
         return code
-    except (WatchError, ValueError) as e:
+    except (WatchError, ValueError, OSError) as e:
         print(json.dumps({"status": "error", "error": str(e)}, indent=2))
         return EXIT_ERROR
 
