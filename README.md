@@ -103,9 +103,9 @@ After the data refresh for those filings is merged, run
 `python3 script/check_13f.py --commit-state` (add `--accession <id>` once per filing to record only
 the ones you handled) and commit `data/13f_state.json`.
 
-The User-Agent defaults to the project name and repository URL. Set `SEC_USER_AGENT` (or pass
-`--user-agent`) to send your own contact string, as SEC's fair-access policy asks for a declared
-User-Agent.
+The User-Agent defaults to `Project Hyperion rlui@tractian.com`, a declared contact name and
+email as SEC's fair-access policy asks for. Set `SEC_USER_AGENT` (or pass `--user-agent`) to send
+your own contact string.
 
 ### CLI reference
 
