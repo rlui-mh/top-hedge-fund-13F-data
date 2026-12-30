@@ -32,7 +32,8 @@ Rules:
 SEC fair-access policy: requests carry a declared User-Agent and stay under
 10 requests/second (https://www.sec.gov/os/accessing-edgar-data). The
 User-Agent comes from --user-agent, else the SEC_USER_AGENT environment
-variable, else a generic default that names this project and its repository.
+variable, else a default with a contact name and email ("Project Hyperion"
+and the repo author's commit email), as SEC asks.
 An empty User-Agent is rejected. Transient EDGAR failures (HTTP 429 or 5xx)
 are retried once after a short backoff.
 """
@@ -52,7 +53,7 @@ from typing import Callable, Optional
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_STATE = REPO_ROOT / "data" / "13f_state.json"
-DEFAULT_USER_AGENT = "top-hedge-fund-13F-data (https://github.com/rlui-mh/top-hedge-fund-13F-data)"
+DEFAULT_USER_AGENT = "Project Hyperion rlui@tractian.com"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
 HOLDINGS_FORMS = ("13F-HR", "13F-HR/A")
 WATCHED_FORMS = HOLDINGS_FORMS + ("13F-NT", "13F-NT/A")

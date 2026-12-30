@@ -402,13 +402,13 @@ class UserAgentTests(unittest.TestCase):
             code = w.main(["--today", "2026-11-15", "--state", str(run.path), *extra])
         return code, seen
 
-    def test_default_user_agent_is_generic_project_string(self):
+    def test_default_user_agent_has_contact_email(self):
         code, seen = self.sent_user_agent(env={})
         self.assertEqual(code, 10)
         self.assertTrue(seen)
         self.assertEqual(set(seen), {w.DEFAULT_USER_AGENT})
-        self.assertNotIn("@", w.DEFAULT_USER_AGENT)
-        self.assertIn("github.com/rlui-mh/top-hedge-fund-13F-data", w.DEFAULT_USER_AGENT)
+        self.assertEqual(w.DEFAULT_USER_AGENT, "Project Hyperion rlui@tractian.com")
+        self.assertRegex(w.DEFAULT_USER_AGENT, r"^\S.* \S+@\S+\.\S+$")
 
     def test_env_user_agent_used_when_flag_absent(self):
         _, seen = self.sent_user_agent(env={"SEC_USER_AGENT": "Example App contact"})
